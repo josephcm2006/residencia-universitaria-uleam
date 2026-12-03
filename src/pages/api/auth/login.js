@@ -24,10 +24,9 @@
  * 8. Responde con HTTP 200 OK y la ruta de destino.
  */
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import usuarios from '../../../data/usuarios.json';
-import administradores from '../../../data/administradores.json';
+import { readJsonDb } from '@lib/server/jsonDb';
+import usuarios from '@data/usuarios.json';
+import administradores from '@data/administradores.json';
 
 // Indicador para que Astro ejecute este endpoint en el servidor de forma dinámica
 export const prerender = false;
@@ -68,23 +67,10 @@ export async function POST({ request, cookies }) {
     // PASO 4: BUSCAR EN ESTUDIANTES Y ADMINISTRADORES
     // ------------------------------------------------------------------------
     // Cargar listas actualizadas desde disco
-    let listaUsuarios = usuarios;
-    try {
-      const uPath = path.resolve('src/data/usuarios.json');
-      const rawU = await fs.readFile(uPath, 'utf-8');
-      listaUsuarios = JSON.parse(rawU);
-    } catch (e) {
-      listaUsuarios = usuarios;
-    }
-
-    let listaAdmins = administradores;
-    try {
-      const aPath = path.resolve('src/data/administradores.json');
-      const rawA = await fs.readFile(aPath, 'utf-8');
-      listaAdmins = JSON.parse(rawA);
-    } catch (e) {
-      listaAdmins = administradores;
-    }
+    const [listaUsuarios, listaAdmins] = await Promise.all([
+      readJsonDb('usuarios.json', usuarios),
+      readJsonDb('administradores.json', administradores)
+    ]);
 
     // Buscar primero en la lista de estudiantes
     let usuarioEncontrado = listaUsuarios.find(

@@ -1,21 +1,13 @@
 ---
-import "@styles/index.css";
-import "@styles/css-responsive/index.responsive.css";
-import MicrosoftLoginModal from "../components/auth/MicrosoftLoginModal.astro";
-import HelpModal from "../components/shared/HelpModal.jsx";
-import Footer from "../components/shared/Footer.astro";
-
+import BaseLayout from "@layouts/BaseLayout.astro";
+import "@styles/pages/index.css";
+import "@styles/responsive/index.responsive.css";
+import MicrosoftLoginModal from "@components/auth/MicrosoftLoginModal.astro";
+import HelpModal from "@components/shared/HelpModal.jsx";
+import Footer from "@components/shared/Footer.astro";
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portal Estudiantil - Residencias ULEAM</title>
-  </head>
-
-  <body>
+<BaseLayout title="Portal Estudiantil - Residencias ULEAM">
     <header>
       <div class="header-brand">
         <img
@@ -89,9 +81,6 @@ import Footer from "../components/shared/Footer.astro";
               /></span
             > Ingresar con Microsoft 365 &rarr;
           </button>
-          <a href="/prueba1">
-            <button type="button">pagina prueba astro</button>
-          </a>
 
           <p class="disclaimer">
             Solo recibimos tu nombre, correo y estado de matrícula. No vemos tu
@@ -108,5 +97,4 @@ import Footer from "../components/shared/Footer.astro";
 
     <!-- Ventana Emergente de Microsoft 365 -->
     <MicrosoftLoginModal />
-  </body>
-</html>
+</BaseLayout>

@@ -1,74 +1,49 @@
 ---
 // src/pages/postulado.astro
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import '../styles/postulation.css';
-import '../styles/css-responsive/postulado.responsive.css';
-import usuarios from '../data/usuarios.json';
-import fallbackPostulaciones from '../data/postulaciones.json';
-import HelpModal from '../components/shared/HelpModal.jsx';
-import ExitConfirmModal from '../components/shared/ExitConfirmModal.jsx';
-import Footer from '../components/shared/Footer.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@styles/pages/postulation.css';
+import '@styles/responsive/postulado.responsive.css';
+import { readJsonDb } from '@lib/server/jsonDb';
+import { findMatchingUser, getInitials, getSessionFromCookies } from '@lib/server/session';
+import usuarios from '@data/usuarios.json';
+import fallbackPostulaciones from '@data/postulaciones.json';
+import HelpModal from '@components/shared/HelpModal.jsx';
+import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
+import Footer from '@components/shared/Footer.astro';
 
 export const prerender = false;
 
 // ----------------------------------------------------------------------------------------
 // 1. GESTIÓN DE SESIÓN Y AUTENTICACIÓN DINÁMICA
 // ----------------------------------------------------------------------------------------
+const userSession = getSessionFromCookies(Astro.cookies);
+const [listaUsuarios, listaPostulaciones] = await Promise.all([
+  readJsonDb('usuarios.json', usuarios),
+  readJsonDb('postulaciones.json', fallbackPostulaciones)
+]);
 
-// // Variable 'sessionCookie': Almacena la cookie de sesión institucional
-const sessionCookie = Astro.cookies.get('uleam_session')?.value;
-
-// // Variable 'userSession': Objeto deserializado del usuario logueado
-let userSession = null;
-if (sessionCookie) {
-  try {
-    userSession = JSON.parse(sessionCookie);
-  } catch (e) {
-    userSession = null;
-  }
-}
-
-// // Si hay sesión activa, sincronizamos con usuarios.json. Si no hay sesión (visita directa en pruebas),
-// // seleccionamos el estudiante postulante para que la interfaz se previsualice correctamente.
-const estudiantePostulado = usuarios.find((u) => u.aceptado === 0) || usuarios[0];
+const estudiantePostulado = listaUsuarios.find((u) => u.aceptado === 0) || listaUsuarios[0];
 const usuarioEncontrado = userSession
-  ? (usuarios.find((u) => u.email?.toLowerCase().trim() === userSession.email?.toLowerCase().trim() || u.cedula === userSession.cedula) || userSession)
+  ? findMatchingUser(listaUsuarios, userSession) || userSession
   : estudiantePostulado;
 
 const activeUser = usuarioEncontrado ? { ...usuarioEncontrado, ...(userSession || {}) } : estudiantePostulado;
 
-// // REGLA CRÍTICA DE NEGOCIO: Si un usuario con sesión ya fue ACEPTADO (aceptado: 1),
-// // ya NO se le muestra la interfaz de espera de postulado, sino que se le redirige
-// // inmediatamente a su nuevo Dashboard de Residente (/residente-dashboard).
 if (userSession && activeUser.aceptado === 1) {
   return Astro.redirect('/residente-dashboard');
 }
 
-// // Variables de perfil 100% dinámicas del usuario autenticado
 const nombreCompleto = activeUser.nombreCompleto || activeUser.nombre || "Estudiante ULEAM";
 const nombreCorto = activeUser.nombre || (nombreCompleto ? nombreCompleto.split(' ')[0] : "Estudiante");
 const rol = activeUser.rol || "Estudiante";
 const correo = activeUser.email || activeUser.correo || "";
 const cedula = activeUser.cedula || "";
 const carrera = activeUser.carrera || "Carrera Universitaria";
-
-const partes = nombreCompleto.split(' ').filter(Boolean);
-const iniciales = partes.length >= 2
-  ? (partes[0].charAt(0) + partes[1].charAt(0)).toUpperCase()
-  : (partes[0]?.charAt(0) || 'U').toUpperCase();
+const iniciales = getInitials(nombreCompleto, 'U');
 
 // ----------------------------------------------------------------------------------------
 // 2. OBTENER LA POSTULACIÓN REGISTRADA DEL ESTUDIANTE DESDE EL ARCHIVO JSON
 // ----------------------------------------------------------------------------------------
-let listaPostulaciones = fallbackPostulaciones;
-try {
-  const filePath = path.resolve('src/data/postulaciones.json');
-  const rawData = await fs.readFile(filePath, 'utf-8');
-  listaPostulaciones = JSON.parse(rawData);
-} catch (e) {
-  listaPostulaciones = fallbackPostulaciones;
-}
 
 // // Buscar por id en query param o por cédula / correo del estudiante autenticado
 const url = new URL(Astro.request.url);
@@ -100,14 +75,7 @@ const postulacionActiva =
   };
 ---
 
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>¡Ya estás postulado/a! · Residencia Universitaria ULEAM</title>
-  </head>
-  <body>
+<BaseLayout title="¡Ya estás postulado/a! · Residencia Universitaria ULEAM">
 
     <!-- 1. HEADER SUPERIOR -->
     <header class="topbar">
@@ -292,6 +260,4 @@ const postulacionActiva =
 
     <!-- Footer Institucional Unificado -->
     <Footer />
-
-  </body>
-</html>
+</BaseLayout>

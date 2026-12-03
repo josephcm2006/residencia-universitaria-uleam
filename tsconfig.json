@@ -15,11 +15,9 @@
       "@/*": ["src/*"],
       "@components/*": ["src/components/*"],
       "@data/*": ["src/data/*"],
-      "@modules/*": ["src/modules/*"],
-      "@models/*": ["src/models/*"],
       "@layouts/*": ["src/layouts/*"],
       "@lib/*": ["src/lib/*"],
-      "@stores/*": ["src/stores/*"],
+      "@scripts/*": ["src/scripts/*"],
       "@styles/*": ["src/styles/*"]
     }
   }

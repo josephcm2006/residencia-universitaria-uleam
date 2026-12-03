@@ -34,11 +34,10 @@
  * - Retorno de HTTP 200 OK con payload consolidado.
  */
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import postulacionesIniciales from '../../../data/postulaciones.json';
-import usuariosIniciales from '../../../data/usuarios.json';
-import habitacionesIniciales from '../../../data/habitaciones.json';
+import { readJsonDb, writeJsonDb } from '@lib/server/jsonDb';
+import postulacionesIniciales from '@data/postulaciones.json';
+import usuariosIniciales from '@data/usuarios.json';
+import habitacionesIniciales from '@data/habitaciones.json';
 
 // Deshabilita prerenderizado estático en Astro para permitir ejecución dinámica en el servidor
 export const prerender = false;
@@ -71,15 +70,7 @@ export async function POST({ request }) {
     // PASO 2: LECTURA Y ACTUALIZACIÓN DEL EXPEDIENTE EN 'postulaciones.json'
     // ------------------------------------------------------------------------
     
-    const postFilePath = path.resolve('src/data/postulaciones.json');
-    let listaPostulaciones = postulacionesIniciales;
-
-    try {
-      const dataRaw = await fs.readFile(postFilePath, 'utf-8');
-      listaPostulaciones = JSON.parse(dataRaw);
-    } catch (e) {
-      listaPostulaciones = postulacionesIniciales;
-    }
+    const listaPostulaciones = await readJsonDb('postulaciones.json', postulacionesIniciales);
 
     const postIndex = listaPostulaciones.findIndex((p) => p.id === id);
 
@@ -108,23 +99,10 @@ export async function POST({ request }) {
     // PASO 3: LECTURA DE HABITACIONES Y USUARIOS PARA SINCRONIZACIÓN
     // ------------------------------------------------------------------------
     
-    const habFilePath = path.resolve('src/data/habitaciones.json');
-    let listaHabitaciones = habitacionesIniciales;
-    try {
-      const habRaw = await fs.readFile(habFilePath, 'utf-8');
-      listaHabitaciones = JSON.parse(habRaw);
-    } catch (e) {
-      listaHabitaciones = habitacionesIniciales;
-    }
-
-    const userFilePath = path.resolve('src/data/usuarios.json');
-    let listaUsuarios = usuariosIniciales;
-    try {
-      const userRaw = await fs.readFile(userFilePath, 'utf-8');
-      listaUsuarios = JSON.parse(userRaw);
-    } catch (e) {
-      listaUsuarios = usuariosIniciales;
-    }
+    const [listaHabitaciones, listaUsuarios] = await Promise.all([
+      readJsonDb('habitaciones.json', habitacionesIniciales),
+      readJsonDb('usuarios.json', usuariosIniciales)
+    ]);
 
     // Identificar al estudiante dueño de la postulación
     const cedulaEst = post.estudiante?.cedula;
@@ -216,9 +194,11 @@ export async function POST({ request }) {
     // PASO 6: GUARDADO PERSISTENTE EN DISCO
     // ------------------------------------------------------------------------
     
-    await fs.writeFile(postFilePath, JSON.stringify(listaPostulaciones, null, 2), 'utf-8');
-    await fs.writeFile(userFilePath, JSON.stringify(listaUsuarios, null, 2), 'utf-8');
-    await fs.writeFile(habFilePath, JSON.stringify(listaHabitaciones, null, 2), 'utf-8');
+    await Promise.all([
+      writeJsonDb('postulaciones.json', listaPostulaciones),
+      writeJsonDb('usuarios.json', listaUsuarios),
+      writeJsonDb('habitaciones.json', listaHabitaciones)
+    ]);
 
     // ------------------------------------------------------------------------
     // PASO 7: RESPUESTA EXITOSA CONSOLIDADA (HTTP 200 OK)

@@ -27,10 +27,9 @@
  * - Retorna respuesta HTTP 200 OK con { success: true, incidencia }
  */
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import incidenciasIniciales from '../../../data/incidencias.json';
-import { validarReporteIncidencia } from '../../../scripts/residente/validadorIncidencias.js';
+import { readJsonDb, writeJsonDb } from '@lib/server/jsonDb';
+import incidenciasIniciales from '@data/incidencias.json';
+import { validarReporteIncidencia } from '@lib/validators/residente/validadorIncidencias.js';
 
 // Deshabilita prerenderizado estático en Astro para permitir ejecución dinámica en el servidor
 export const prerender = false;
@@ -69,19 +68,8 @@ export async function POST({ request }) {
     // PASO 3: LECTURA DE LAS INCIDENCIAS PREVIAMENTE ALMACENADAS
     // ------------------------------------------------------------------------
     
-    // VARIABLE 'filePath': Ruta absoluta al archivo físico de almacenamiento en disco.
-    const filePath = path.resolve('src/data/incidencias.json');
-
     // VARIABLE 'lista': Arreglo de incidencias cargadas en memoria.
-    let lista = incidenciasIniciales;
-
-    try {
-      // VARIABLE 'dataRaw': Texto crudo leído desde el archivo JSON.
-      const dataRaw = await fs.readFile(filePath, 'utf-8');
-      lista = JSON.parse(dataRaw);
-    } catch (e) {
-      lista = incidenciasIniciales;
-    }
+    const lista = await readJsonDb('incidencias.json', incidenciasIniciales);
 
     // ------------------------------------------------------------------------
     // PASO 4: GENERACIÓN DEL IDENTIFICADOR CORRELATIVO
@@ -141,7 +129,7 @@ export async function POST({ request }) {
     lista.unshift(nuevaIncidencia);
 
     try {
-      await fs.writeFile(filePath, JSON.stringify(lista, null, 2), 'utf-8');
+      await writeJsonDb('incidencias.json', lista);
     } catch (err) {
       console.error('Error escribiendo en incidencias.json:', err);
     }

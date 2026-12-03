@@ -1,60 +1,42 @@
 ---
 // src/pages/residente-dashboard.astro
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import '../styles/residente-dashboard.css';
-import '../styles/css-responsive/residente-dashboard.responsive.css';
-import usuarios from '../data/usuarios.json';
-import habitacionesFallback from '../data/habitaciones.json';
-import incidenciasFallback from '../data/incidencias.json';
-import HelpModal from '../components/shared/HelpModal.jsx';
-import ExitConfirmModal from '../components/shared/ExitConfirmModal.jsx';
-import ReportarIncidenciaModal from '../components/residente/ReportarIncidenciaModal.jsx';
-import SolicitudesPreviasModal from '../components/residente/SolicitudesPreviasModal.jsx';
-import Footer from '../components/shared/Footer.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@styles/pages/residente-dashboard.css';
+import '@styles/responsive/residente-dashboard.responsive.css';
+import { readJsonDb } from '@lib/server/jsonDb';
+import { findMatchingUser, getInitials, getSessionFromCookies } from '@lib/server/session';
+import usuarios from '@data/usuarios.json';
+import habitacionesFallback from '@data/habitaciones.json';
+import incidenciasFallback from '@data/incidencias.json';
+import HelpModal from '@components/shared/HelpModal.jsx';
+import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
+import ReportarIncidenciaModal from '@components/residente/ReportarIncidenciaModal.jsx';
+import SolicitudesPreviasModal from '@components/residente/SolicitudesPreviasModal.jsx';
+import Footer from '@components/shared/Footer.astro';
 
 export const prerender = false;
 
 // ----------------------------------------------------------------------------------------
 // 1. GESTIÓN DE SESIÓN Y AUTENTICACIÓN DINÁMICA
 // ----------------------------------------------------------------------------------------
+const userSession = getSessionFromCookies(Astro.cookies);
+const [listaUsuarios, listaHabitaciones, listaIncidencias] = await Promise.all([
+  readJsonDb('usuarios.json', usuarios),
+  readJsonDb('habitaciones.json', habitacionesFallback),
+  readJsonDb('incidencias.json', incidenciasFallback)
+]);
 
-// // Variable 'sessionCookie': Almacena la cookie de sesión institucional
-const sessionCookie = Astro.cookies.get('uleam_session')?.value;
-let userSession = null;
-if (sessionCookie) {
-  try {
-    userSession = JSON.parse(sessionCookie);
-  } catch (e) {
-    userSession = null;
-  }
-}
-
-// // 2. Cargar catálogo de usuarios de usuarios.json para sincronización reactiva
-let listaUsuarios = usuarios;
-try {
-  const userPath = path.resolve('src/data/usuarios.json');
-  const rawUsers = await fs.readFile(userPath, 'utf-8');
-  listaUsuarios = JSON.parse(rawUsers);
-} catch (e) {
-  listaUsuarios = usuarios;
-}
-
-// // Si hay sesión activa, sincronizamos con usuarios.json. Si no hay sesión (visita directa en desarrollo/pruebas),
-// // seleccionamos el estudiante residente con plaza adjudicada (aceptado: 1) para que el dashboard sea 100% visible y funcional.
 const estudianteResidente = listaUsuarios.find((u) => u.aceptado === 1) || listaUsuarios[0];
 const usuarioDb = userSession
-  ? (listaUsuarios.find((u) => u.email?.toLowerCase().trim() === userSession.email?.toLowerCase().trim() || u.cedula === userSession.cedula) || userSession)
+  ? findMatchingUser(listaUsuarios, userSession) || userSession
   : estudianteResidente;
 
 const activeUser = usuarioDb ? { ...usuarioDb, ...(userSession || {}) } : estudianteResidente;
 
-// // REGLA CRÍTICA DE NEGOCIO: Si un estudiante autenticado aún no ha sido aceptado (aceptado === 0), redirigir a postulado
 if (userSession && activeUser.aceptado === 0) {
   return Astro.redirect('/postulado');
 }
 
-// // Datos 100% dinámicos del estudiante residente autenticado
 const nombreCompleto = activeUser.nombreCompleto || activeUser.nombre || "Estudiante Residente";
 const nombreCorto = activeUser.nombre || (nombreCompleto ? nombreCompleto.split(' ')[0] : "Estudiante");
 const rol = activeUser.rol || "Estudiante";
@@ -63,21 +45,7 @@ const cedula = activeUser.cedula || "";
 const carrera = activeUser.carrera || "Carrera Universitaria";
 const facultad = activeUser.facultad || "Facultad Académica";
 const periodo = activeUser.periodo || "2026-2";
-
-const partes = nombreCompleto.split(' ').filter(Boolean);
-const iniciales = partes.length >= 2
-  ? (partes[0].charAt(0) + partes[1].charAt(0)).toUpperCase()
-  : (partes[0]?.charAt(0) || 'E').toUpperCase();
-
-// 3. Cargar datos de la habitación asignada
-let listaHabitaciones = habitacionesFallback;
-try {
-  const habPath = path.resolve('src/data/habitaciones.json');
-  const rawHab = await fs.readFile(habPath, 'utf-8');
-  listaHabitaciones = JSON.parse(rawHab);
-} catch (e) {
-  listaHabitaciones = habitacionesFallback;
-}
+const iniciales = getInitials(nombreCompleto, 'E');
 
 const habitacionId = activeUser.habitacionId || 'HAB-A101';
 const habitacion = listaHabitaciones.find((h) => h.id === habitacionId) || listaHabitaciones[0] || {
@@ -94,16 +62,6 @@ const habitacion = listaHabitaciones.find((h) => h.id === habitacionId) || lista
   imagen: '/assets/images/apartamento-imagen.jpg'
 };
 
-// 4. Cargar incidencias registradas
-let listaIncidencias = incidenciasFallback;
-try {
-  const incPath = path.resolve('src/data/incidencias.json');
-  const rawInc = await fs.readFile(incPath, 'utf-8');
-  listaIncidencias = JSON.parse(rawInc);
-} catch (e) {
-  listaIncidencias = incidenciasFallback;
-}
-
 const incidenciasEstudiante = listaIncidencias.filter(
   (inc) => inc.estudianteCedula === cedula || inc.estudianteCorreo === correo
 );
@@ -119,33 +77,7 @@ const renovacion = activeUser.documentosRenovacion || {
 };
 ---
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard de Residente - ULEAM</title>
-  </head>
-  <body>
+<BaseLayout title="Dashboard de Residente - ULEAM">
     
     <!-- 1. HEADER SUPERIOR INSTITUCIONAL -->
     <header class="topbar">
@@ -432,6 +364,4 @@ const renovacion = activeUser.documentosRenovacion || {
 
     <!-- Footer Institucional Unificado -->
     <Footer />
-
-  </body>
-</html>
+</BaseLayout>

@@ -27,8 +27,8 @@
  *    - Si el servidor responde 200: dispara 'postulacion-exitosa' para iniciar animación de visto y sonido.
  */
 
-import { validarPostulacionCompleta } from './administradorErrores.js';
-import { validarArchivoIndividual } from './validadorArchivos.js';
+import { validarPostulacionCompleta } from '../../lib/validators/postulacion/administradorErrores.js';
+import { validarArchivoIndividual } from '../../lib/validators/postulacion/validadorArchivos.js';
 
 (function () {
   // --------------------------------------------------------------------------

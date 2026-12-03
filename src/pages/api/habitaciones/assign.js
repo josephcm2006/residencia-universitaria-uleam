@@ -8,11 +8,10 @@
  * ============================================================================
  */
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import habitacionesIniciales from '../../../data/habitaciones.json';
-import usuariosIniciales from '../../../data/usuarios.json';
-import postulacionesIniciales from '../../../data/postulaciones.json';
+import { readJsonDb, writeJsonDb } from '@lib/server/jsonDb';
+import habitacionesIniciales from '@data/habitaciones.json';
+import usuariosIniciales from '@data/usuarios.json';
+import postulacionesIniciales from '@data/postulaciones.json';
 
 export const prerender = false;
 
@@ -28,35 +27,12 @@ export async function POST({ request }) {
       );
     }
 
-    // 1. Cargar Usuarios
-    const userPath = path.resolve('src/data/usuarios.json');
-    let listaUsuarios = usuariosIniciales;
-    try {
-      const userRaw = await fs.readFile(userPath, 'utf-8');
-      listaUsuarios = JSON.parse(userRaw);
-    } catch (e) {
-      listaUsuarios = usuariosIniciales;
-    }
-
-    // 2. Cargar Habitaciones
-    const habPath = path.resolve('src/data/habitaciones.json');
-    let listaHabitaciones = habitacionesIniciales;
-    try {
-      const habRaw = await fs.readFile(habPath, 'utf-8');
-      listaHabitaciones = JSON.parse(habRaw);
-    } catch (e) {
-      listaHabitaciones = habitacionesIniciales;
-    }
-
-    // 3. Cargar Postulaciones
-    const postPath = path.resolve('src/data/postulaciones.json');
-    let listaPostulaciones = postulacionesIniciales;
-    try {
-      const postRaw = await fs.readFile(postPath, 'utf-8');
-      listaPostulaciones = JSON.parse(postRaw);
-    } catch (e) {
-      listaPostulaciones = postulacionesIniciales;
-    }
+    // 1-3. Cargar catálogos actualizados
+    const [listaUsuarios, listaHabitaciones, listaPostulaciones] = await Promise.all([
+      readJsonDb('usuarios.json', usuariosIniciales),
+      readJsonDb('habitaciones.json', habitacionesIniciales),
+      readJsonDb('postulaciones.json', postulacionesIniciales)
+    ]);
 
     const hab = listaHabitaciones.find((h) => h.id === habitacionId);
     if (!hab) {
@@ -131,9 +107,11 @@ export async function POST({ request }) {
     });
 
     // 5. Guardar archivos atómicamente
-    await fs.writeFile(userPath, JSON.stringify(listaUsuarios, null, 2), 'utf-8');
-    await fs.writeFile(habPath, JSON.stringify(listaHabitaciones, null, 2), 'utf-8');
-    await fs.writeFile(postPath, JSON.stringify(listaPostulaciones, null, 2), 'utf-8');
+    await Promise.all([
+      writeJsonDb('usuarios.json', listaUsuarios),
+      writeJsonDb('habitaciones.json', listaHabitaciones),
+      writeJsonDb('postulaciones.json', listaPostulaciones)
+    ]);
 
     return new Response(
       JSON.stringify({

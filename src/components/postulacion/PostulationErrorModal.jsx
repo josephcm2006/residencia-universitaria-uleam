@@ -59,7 +59,7 @@ export default function PostulationErrorModal() {
 
     window.addEventListener('abrir-modal-error-postulacion', manejarApertura);
 
-    // Limpieza de listener al desmontar el componente
+  
     return () => {
       window.removeEventListener('abrir-modal-error-postulacion', manejarApertura);
     };

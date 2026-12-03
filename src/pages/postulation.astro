@@ -1,30 +1,31 @@
 ---
 // src/pages/postulation.astro
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import '../styles/postulation.css';
-import '../styles/css-responsive/postulation.responsive.css';
-import usuarios from '../data/usuarios.json';
-import fallbackPostulaciones from '../data/postulaciones.json';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@styles/pages/postulation.css';
+import '@styles/responsive/postulation.responsive.css';
+import { readJsonDb } from '@lib/server/jsonDb';
+import { findMatchingUser, getInitials, getSessionFromCookies } from '@lib/server/session';
+import usuarios from '@data/usuarios.json';
+import fallbackPostulaciones from '@data/postulaciones.json';
 
 // Componentes Globales
-import HelpModal from '../components/shared/HelpModal.jsx';
-import ExitConfirmModal from '../components/shared/ExitConfirmModal.jsx';
-import PostulationErrorModal from '../components/postulacion/PostulationErrorModal.jsx';
-import AnimacionPostulacion from '../components/postulacion/AnimacionPostulacion.jsx';
-import Footer from '../components/shared/Footer.astro';
+import HelpModal from '@components/shared/HelpModal.jsx';
+import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
+import PostulationErrorModal from '@components/postulacion/PostulationErrorModal.jsx';
+import AnimacionPostulacion from '@components/postulacion/AnimacionPostulacion.jsx';
+import Footer from '@components/shared/Footer.astro';
 
 // --formulario components postulacion
-import DatosPersonalesSection from '../components/postulacion/DatosPersonalesSection.astro';
-import IdentidadMatriculaSection from '../components/postulacion/IdentidadMatriculaSection.astro';
-import ComposicionHogarSection from '../components/postulacion/ComposicionHogarSection.astro';
-import ReferenciasSection from '../components/postulacion/ReferenciasSection.astro';
-import SituacionEconomicaSection from '../components/postulacion/SituacionEconomicaSection.astro';
-import AccesibilidadSection from '../components/postulacion/AccesibilidadSection.astro';
-import HabitacionPreferenciaSection from '../components/postulacion/HabitacionPreferenciaSection.astro';
-import ConsentimientoSection from '../components/postulacion/ConsentimientoSection.astro';
-import EtapasPostulacionSection from '../components/postulacion/EtapasPostulacionSection.astro';
-import JsonPreviewModal from '../components/postulacion/JsonPreviewModal.astro';
+import DatosPersonalesSection from '@components/postulacion/DatosPersonalesSection.astro';
+import IdentidadMatriculaSection from '@components/postulacion/IdentidadMatriculaSection.astro';
+import ComposicionHogarSection from '@components/postulacion/ComposicionHogarSection.astro';
+import ReferenciasSection from '@components/postulacion/ReferenciasSection.astro';
+import SituacionEconomicaSection from '@components/postulacion/SituacionEconomicaSection.astro';
+import AccesibilidadSection from '@components/postulacion/AccesibilidadSection.astro';
+import HabitacionPreferenciaSection from '@components/postulacion/HabitacionPreferenciaSection.astro';
+import ConsentimientoSection from '@components/postulacion/ConsentimientoSection.astro';
+import EtapasPostulacionSection from '@components/postulacion/EtapasPostulacionSection.astro';
+import JsonPreviewModal from '@components/postulacion/JsonPreviewModal.astro';
 
 // Indicador para el runtime de Astro para ejecución dinámica bajo demanda (SSR en servidor)
 export const prerender = false;
@@ -32,101 +33,55 @@ export const prerender = false;
 // ----------------------------------------------------------------------------------------
 // 1. GESTIÓN DE SESIÓN Y AUTENTICACIÓN DINÁMICA
 // ----------------------------------------------------------------------------------------
+const userSession = getSessionFromCookies(Astro.cookies);
+const [listaUsuarios, listaPostulaciones] = await Promise.all([
+  readJsonDb('usuarios.json', usuarios),
+  readJsonDb('postulaciones.json', fallbackPostulaciones)
+]);
 
-// // Variable 'sessionCookie': Almacena el valor de la cookie HTTP-Only 'uleam_session'
-const sessionCookie = Astro.cookies.get('uleam_session')?.value;
-
-// // Variable 'userSession': Objeto con las credenciales decodificadas de la sesión activa
-let userSession = null;
-if (sessionCookie) {
-  try {
-    userSession = JSON.parse(sessionCookie);
-  } catch (e) {
-    userSession = null;
-  }
-}
-
-// Cargar lista actualizada de usuarios desde disco
-let listaUsuarios = usuarios;
-try {
-  const userPath = path.resolve('src/data/usuarios.json');
-  const rawUsers = await fs.readFile(userPath, 'utf-8');
-  listaUsuarios = JSON.parse(rawUsers);
-} catch (e) {
-  listaUsuarios = usuarios;
-}
-
-// // Si hay sesión activa, se sincroniza con usuarios.json. Si no hay sesión (pruebas directas en navegador),
-// // se toma el estudiante postulante de usuarios.json sin datos quemados para permitir previsualizar el formulario.
 const estudiantePostulante = listaUsuarios.find((u) => u.aceptado === 0) || listaUsuarios[0];
 const usuarioEncontrado = userSession
-  ? (listaUsuarios.find((u) => u.email?.toLowerCase().trim() === userSession.email?.toLowerCase().trim() || u.cedula === userSession.cedula) || userSession)
+  ? findMatchingUser(listaUsuarios, userSession) || userSession
   : estudiantePostulante;
 
 const activeUser = usuarioEncontrado ? { ...usuarioEncontrado, ...(userSession || {}) } : estudiantePostulante;
 
-// // Regla de Negocio: Si un estudiante con sesión activa ya tiene calidad de aceptado (1), redirigir a su Dashboard
+// Regla de Negocio: Si un estudiante con sesión activa ya tiene calidad de aceptado (1), redirigir a su Dashboard
 if (userSession && activeUser.aceptado === 1) {
   return Astro.redirect('/residente-dashboard');
 }
 
-// // Extracción 100% dinámica de las propiedades del estudiante autenticado (sin datos quemados)
 const nombreCompleto = activeUser.nombreCompleto || activeUser.nombre || "Estudiante ULEAM";
 const nombreCorto = activeUser.nombre || (nombreCompleto ? nombreCompleto.split(' ')[0] : "Estudiante");
 const rol = activeUser.rol || "Estudiante";
 const correo = activeUser.email || activeUser.correo || "";
 const cedula = activeUser.cedula || "";
-const carrera = activeUser.carrera 
-  ? `${activeUser.carrera}${activeUser.periodo ? ` · ${activeUser.periodo}` : ''}` 
+const carrera = activeUser.carrera
+  ? `${activeUser.carrera}${activeUser.periodo ? ` · ${activeUser.periodo}` : ''}`
   : "Carrera Universitaria";
 
-// // Cálculo dinámico de iniciales para el avatar del estudiante
-const partes = nombreCompleto.split(' ').filter(Boolean);
-const iniciales = partes.length >= 2
-  ? (partes[0].charAt(0) + partes[1].charAt(0)).toUpperCase()
-  : (partes[0]?.charAt(0) || 'U').toUpperCase();
-
-// // Objeto consolidado del estudiante para inyectar en las secciones del formulario
 const estudiante = {
   nombre: nombreCompleto,
-  nombreCorto: nombreCorto,
-  rol: rol,
-  correo: correo,
-  cedula: cedula,
-  carrera: carrera,
-  iniciales: iniciales
+  nombreCorto,
+  rol,
+  correo,
+  cedula,
+  carrera,
+  iniciales: getInitials(nombreCompleto, 'U')
 };
 
-// 2. Cargar lista de postulaciones para validar duplicados
-let listaPostulaciones = fallbackPostulaciones;
-try {
-  const filePath = path.resolve('src/data/postulaciones.json');
-  const rawData = await fs.readFile(filePath, 'utf-8');
-  listaPostulaciones = JSON.parse(rawData);
-} catch (e) {
-  listaPostulaciones = fallbackPostulaciones;
-}
-
+// 2. Validar postulación duplicada
 const postExistente = listaPostulaciones.find(
   (p) => (cedula && String(p.estudiante?.cedula).trim() === String(cedula).trim()) ||
          (correo && String(p.estudiante?.correo).trim().toLowerCase() === String(correo).trim().toLowerCase())
 );
 
-// Si el estudiante ya tiene una postulación registrada, redirigir inmediatamente a /postulado
-// sin mostrar el formulario ni avisos verdes en la cabecera
 if (postExistente) {
   return Astro.redirect(`/postulado?id=${postExistente.id}`);
 }
 ---
 
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Postulación a Residencia - ULEAM</title>
-  </head>
-  <body>
+<BaseLayout title="Postulación a Residencia - ULEAM">
 
     <!-- 1. HEADER SUPERIOR -->
     <header class="topbar">
@@ -239,5 +194,4 @@ if (postExistente) {
 
     <!-- Lógica Cliente y Validaciones del Formulario de Postulación -->
     <script src="../scripts/postulacion/postulacion.js"></script>
-  </body>
-</html>
+</BaseLayout>

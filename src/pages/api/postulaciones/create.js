@@ -25,10 +25,9 @@
  * - Respuesta JSON con { success: true, postulacion: nuevaPostulacion }
  */
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import postulacionesIniciales from '../../../data/postulaciones.json';
-import usuariosIniciales from '../../../data/usuarios.json';
+import { readJsonDb, writeJsonDb } from '@lib/server/jsonDb';
+import postulacionesIniciales from '@data/postulaciones.json';
+import usuariosIniciales from '@data/usuarios.json';
 
 // Indicador para Astro de que este endpoint se ejecuta dinámicamente en servidor (Node.js SSR)
 export const prerender = false;
@@ -70,20 +69,8 @@ export async function POST({ request }) {
     // PASO 3: LECTURA DEL ARCHIVO DE POSTULACIONES EXISTENTES
     // ------------------------------------------------------------------------
     
-    // VARIABLE 'filePath': Ruta absoluta calculada al archivo físico 'src/data/postulaciones.json'.
-    const filePath = path.resolve('src/data/postulaciones.json');
-
     // VARIABLE 'lista': Almacena el arreglo en memoria con las solicitudes existentes.
-    let lista = postulacionesIniciales;
-
-    try {
-      // VARIABLE 'dataRaw': Contenido crudo de texto leído desde el archivo físico en disco.
-      const dataRaw = await fs.readFile(filePath, 'utf-8');
-      lista = JSON.parse(dataRaw);
-    } catch (e) {
-      // Si el archivo no existe o está vacío, usa el fallback inicial
-      lista = postulacionesIniciales;
-    }
+    const lista = await readJsonDb('postulaciones.json', postulacionesIniciales);
 
     // ------------------------------------------------------------------------
     // PASO 4: CONTROL DE SEGURIDAD SERVER-SIDE CONTRA POSTULACIONES DUPLICADAS
@@ -115,14 +102,7 @@ export async function POST({ request }) {
     // ------------------------------------------------------------------------
     
     // VARIABLE 'listaUsuarios': Colección de usuarios institucionales de la universidad.
-    let listaUsuarios = usuariosIniciales;
-    try {
-      const userPath = path.resolve('src/data/usuarios.json');
-      const rawUsers = await fs.readFile(userPath, 'utf-8');
-      listaUsuarios = JSON.parse(rawUsers);
-    } catch (e) {
-      listaUsuarios = usuariosIniciales;
-    }
+    const listaUsuarios = await readJsonDb('usuarios.json', usuariosIniciales);
 
     // VARIABLE 'perfilEstudiante':
     // Registro del estudiante encontrado en usuarios.json para vincular su facultad y carrera real.
@@ -217,8 +197,7 @@ export async function POST({ request }) {
     lista.unshift(nuevaPostulacion);
 
     try {
-      // Escribe el archivo en disco con sangría legible de 2 espacios
-      await fs.writeFile(filePath, JSON.stringify(lista, null, 2), 'utf-8');
+      await writeJsonDb('postulaciones.json', lista);
     } catch (err) {
       console.error('Error guardando en postulaciones.json:', err);
     }
@@ -234,8 +213,7 @@ export async function POST({ request }) {
           mensaje: 'Tu solicitud ha sido registrada y está en revisión por Bienestar Estudiantil.',
           proximaFecha: '30 oct 2026'
         };
-        const userPath = path.resolve('src/data/usuarios.json');
-        await fs.writeFile(userPath, JSON.stringify(listaUsuarios, null, 2), 'utf-8');
+        await writeJsonDb('usuarios.json', listaUsuarios);
       }
     } catch (errUser) {
       console.error('Error actualizando usuarios.json:', errUser);

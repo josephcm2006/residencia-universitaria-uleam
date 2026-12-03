@@ -68,7 +68,7 @@ import {
   URGENCIAS_VALIDAS,
   validarReporteIncidencia,
   validarArchivoEvidencia
-} from '../../scripts/residente/validadorIncidencias.js';
+} from '../../lib/validators/residente/validadorIncidencias.js';
 
 export default function ReportarIncidenciaModal({
   estudiante = {},

@@ -20,77 +20,47 @@
 // - Cero redundancia de código y máxima legibilidad para exposiciones y defensas de proyecto.
 // ========================================================================================
 
-import '../styles/dashboard.css';
-import '../styles/css-responsive/dashboard.responsive.css';
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import administradores from '../data/administradores.json';
-import fallbackPostulaciones from '../data/postulaciones.json';
-import fallbackHabitaciones from '../data/habitaciones.json';
-import fallbackUsuarios from '../data/usuarios.json';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@styles/pages/dashboard.css';
+import '@styles/responsive/dashboard.responsive.css';
+import { readJsonDb } from '@lib/server/jsonDb';
+import { getInitials, getSessionFromCookies } from '@lib/server/session';
+import administradores from '@data/administradores.json';
+import fallbackPostulaciones from '@data/postulaciones.json';
+import fallbackHabitaciones from '@data/habitaciones.json';
+import fallbackUsuarios from '@data/usuarios.json';
 
 // Componentes Modulares de la Consola
-import DashboardSidebar from '../components/admin/DashboardSidebar.astro';
-import VistaPostulaciones from '../components/admin/VistaPostulaciones.astro';
-import VistaHabitaciones from '../components/admin/VistaHabitaciones.astro';
-import VistaResidentes from '../components/admin/VistaResidentes.astro';
-import VistaReportes from '../components/admin/VistaReportes.astro';
-import ExpedienteModal from '../components/admin/ExpedienteModal.astro';
-import RoomManageModal from '../components/admin/RoomManageModal.astro';
-import DocViewerModal from '../components/admin/DocViewerModal.astro';
+import DashboardSidebar from '@components/admin/DashboardSidebar.astro';
+import VistaPostulaciones from '@components/admin/VistaPostulaciones.astro';
+import VistaHabitaciones from '@components/admin/VistaHabitaciones.astro';
+import VistaResidentes from '@components/admin/VistaResidentes.astro';
+import VistaReportes from '@components/admin/VistaReportes.astro';
+import ExpedienteModal from '@components/admin/ExpedienteModal.astro';
+import RoomManageModal from '@components/admin/RoomManageModal.astro';
+import DocViewerModal from '@components/admin/DocViewerModal.astro';
 
 // Componentes Compartidos
-import HelpModal from '../components/shared/HelpModal.jsx';
-import ExitConfirmModal from '../components/shared/ExitConfirmModal.jsx';
-import Footer from '../components/shared/Footer.astro';
+import HelpModal from '@components/shared/HelpModal.jsx';
+import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
+import Footer from '@components/shared/Footer.astro';
 
 export const prerender = false;
 
 // 1. Obtener la sesión activa del administrador
-const sessionCookie = Astro.cookies.get('uleam_session')?.value;
-let userSession = null;
-if (sessionCookie) {
-  try {
-    userSession = JSON.parse(sessionCookie);
-  } catch (e) {
-    userSession = null;
-  }
-}
+const userSession = getSessionFromCookies(Astro.cookies);
 
 // 2. Administrador activo con fallback limpio
 const defaultAdmin = administradores[0];
 const activeAdmin = userSession || defaultAdmin;
-const inicialesAdmin = (activeAdmin.nombre?.charAt(0) || 'A') + (activeAdmin.nombreCompleto?.split(' ')[1]?.charAt(0) || 'D');
+const inicialesAdmin = getInitials(activeAdmin.nombreCompleto || activeAdmin.nombre, 'AD');
 
-// 3. Cargar postulaciones desde disco
-let postulaciones = fallbackPostulaciones;
-try {
-  const filePath = path.resolve('src/data/postulaciones.json');
-  const rawData = await fs.readFile(filePath, 'utf-8');
-  postulaciones = JSON.parse(rawData);
-} catch (e) {
-  postulaciones = fallbackPostulaciones;
-}
-
-// 4. Cargar catálogo de usuarios
-let usuarios = fallbackUsuarios;
-try {
-  const userPath = path.resolve('src/data/usuarios.json');
-  const rawUsers = await fs.readFile(userPath, 'utf-8');
-  usuarios = JSON.parse(rawUsers);
-} catch (e) {
-  usuarios = fallbackUsuarios;
-}
-
-// 5. Cargar inventario de habitaciones
-let habitaciones = fallbackHabitaciones;
-try {
-  const habFilePath = path.resolve('src/data/habitaciones.json');
-  const rawHabData = await fs.readFile(habFilePath, 'utf-8');
-  habitaciones = JSON.parse(rawHabData);
-} catch (e) {
-  habitaciones = fallbackHabitaciones;
-}
+// 3. Cargar catálogos actualizados desde disco
+const [postulaciones, usuarios, habitaciones] = await Promise.all([
+  readJsonDb('postulaciones.json', fallbackPostulaciones),
+  readJsonDb('usuarios.json', fallbackUsuarios),
+  readJsonDb('habitaciones.json', fallbackHabitaciones)
+]);
 
 // 6. Residentes admitidos y sincronización visual de habitaciones
 const residentesAceptados = usuarios.filter((u) => u.aceptado === 1 && u.habitacionId);
@@ -118,14 +88,7 @@ const camasLibres = Math.max(0, totalCamas - camasOcupadas);
 const porcentajeOcupacion = totalCamas > 0 ? Math.round((camasOcupadas / totalCamas) * 100) : 0;
 ---
 
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Consola de Administración - Residencias ULEAM</title>
-  </head>
-  <body>
+<BaseLayout title="Consola de Administración - Residencias ULEAM">
     <div class="admin-layout">
       <!-- 1. Menú Lateral (Sidebar) Modular -->
       <DashboardSidebar
@@ -206,6 +169,5 @@ const porcentajeOcupacion = totalCamas > 0 ? Math.round((camasOcupadas / totalCa
     <Footer />
 
     <!-- Script Cliente Modular -->
-    <script src="../scripts/dashboard.js"></script>
-  </body>
-</html>
+    <script src="../scripts/admin/dashboard.js"></script>
+</BaseLayout>
