@@ -8,24 +8,11 @@ import { findMatchingUser, getInitials, getSessionFromCookies } from '@lib/serve
 import usuarios from '@data/usuarios.json';
 import fallbackPostulaciones from '@data/postulaciones.json';
 
-// Componentes Globales
+// Componentes
 import HelpModal from '@components/shared/HelpModal.jsx';
 import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
-import PostulationErrorModal from '@components/postulacion/PostulationErrorModal.jsx';
-import AnimacionPostulacion from '@components/postulacion/AnimacionPostulacion.jsx';
 import Footer from '@components/shared/Footer.astro';
-
-// --formulario components postulacion
-import DatosPersonalesSection from '@components/postulacion/DatosPersonalesSection.astro';
-import IdentidadMatriculaSection from '@components/postulacion/IdentidadMatriculaSection.astro';
-import ComposicionHogarSection from '@components/postulacion/ComposicionHogarSection.astro';
-import ReferenciasSection from '@components/postulacion/ReferenciasSection.astro';
-import SituacionEconomicaSection from '@components/postulacion/SituacionEconomicaSection.astro';
-import AccesibilidadSection from '@components/postulacion/AccesibilidadSection.astro';
-import HabitacionPreferenciaSection from '@components/postulacion/HabitacionPreferenciaSection.astro';
-import ConsentimientoSection from '@components/postulacion/ConsentimientoSection.astro';
-import EtapasPostulacionSection from '@components/postulacion/EtapasPostulacionSection.astro';
-import JsonPreviewModal from '@components/postulacion/JsonPreviewModal.astro';
+import PostulacionForm from '@components/postulacion/PostulacionForm.tsx';
 
 // Indicador para el runtime de Astro para ejecución dinámica bajo demanda (SSR en servidor)
 export const prerender = false;
@@ -34,6 +21,12 @@ export const prerender = false;
 // 1. GESTIÓN DE SESIÓN Y AUTENTICACIÓN DINÁMICA
 // ----------------------------------------------------------------------------------------
 const userSession = getSessionFromCookies(Astro.cookies);
+
+// Regla de acceso: sin sesión institucional no se puede iniciar una postulación
+if (!userSession) {
+  return Astro.redirect('/?requireAuth=1');
+}
+
 const [listaUsuarios, listaPostulaciones] = await Promise.all([
   readJsonDb('usuarios.json', usuarios),
   readJsonDb('postulaciones.json', fallbackPostulaciones)
@@ -122,10 +115,6 @@ if (postExistente) {
       </div>
     </header>
 
-    <!-- Modales React con Desenfoque de Fondo (blur) -->
-    <PostulationErrorModal client:load />
-    <AnimacionPostulacion client:load />
-
     <!-- 2. BANNER SUPERIOR -->
     <section class="hero-banner">
       <div class="hero-overlay">
@@ -135,63 +124,18 @@ if (postExistente) {
       </div>
     </section>
 
-    <!-- 3. BARRA DE PROGRESO -->
-    <section class="progress-strip">
-      <div class="progress-container">
-        <div class="progress-left">
-          <strong>Progreso general</strong>
-          <div class="progress-bar-track">
-            <div id="progress-fill" class="progress-bar-fill" style="width: 20%;"></div>
-          </div>
-          <span id="progress-text" class="progress-percent">20%</span>
-        </div>
-        <div class="deadline-pill">
-          <span>Fecha límite: 30 oct 2026 · 17:00</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Notificación flotante de guardado -->
-    <div id="save-toast" style="display: none; position: fixed; bottom: 24px; right: 24px; background: #18181B; color: #ffffff; padding: 14px 20px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 99999; border-left: 4px solid #1F7A4C; align-items: center; gap: 10px;">
-      <span id="toast-message">Borrador guardado correctamente.</span>
-    </div>
-
-    <!-- 4. CONTENEDOR DEL FORMULARIO COMPLETO -->
-    <main class="form-wrapper">
-      
-
-
-      <div class="form-header-row">
-        <div>
-          <h2>Formulario de solicitud de residencia</h2>
-          <p>Aceptamos archivos en PDF, JPG o PNG de hasta 10 MB. Completa los campos correspondientes a tu situación.</p>
-        </div>
-        <button type="button" id="btn-save-draft" class="btn-outline">Guardar borrador</button>
-      </div>
-
-      <form
-        id="form-postulacion"
-        novalidate
-        data-postulaciones-existentes={JSON.stringify(listaPostulaciones.map((p) => ({ cedula: p.estudiante?.cedula, correo: p.estudiante?.correo, id: p.id, estado: p.estado })))}
-      >
-        <DatosPersonalesSection estudiante={estudiante} />
-        <IdentidadMatriculaSection />
-        <ComposicionHogarSection />
-        <ReferenciasSection />
-        <SituacionEconomicaSection />
-        <AccesibilidadSection />
-        <HabitacionPreferenciaSection />
-        <ConsentimientoSection />
-        <EtapasPostulacionSection />
-      </form>
-    </main>
-
-    <!-- Modal Visor JSON -->
-    <JsonPreviewModal />
+    <!-- 3. FORMULARIO INTERACTIVO REACT -->
+    <PostulacionForm
+      client:load
+      estudiante={estudiante}
+      postulacionesExistentes={listaPostulaciones.map((p) => ({
+        cedula: p.estudiante?.cedula,
+        correo: p.estudiante?.correo,
+        id: p.id,
+        estado: p.estado
+      }))}
+    />
 
     <!-- Footer Institucional Unificado -->
     <Footer />
-
-    <!-- Lógica Cliente y Validaciones del Formulario de Postulación -->
-    <script src="../scripts/postulacion/postulacion.js"></script>
 </BaseLayout>

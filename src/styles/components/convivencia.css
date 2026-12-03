@@ -1,0 +1,566 @@
+/* Estilos de la tarjeta de convivencia en el bloque de habitación */
+.convivencia-card-box {
+  margin-top: 20px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+}
+
+.convivencia-card-box:hover {
+  border-color: #CBD5E1;
+}
+
+.convivencia-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.convivencia-card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.convivencia-badge-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #F1F5F9;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.convivencia-card-title h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 4px 0;
+}
+
+.convivencia-card-title p {
+  font-size: 12.5px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.45;
+  max-width: 580px;
+}
+
+.status-pill-incomplete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background-color: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill-incomplete .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #DC2626;
+}
+
+.status-pill-complete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background-color: #F0FDF4;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill-complete .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #16A34A;
+}
+
+.convivencia-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+
+.conv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+}
+
+.conv-chip.chip-alert {
+  background-color: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
+.conv-chip.chip-health {
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E40AF;
+}
+
+.convivencia-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.btn-config-convivencia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-config-convivencia:hover {
+  background-color: #1E293B;
+  transform: translateY(-1px);
+}
+
+.convivencia-hint {
+  font-size: 12px;
+  color: #64748B;
+}
+
+/* Modal de Condiciones de Convivencia */
+.convivencia-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeInModal 0.2s ease-out;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.convivencia-modal-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+  animation: slideUpCard 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpCard {
+  from { transform: translateY(16px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.convivencia-modal-header {
+  padding: 18px 24px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1E293B;
+}
+
+.convivencia-header-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-convivencia {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: #1E293B;
+  color: #38BDF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.convivencia-header-title h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.convivencia-header-title p {
+  font-size: 12.5px;
+  color: #94A3B8;
+  margin: 2px 0 0 0;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.btn-close-modal:hover {
+  color: #FFFFFF;
+  background-color: #1E293B;
+}
+
+.convivencia-modal-body {
+  padding: 22px 24px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #F8FAFC;
+}
+
+.convivencia-privacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #1E40AF;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.convivencia-privacy-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.convivencia-group {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.group-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.group-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.group-title h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.group-title small {
+  font-size: 12px;
+  color: #64748B;
+  display: block;
+  margin-top: 2px;
+}
+
+.required-badge {
+  font-size: 11px;
+  color: #BA181B;
+  font-weight: 600;
+  background-color: #FEE2E2;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.checkboxes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.check-card:hover {
+  background-color: #F1F5F9;
+  border-color: #CBD5E1;
+}
+
+.check-card input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #0F172A;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.check-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.check-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.check-desc {
+  font-size: 11.5px;
+  color: #64748B;
+  margin-top: 1px;
+}
+
+.pills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.pills-grid.two-cols {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.pills-grid.three-cols {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.pill-card {
+  display: block;
+  cursor: pointer;
+  position: relative;
+}
+
+.pill-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pill-card.has-bg .pill-content {
+  position: relative;
+  background-image: var(--bg-url);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  transition: all 0.22s ease;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pill-card.has-bg .pill-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.96) 100%);
+  transition: all 0.22s ease;
+  z-index: 1;
+}
+
+.pill-card.has-bg:hover .pill-content::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 245, 249, 0.88) 100%);
+}
+
+.pill-card.has-bg:hover .pill-content {
+  border-color: #94A3B8;
+  transform: translateY(-1px);
+}
+
+.pill-card.has-bg input[type="radio"]:checked + .pill-content::before {
+  background: linear-gradient(135deg, rgba(240, 253, 244, 0.88) 0%, rgba(220, 252, 231, 0.94) 100%);
+}
+
+.pill-card.has-bg input[type="radio"]:checked + .pill-content {
+  border-color: #15803D;
+  box-shadow: 0 0 0 1.5px #15803D;
+}
+
+.pill-text-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.pill-text-wrap strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.pill-card.has-bg input[type="radio"]:checked + .pill-content .pill-text-wrap strong {
+  color: #166534;
+}
+
+.pill-text-wrap span {
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.38;
+}
+
+.convivencia-modal-footer {
+  padding: 14px 24px;
+  background-color: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-summary {
+  font-size: 12px;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.footer-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-secondary-flat {
+  background-color: transparent;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-secondary-flat:hover {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+.btn-primary-uleam {
+  background-color: #15803D;
+  border: none;
+  color: #FFFFFF;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(21, 128, 61, 0.2);
+  transition: all 0.15s;
+}
+
+.btn-primary-uleam:hover {
+  background-color: #166534;
+}
+
+@media (max-width: 640px) {
+  .convivencia-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .convivencia-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pills-grid,
+  .pills-grid.two-cols,
+  .pills-grid.three-cols {
+    grid-template-columns: 1fr;
+  }
+  .convivencia-modal-footer {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .footer-buttons {
+    flex-direction: column-reverse;
+  }
+}

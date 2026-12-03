@@ -326,13 +326,9 @@ footer {
    4. RESPONSIVIDAD (Móviles / Tablets)
 =================================================== */
 @media (max-width: 900px) {
-  main.split-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-panel {
-    display: none; /* En teléfonos da prioridad a la tarjeta de login */
-  }
+  /* El comportamiento de .split-layout y .hero-panel se define en
+     index.responsive.css para evitar reglas contradictorias entre breakpoints
+     (una columna vacía mostraba el fondo oscuro del body entre 769px y 900px). */
 
   .card-login {
     padding: 24px 20px;

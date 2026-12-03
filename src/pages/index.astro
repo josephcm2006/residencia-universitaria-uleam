@@ -2,7 +2,7 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import "@styles/pages/index.css";
 import "@styles/responsive/index.responsive.css";
-import MicrosoftLoginModal from "@components/auth/MicrosoftLoginModal.astro";
+import MicrosoftLoginModal from "@components/auth/MicrosoftLoginModal.tsx";
 import HelpModal from "@components/shared/HelpModal.jsx";
 import Footer from "@components/shared/Footer.astro";
 ---
@@ -67,20 +67,7 @@ import Footer from "@components/shared/Footer.astro";
             </div>
           </div>
 
-          <button
-            type="button"
-            id="btn-open-microsoft-login"
-            class="btn-microsoft"
-            data-open-ms-modal
-            onclick="if(window.openMicrosoftModal) window.openMicrosoftModal()"
-          >
-            <span
-              ><img
-                src="/assets/icons/microsoft-logo.svg"
-                alt="Logo Microsoft"
-              /></span
-            > Ingresar con Microsoft 365 &rarr;
-          </button>
+          <MicrosoftLoginModal client:load />
 
           <p class="disclaimer">
             Solo recibimos tu nombre, correo y estado de matrícula. No vemos tu
@@ -94,7 +81,4 @@ import Footer from "@components/shared/Footer.astro";
 
     <!-- Footer Institucional Unificado -->
     <Footer />
-
-    <!-- Ventana Emergente de Microsoft 365 -->
-    <MicrosoftLoginModal />
 </BaseLayout>

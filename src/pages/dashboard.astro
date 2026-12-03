@@ -1,25 +1,4 @@
 ---
-// ========================================================================================
-// SISTEMA DE GESTIÓN DE RESIDENCIA UNIVERSITARIA - ULEAM
-// ARCHIVO: src/pages/dashboard.astro
-// ========================================================================================
-//
-// FUNCIONAMIENTO GENERAL:
-// Este archivo actúa como la vista controladora principal de la Consola de Administración.
-// Organiza de forma limpia y modular la interfaz gráfica dividiéndola en subcomponentes:
-// 1. Sidebar (Menú lateral y perfil de administrador).
-// 2. Vista de Postulaciones (KPIs, búsqueda, filtros y tabla de solicitudes).
-// 3. Vista de Habitaciones (Inventario de dormitorios y ocupación física).
-// 4. Vista de Residentes (Padrón oficial de estudiantes admitidos).
-// 5. Vista de Reportes (Estadísticas y balance de cupos por edificio).
-// 6. Modales de Inspección de Expediente y Visor de Documentos Digitales.
-//
-// CARACTERÍSTICAS TÉCNICAS:
-// - Arquitectura Frontend Modular: Cada sección reside en su propio componente Astro.
-// - Script modular en 'src/scripts/dashboard.js'.
-// - Cero redundancia de código y máxima legibilidad para exposiciones y defensas de proyecto.
-// ========================================================================================
-
 import BaseLayout from '@layouts/BaseLayout.astro';
 import '@styles/pages/dashboard.css';
 import '@styles/responsive/dashboard.responsive.css';
@@ -29,145 +8,44 @@ import administradores from '@data/administradores.json';
 import fallbackPostulaciones from '@data/postulaciones.json';
 import fallbackHabitaciones from '@data/habitaciones.json';
 import fallbackUsuarios from '@data/usuarios.json';
-
-// Componentes Modulares de la Consola
-import DashboardSidebar from '@components/admin/DashboardSidebar.astro';
-import VistaPostulaciones from '@components/admin/VistaPostulaciones.astro';
-import VistaHabitaciones from '@components/admin/VistaHabitaciones.astro';
-import VistaResidentes from '@components/admin/VistaResidentes.astro';
-import VistaReportes from '@components/admin/VistaReportes.astro';
-import ExpedienteModal from '@components/admin/ExpedienteModal.astro';
-import RoomManageModal from '@components/admin/RoomManageModal.astro';
-import DocViewerModal from '@components/admin/DocViewerModal.astro';
-
-// Componentes Compartidos
-import HelpModal from '@components/shared/HelpModal.jsx';
-import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
+import AdminDashboard from '@components/admin/AdminDashboard.tsx';
 import Footer from '@components/shared/Footer.astro';
 
 export const prerender = false;
 
-// 1. Obtener la sesión activa del administrador
 const userSession = getSessionFromCookies(Astro.cookies);
 
-// 2. Administrador activo con fallback limpio
+// Regla de acceso: la consola de administración exige sesión activa y rol de administrador
+if (!userSession) {
+  return Astro.redirect('/?requireAuth=1');
+}
+if (userSession.rol !== 'Administrador') {
+  return Astro.redirect('/portal-init');
+}
+
 const defaultAdmin = administradores[0];
 const activeAdmin = userSession || defaultAdmin;
 const inicialesAdmin = getInitials(activeAdmin.nombreCompleto || activeAdmin.nombre, 'AD');
 
-// 3. Cargar catálogos actualizados desde disco
 const [postulaciones, usuarios, habitaciones] = await Promise.all([
   readJsonDb('postulaciones.json', fallbackPostulaciones),
   readJsonDb('usuarios.json', fallbackUsuarios),
   readJsonDb('habitaciones.json', fallbackHabitaciones)
 ]);
-
-// 6. Residentes admitidos y sincronización visual de habitaciones
-const residentesAceptados = usuarios.filter((u) => u.aceptado === 1 && u.habitacionId);
-
-const habitacionesSincronizadas = habitaciones.map((hab) => {
-  const ocupantes = residentesAceptados.filter((u) => u.habitacionId === hab.id);
-  const total = ocupantes.length;
-  return {
-    ...hab,
-    ocupantesActuales: total,
-    estado: total >= hab.capacidad ? 'Ocupada' : 'Disponible',
-    residentes: ocupantes
-  };
-});
-
-// 7. Métricas cuantitativas del periodo
-const pendientes = postulaciones.filter((p) => p.estado === 'Pendiente').length;
-const aprobadas = postulaciones.filter((p) => p.estado === 'Aprobada').length;
-const rechazadas = postulaciones.filter((p) => p.estado === 'Rechazada').length;
-const habDisponibles = habitacionesSincronizadas.filter((h) => h.estado === 'Disponible').length;
-
-const totalCamas = habitacionesSincronizadas.reduce((sum, h) => sum + h.capacidad, 0);
-const camasOcupadas = habitacionesSincronizadas.reduce((sum, h) => sum + h.ocupantesActuales, 0);
-const camasLibres = Math.max(0, totalCamas - camasOcupadas);
-const porcentajeOcupacion = totalCamas > 0 ? Math.round((camasOcupadas / totalCamas) * 100) : 0;
 ---
 
 <BaseLayout title="Consola de Administración - Residencias ULEAM">
-    <div class="admin-layout">
-      <!-- 1. Menú Lateral (Sidebar) Modular -->
-      <DashboardSidebar
-        pendientes={pendientes}
-        totalHabitaciones={habitacionesSincronizadas.length}
-        totalResidentes={residentesAceptados.length}
-        porcentajeOcupacion={porcentajeOcupacion}
-        activeAdmin={{
-          nombreCompleto: activeAdmin.nombreCompleto,
-          cargo: activeAdmin.cargo || 'Coordinador de Residencias',
-          rol: activeAdmin.rol,
-          iniciales: inicialesAdmin
-        }}
-      />
-
-      <!-- 2. Área Principal de Trabajo -->
-      <div class="admin-main">
-        <!-- Topbar Superior Institucional -->
-        <header class="admin-topbar">
-          <div class="breadcrumb-nav">
-            <span>Consola ULEAM</span>
-            <span>&gt;</span>
-            <strong id="breadcrumb-title">Gestión de Postulaciones 2026-2</strong>
-          </div>
-
-          <div class="topbar-actions">
-            <HelpModal client:load buttonText="Soporte" className="help-link" />
-            <div style="width: 1px; height: 22px; background-color: #E2E8F0;"></div>
-            <ExitConfirmModal
-              client:load
-              buttonText="Salir"
-              title="¿Cerrar sesión de administrador?"
-              message="Se cerrará tu sesión de gestión. Deberás ingresar nuevamente con tus credenciales institucionales."
-              confirmText="Sí, salir"
-              redirectUrl="/api/auth/logout"
-            />
-          </div>
-        </header>
-
-        <!-- Vistas Modulares del Dashboard -->
-        <VistaPostulaciones
-          postulaciones={postulaciones}
-          pendientes={pendientes}
-          aprobadas={aprobadas}
-          rechazadas={rechazadas}
-          habDisponibles={habDisponibles}
-        />
-
-        <VistaHabitaciones
-          habitaciones={habitacionesSincronizadas}
-          habDisponibles={habDisponibles}
-        />
-
-        <VistaResidentes
-          residentes={residentesAceptados}
-        />
-
-        <VistaReportes
-          totalCamas={totalCamas}
-          camasOcupadas={camasOcupadas}
-          camasLibres={camasLibres}
-          porcentajeOcupacion={porcentajeOcupacion}
-          habitaciones={habitacionesSincronizadas}
-        />
-      </div>
-    </div>
-
-    <!-- Contenedor de Datos de Habitaciones y Postulantes para el Asistente de Compatibilidad -->
-    <div id="admin-habitaciones-data" data-habitaciones={JSON.stringify(habitacionesSincronizadas)} style="display: none;"></div>
-    <div id="admin-postulantes-data" data-postulantes={JSON.stringify(usuarios.filter((u) => u.aceptado === 0))} style="display: none;"></div>
-
-    <!-- Modales Flotantes de Inspección y Visor -->
-    <ExpedienteModal />
-    <RoomManageModal />
-    <DocViewerModal />
-
-    <!-- Footer Institucional Unificado -->
-    <Footer />
-
-    <!-- Script Cliente Modular -->
-    <script src="../scripts/admin/dashboard.js"></script>
+  <AdminDashboard
+    client:load
+    activeAdmin={{
+      nombreCompleto: activeAdmin.nombreCompleto,
+      cargo: activeAdmin.cargo || 'Coordinador de Residencias',
+      rol: activeAdmin.rol,
+      iniciales: inicialesAdmin
+    }}
+    initialPostulaciones={postulaciones}
+    initialHabitaciones={habitaciones}
+    initialUsuarios={usuarios}
+  />
+  <Footer />
 </BaseLayout>

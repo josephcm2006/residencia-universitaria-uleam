@@ -20,6 +20,12 @@ export const prerender = false;
 // 1. GESTIÓN DE SESIÓN Y AUTENTICACIÓN DINÁMICA
 // ----------------------------------------------------------------------------------------
 const userSession = getSessionFromCookies(Astro.cookies);
+
+// Regla de acceso: el panel del residente exige sesión institucional activa
+if (!userSession) {
+  return Astro.redirect('/?requireAuth=1');
+}
+
 const [listaUsuarios, listaHabitaciones, listaIncidencias] = await Promise.all([
   readJsonDb('usuarios.json', usuarios),
   readJsonDb('habitaciones.json', habitacionesFallback),
