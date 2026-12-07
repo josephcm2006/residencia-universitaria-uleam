@@ -7,8 +7,12 @@ import ExpedienteModal, {
   type AdminUsuario,
 } from './ExpedienteModal';
 import RoomManageModal from './RoomManageModal';
+import PadronPanel from './PadronPanel';
+import MeritoPanel from './MeritoPanel';
+import type { Convocatoria, PadronEstudiante } from '@lib/shared/elegibilidad';
+import { construirOrdenMerito, resumenMerito } from '@lib/shared/merito';
 
-type AdminTab = 'postulaciones' | 'habitaciones' | 'residentes' | 'reportes';
+type AdminTab = 'postulaciones' | 'habitaciones' | 'residentes' | 'padron' | 'merito' | 'reportes';
 type PostulacionFilter = 'todos' | 'Pendiente' | 'Aprobada' | 'Rechazada';
 
 interface ActiveAdmin {
@@ -16,6 +20,7 @@ interface ActiveAdmin {
   cargo?: string;
   rol?: string;
   iniciales: string;
+  email?: string;
 }
 
 interface Props {
@@ -23,12 +28,16 @@ interface Props {
   initialPostulaciones: AdminPostulacion[];
   initialHabitaciones: AdminHabitacion[];
   initialUsuarios: AdminUsuario[];
+  initialPadron: PadronEstudiante[];
+  convocatoria: Convocatoria | null;
 }
 
 const TAB_TITLES: Record<AdminTab, string> = {
   postulaciones: 'Gestión de Postulaciones 2026-2',
   habitaciones: 'Inventario de Habitaciones y Cupos',
   residentes: 'Residentes Asignados',
+  padron: 'Padrón de Estudiantes Matriculados',
+  merito: 'Orden de Mérito y Puntaje Social',
   reportes: 'Reportes de Ocupación',
 };
 
@@ -37,26 +46,45 @@ export default function AdminDashboard({
   initialPostulaciones,
   initialHabitaciones,
   initialUsuarios,
+  initialPadron,
+  convocatoria,
 }: Props) {
   const [activeTab, setActiveTab] = useState<AdminTab>('postulaciones');
   const [postulaciones, setPostulaciones] = useState<AdminPostulacion[]>(initialPostulaciones);
   const [habitaciones, setHabitaciones] = useState<AdminHabitacion[]>(initialHabitaciones);
   const [usuarios, setUsuarios] = useState<AdminUsuario[]>(initialUsuarios);
+  const [padron, setPadron] = useState<PadronEstudiante[]>(initialPadron);
 
   const [statusFilter, setStatusFilter] = useState<PostulacionFilter>('todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
 
+  const filasMerito = useMemo(
+    () => construirOrdenMerito({ postulaciones, padron, usuarios }),
+    [postulaciones, padron, usuarios]
+  );
+  const resumenMeritoActual = useMemo(() => resumenMerito(filasMerito), [filasMerito]);
+
   const residentesAceptados = useMemo(
     () => usuarios.filter((u) => u.aceptado === 1 && u.habitacionId),
     [usuarios]
   );
 
-  const postulantesDisponibles = useMemo(
-    () => usuarios.filter((u) => u.aceptado === 0),
-    [usuarios]
-  );
+  // Solo pueden recibir habitación los estudiantes que YA registraron una
+  // postulación vigente. Los usuarios del padrón que nunca postularon (o cuya
+  // solicitud fue rechazada) no se muestran en la cola de asignación.
+  const postulantesDisponibles = useMemo(() => {
+    const cedulasPostuladas = new Set(
+      postulaciones
+        .filter((p) => p.estado !== 'Rechazada')
+        .map((p) => String(p.estudiante?.cedula || '').trim())
+        .filter(Boolean)
+    );
+    return usuarios.filter(
+      (u) => u.aceptado === 0 && cedulasPostuladas.has(String(u.cedula || '').trim())
+    );
+  }, [usuarios, postulaciones]);
 
   const habitacionesSincronizadas = useMemo(
     () =>
@@ -170,25 +198,6 @@ export default function AdminDashboard({
     }
   };
 
-  const handleExportJson = () => {
-    const data = postulaciones.map((p) => ({
-      id: p.id,
-      estudiante: p.estudiante.nombre,
-      correo: p.estudiante.correo,
-      cedula: p.estudiante.cedula,
-      carrera: p.estudiante.carrera,
-      fecha: p.fechaPostulacion,
-      estado: p.estado,
-    }));
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data, null, 2));
-    const anchor = document.createElement('a');
-    anchor.setAttribute('href', dataStr);
-    anchor.setAttribute('download', 'postulaciones_uleam.json');
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-  };
-
   const habsEdificioA = habitacionesSincronizadas.filter((h) => h.edificio?.includes('Edificio A'));
   const camasEdificioA = habsEdificioA.reduce((sum, h) => sum + h.capacidad, 0);
   const ocupadasEdificioA = habsEdificioA.reduce((sum, h) => sum + h.ocupantesActuales, 0);
@@ -255,6 +264,41 @@ export default function AdminDashboard({
               <span className="sidebar-nav-title" style={{ marginTop: '14px' }}>
                 Administración
               </span>
+
+              <button
+                type="button"
+                className={`nav-item-btn ${activeTab === 'padron' ? 'active' : ''}`}
+                onClick={() => setActiveTab('padron')}
+              >
+                <span className="nav-label">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    <path d="M9 12h6" />
+                    <path d="M9 16h6" />
+                  </svg>
+                  Padrón
+                </span>
+                <span className="nav-badge">{padron.length}</span>
+              </button>
+
+              <button
+                type="button"
+                className={`nav-item-btn ${activeTab === 'merito' ? 'active' : ''}`}
+                onClick={() => setActiveTab('merito')}
+              >
+                <span className="nav-label">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M8 21h8" />
+                    <path d="M12 17v4" />
+                    <path d="M7 4h10v3a5 5 0 0 1-10 0z" />
+                    <path d="M17 5h2a2 2 0 0 1 0 4h-1" />
+                    <path d="M7 5H5a2 2 0 0 0 0 4h1" />
+                  </svg>
+                  Orden de Mérito
+                </span>
+                <span className="nav-badge">{resumenMeritoActual.enConcurso}</span>
+              </button>
 
               <button
                 type="button"
@@ -331,21 +375,6 @@ export default function AdminDashboard({
                 <div>
                   <h1>Revisión de Postulaciones</h1>
                   <p>Evalúa las solicitudes de alojamiento universitario, revisa los soportes y dictamina la asignación.</p>
-                </div>
-                <div style={{ display: 'flex', gap: '10px' }}>
-                  <button
-                    type="button"
-                    className="btn-inspect"
-                    onClick={handleExportJson}
-                    style={{ backgroundColor: '#0F172A', padding: '9px 16px', border: '1px solid #334155', color: '#FFFFFF' }}
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span>Exportar JSON</span>
-                  </button>
                 </div>
               </div>
 
@@ -700,9 +729,41 @@ export default function AdminDashboard({
                             <span style={{ fontSize: '12.5px' }}>{res.carrera}</span>
                           </td>
                           <td>
-                            <span style={{ backgroundColor: '#F3F4F6', padding: '4px 8px', fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontWeight: 600, fontSize: '12px', color: '#111827', border: '1px solid #D1D5DB' }}>
-                              Habitación {res.habitacionNumero || 'Asignada'} ({res.edificio || 'Edificio A'})
-                            </span>
+                            <div
+                              style={{
+                                display: 'inline-flex',
+                                flexDirection: 'column',
+                                gap: '2px',
+                                background: '#F3F4F6',
+                                border: '1px solid #D1D5DB',
+                                padding: '5px 9px',
+                                maxWidth: '100%'
+                              }}
+                            >
+                              <strong
+                                style={{
+                                  fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+                                  fontWeight: 700,
+                                  fontSize: '12px',
+                                  color: '#111827',
+                                  lineHeight: 1.3,
+                                  whiteSpace: 'nowrap'
+                                }}
+                              >
+                                Habitación {res.habitacionNumero || 'Sin asignar'}
+                              </strong>
+                              <span
+                                style={{
+                                  fontSize: '10.5px',
+                                  color: '#475569',
+                                  lineHeight: 1.3,
+                                  letterSpacing: '0.02em'
+                                }}
+                              >
+                                {res.edificio || 'Edificio A'}
+                                {res.piso ? ` · ${res.piso}` : ''}
+                              </span>
+                            </div>
                           </td>
                           <td>
                             <span style={{ color: '#111827', fontWeight: 600, fontSize: '12px' }}>
@@ -729,7 +790,28 @@ export default function AdminDashboard({
             </main>
           )}
 
-          {/* Vista 4: Reportes */}
+          {/* Vista 4: Padrón */}
+          {activeTab === 'padron' && (
+            <PadronPanel
+              padron={padron}
+              usuarios={usuarios}
+              postulaciones={postulaciones}
+              convocatoria={convocatoria}
+              adminEmail={activeAdmin.email || 'admin.residencia@uleam.edu.ec'}
+              onPadronChange={setPadron}
+            />
+          )}
+
+          {/* Vista 5: Orden de Mérito */}
+          {activeTab === 'merito' && (
+            <MeritoPanel
+              filas={filasMerito}
+              habitaciones={habitacionesSincronizadas}
+              onOpenExpediente={(postulacionId) => setSelectedPostId(postulacionId)}
+            />
+          )}
+
+          {/* Vista 6: Reportes */}
           {activeTab === 'reportes' && (
             <main className="admin-content-view">
               <div className="view-header">
@@ -824,6 +906,9 @@ export default function AdminDashboard({
       <ExpedienteModal
         postulacion={selectedPostulacion}
         habitaciones={habitacionesSincronizadas}
+        padron={padron}
+        todasPostulaciones={postulaciones}
+        usuarios={usuarios}
         onClose={() => setSelectedPostId(null)}
         onUpdateStatus={handleUpdatePostulacionStatus}
       />
@@ -831,6 +916,8 @@ export default function AdminDashboard({
       <RoomManageModal
         habitacion={selectedRoom}
         postulantesDisponibles={postulantesDisponibles}
+        padron={padron}
+        postulaciones={postulaciones}
         onClose={() => setSelectedRoomId(null)}
         onAssignOrRelease={handleAssignOrRelease}
       />

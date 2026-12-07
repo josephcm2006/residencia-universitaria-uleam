@@ -1,4 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import type { PadronEstudiante } from '@lib/shared/elegibilidad';
+import {
+  evaluarCompatibilidad,
+  resolverGenero,
+  type OcupanteCompatibilidad
+} from '@lib/shared/compatibilidad';
+import {
+  construirOrdenMerito,
+  evaluarMerito,
+  type NivelMerito
+} from '@lib/shared/merito';
 
 export interface AdminHabitacion {
   id: string;
@@ -43,7 +54,18 @@ export interface AdminPostulacion {
     cedula: string;
     carrera: string;
     facultad?: string;
+    semestre?: string;
+    ciudadOrigen?: string;
+    genero?: string | null;
+    padronVerificado?: boolean;
   };
+  documentos?: Array<{
+    id?: string;
+    tipo?: string;
+    archivo?: string;
+    tamano?: string;
+    estado?: string;
+  }>;
   situacionSocioeconomica?: {
     ingresoMensual?: string;
     egresosMensuales?: string;
@@ -69,9 +91,7 @@ export interface AdminPostulacion {
 }
 
 export function inferStudentGender(nombreCompleto?: string): 'Femenino' | 'Masculino' {
-  const nombreNorm = String(nombreCompleto || '').toLowerCase();
-  const femaleHints = ['maría', 'maria', 'elena', 'ana', 'laura', 'sofia', 'carla', 'paula'];
-  return femaleHints.some((h) => nombreNorm.includes(h)) ? 'Femenino' : 'Masculino';
+  return resolverGenero({ estudiante: { nombre: nombreCompleto } }, null);
 }
 
 function getConvivenciaChipLabels(conv: AdminPostulacion['condicionesConvivencia']): string[] {
@@ -100,59 +120,30 @@ function getConvivenciaChipLabels(conv: AdminPostulacion['condicionesConvivencia
   return chips;
 }
 
-function evaluateRoomForApplicant(post: AdminPostulacion, hab?: AdminHabitacion) {
-  if (!hab) return null;
-  const generoEstudiante = inferStudentGender(post.estudiante?.nombre);
-  const alertas: string[] = [];
-  const coincidencias: string[] = [];
-  let score = 95;
-
-  if (hab.genero && hab.genero !== generoEstudiante) {
-    alertas.push(
-      `Alerta Crítica de Género: Habitación ${hab.numero} designada para género ${hab.genero} y el postulante es de género ${generoEstudiante}. (Separación obligatoria por normativa ULEAM).`
+export function resolverOcupantes(
+  habitacion: AdminHabitacion,
+  padron?: PadronEstudiante[],
+  postulaciones?: AdminPostulacion[]
+): OcupanteCompatibilidad[] {
+  return (habitacion.residentes || []).map((residente) => {
+    const registro = padron?.find((p) => String(p.cedula) === String(residente.cedula));
+    const postulacion = postulaciones?.find(
+      (p) => String(p.estudiante?.cedula) === String(residente.cedula)
     );
-    score = 0;
-  }
-
-  const vacantes = hab.capacidad - (hab.ocupantesActuales || 0);
-  if (vacantes <= 0) {
-    alertas.push(
-      `Capacidad Completa: El dormitorio no cuenta con camas desocupadas (${hab.ocupantesActuales}/${hab.capacidad} ocupadas).`
-    );
-    score = Math.min(score, 35);
-  } else {
-    coincidencias.push(`✓ Disponibilidad física: ${vacantes} cama(s) disponible(s).`);
-  }
-
-  if (post.accesibilidad?.requiere && !hab.accesibilidad) {
-    alertas.push(
-      'Accesibilidad reducida: El estudiante declaró necesidad de movilidad y este dormitorio no está adaptado con rampas.'
-    );
-    score = Math.min(score, 50);
-  } else if (post.accesibilidad?.requiere && hab.accesibilidad) {
-    coincidencias.push('✓ Dormitorio en planta baja totalmente adaptado para accesibilidad.');
-  }
-
-  const conv = post.condicionesConvivencia;
-  if (conv?.mascotas === 'sin_mascotas') {
-    coincidencias.push('✓ Habitación libre de mascotas / ambiente seguro ante alergias y asma.');
-  } else if (conv?.mascotas === 'posee_asistencia') {
-    coincidencias.push('✓ Requiere habitación compatible con animal de asistencia certificado.');
-  }
-
-  if (conv?.climatizacion === 'frio' && !hab.amenidades?.some((a) => a.toLowerCase().includes('aire'))) {
-    alertas.push('Climatización: El estudiante prefiere A/C frío y la habitación no tiene unidad de aire acondicionado.');
-    score = Math.max(30, score - 20);
-  } else if (conv?.climatizacion) {
-    coincidencias.push('✓ Climatización y ventilación compatibles.');
-  }
-
-  return { score, alertas, coincidencias };
+    return {
+      nombre: residente.nombreCompleto || residente.nombre,
+      genero: registro?.genero ?? null,
+      condicionesConvivencia: postulacion?.condicionesConvivencia ?? null
+    };
+  });
 }
 
 interface Props {
   postulacion: AdminPostulacion | null;
   habitaciones: AdminHabitacion[];
+  padron?: PadronEstudiante[];
+  todasPostulaciones?: AdminPostulacion[];
+  usuarios?: AdminUsuario[];
   onClose: () => void;
   onUpdateStatus: (
     postId: string,
@@ -167,7 +158,23 @@ const DEMO_DOCS = [
   { title: 'Certificado de Matrícula', file: 'matricula_2026.pdf', size: '1.8 MB' },
 ];
 
-export default function ExpedienteModal({ postulacion, habitaciones, onClose, onUpdateStatus }: Props) {
+const MERITO_COLORES: Record<NivelMerito, { bg: string; border: string; text: string }> = {
+  'Prioridad alta': { bg: '#F0FDF4', border: '#86EFAC', text: '#166534' },
+  'Prioridad media-alta': { bg: '#EFF6FF', border: '#BFDBFE', text: '#1D4ED8' },
+  'Prioridad media': { bg: '#FFFBEB', border: '#FDE68A', text: '#B45309' },
+  'Prioridad baja': { bg: '#FFF7ED', border: '#FED7AA', text: '#C2410C' },
+  'Prioridad mínima': { bg: '#F9FAFB', border: '#E5E7EB', text: '#6B7280' }
+};
+
+export default function ExpedienteModal({
+  postulacion,
+  habitaciones,
+  padron = [],
+  todasPostulaciones = [],
+  usuarios = [],
+  onClose,
+  onUpdateStatus
+}: Props) {
   const [selectedHabId, setSelectedHabId] = useState('');
   const [notas, setNotas] = useState('');
   const [viewerDoc, setViewerDoc] = useState<{ title: string; file: string; size: string } | null>(null);
@@ -175,19 +182,80 @@ export default function ExpedienteModal({ postulacion, habitaciones, onClose, on
 
   useEffect(() => {
     if (!postulacion) return;
+
+    const genero = resolverGenero(postulacion, padron);
+    const ranking = habitaciones
+      .map((hab) => ({
+        id: hab.id,
+        score:
+          evaluarCompatibilidad(postulacion, hab, {
+            generoEstudiante: genero,
+            ocupantes: resolverOcupantes(hab, padron, todasPostulaciones)
+          })?.score ?? 0
+      }))
+      .sort((a, b) => b.score - a.score);
+
     const defaultHab =
+      ranking.find((r) => r.score > 0)?.id ||
       habitaciones.find((h) => h.id === postulacion.habitacionSugerida)?.id ||
       habitaciones[0]?.id ||
       '';
+
     setSelectedHabId(defaultHab);
     setNotas(postulacion.observacionesAdmin || '');
     setViewerDoc(null);
-  }, [postulacion, habitaciones]);
+  }, [postulacion, habitaciones, padron, todasPostulaciones]);
+
+  const meritoInfo = useMemo(() => {
+    if (!postulacion) return null;
+
+    const cedula = String(postulacion.estudiante?.cedula || '').trim();
+    const correo = String(postulacion.estudiante?.correo || '').trim().toLowerCase();
+    const registro =
+      padron.find(
+        (p) =>
+          (cedula && String(p.cedula).trim() === cedula) ||
+          (correo && String(p.email).trim().toLowerCase() === correo)
+      ) || null;
+
+    const resultado = evaluarMerito(postulacion, registro);
+    const filas = construirOrdenMerito({ postulaciones: todasPostulaciones, padron, usuarios });
+    const fila =
+      filas.find((f) => String(f.postulacion.id) === String(postulacion.id)) ||
+      filas.find((f) => String(f.postulacion.estudiante?.cedula) === cedula) ||
+      null;
+
+    const totalGenero = fila
+      ? filas.filter((f) => f.situacion === 'EN_CONCURSO' && f.genero === fila.genero).length
+      : 0;
+
+    return { resultado, fila, totalGenero };
+  }, [postulacion, padron, todasPostulaciones, usuarios]);
 
   if (!postulacion) return null;
 
+  const generoEstudiante = resolverGenero(postulacion, padron);
+  // Ranking completo: el sistema ordena las habitaciones de mejor a peor encaje.
+  const sugerencias = habitaciones
+    .map((habitacion) => ({
+      habitacion,
+      compatibilidad: evaluarCompatibilidad(postulacion, habitacion, {
+        generoEstudiante,
+        ocupantes: resolverOcupantes(habitacion, padron, todasPostulaciones)
+      }) as NonNullable<ReturnType<typeof evaluarCompatibilidad>>
+    }))
+    .sort(
+      (a, b) =>
+        b.compatibilidad.score - a.compatibilidad.score ||
+        String(a.habitacion.numero).localeCompare(String(b.habitacion.numero))
+    );
+
+  const mejorSugerencia = sugerencias.find((s) => s.compatibilidad.score > 0) || null;
   const selectedHab = habitaciones.find((h) => h.id === selectedHabId);
-  const compat = evaluateRoomForApplicant(postulacion, selectedHab);
+  const compat = evaluarCompatibilidad(postulacion, selectedHab, {
+    generoEstudiante,
+    ocupantes: selectedHab ? resolverOcupantes(selectedHab, padron, todasPostulaciones) : []
+  });
   const convChips = getConvivenciaChipLabels(postulacion.condicionesConvivencia);
 
   const statusColor =
@@ -196,6 +264,31 @@ export default function ExpedienteModal({ postulacion, habitaciones, onClose, on
       : postulacion.estado === 'Rechazada'
         ? '#DC2626'
         : '#D97706';
+
+  const compatVista = compat
+    ? {
+        COMPATIBLE: {
+          color: '#059669',
+          etiqueta: `COMPATIBLE (${compat.score}%)`,
+          nota: 'Recomendada para dictamen'
+        },
+        MODERADA: {
+          color: '#D97706',
+          etiqueta: `COMPATIBILIDAD MODERADA (${compat.score}%)`,
+          nota: 'Requiere mediación'
+        },
+        BAJA: {
+          color: '#B45309',
+          etiqueta: `COMPATIBILIDAD BAJA (${compat.score}%)`,
+          nota: 'Revisar manualmente'
+        },
+        INCOMPATIBLE: {
+          color: '#DC2626',
+          etiqueta: `INCOMPATIBLE (${compat.score}%)`,
+          nota: 'Conflicto de normativa'
+        }
+      }[compat.nivel]
+    : null;
 
   const handleDecision = async (estado: 'Aprobada' | 'Rechazada') => {
     setSubmitting(true);
@@ -349,6 +442,92 @@ export default function ExpedienteModal({ postulacion, habitaciones, onClose, on
               </div>
             </div>
 
+            <div className="detail-section" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E5E7EB' }}>
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M8 21h8" />
+                  <path d="M12 17v4" />
+                  <path d="M7 4h10v3a5 5 0 0 1-10 0z" />
+                  <path d="M17 5h2a2 2 0 0 1 0 4h-1" />
+                  <path d="M7 5H5a2 2 0 0 0 0 4h1" />
+                </svg>
+                <span>Puntaje Social y Orden de Mérito</span>
+              </h4>
+
+              {meritoInfo ? (
+                <>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                      <strong
+                        style={{
+                          fontSize: '30px',
+                          lineHeight: 1,
+                          color: MERITO_COLORES[meritoInfo.resultado.nivel].text
+                        }}
+                      >
+                        {meritoInfo.resultado.puntaje}
+                      </strong>
+                      <span style={{ fontSize: '13px', color: '#64748B', fontWeight: 700 }}>/ 100</span>
+                      <span
+                        style={{
+                          marginLeft: '6px',
+                          padding: '4px 10px',
+                          fontSize: '10.5px',
+                          fontWeight: 800,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.04em',
+                          border: `1px solid ${MERITO_COLORES[meritoInfo.resultado.nivel].border}`,
+                          background: MERITO_COLORES[meritoInfo.resultado.nivel].bg,
+                          color: MERITO_COLORES[meritoInfo.resultado.nivel].text
+                        }}
+                      >
+                        {meritoInfo.resultado.nivel}
+                      </span>
+                    </div>
+
+                    <span style={{ fontSize: '12px', color: '#334155', fontWeight: 600 }}>
+                      {meritoInfo.fila?.situacion === 'EN_CONCURSO'
+                        ? `Puesto ${meritoInfo.fila.posicion}° de ${meritoInfo.totalGenero} postulaciones en concurso (${meritoInfo.fila.genero})`
+                        : meritoInfo.fila?.situacion === 'ADJUDICADO'
+                          ? 'Fuera de concurso: ya cuenta con plaza adjudicada.'
+                          : meritoInfo.fila?.situacion === 'RECHAZADA'
+                            ? 'Postulación rechazada: no participa del orden de mérito.'
+                            : 'Sin puesto asignado.'}
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '6px' }}>
+                    {meritoInfo.resultado.componentes.map((componente) => (
+                      <div key={componente.clave} style={{ border: '1px solid #E2E8F0', background: '#F8FAFC', padding: '7px 9px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '6px' }}>
+                          <span style={{ fontSize: '10px', fontWeight: 800, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                            {componente.etiqueta}
+                          </span>
+                          <strong style={{ fontSize: '11.5px', color: componente.puntaje > 0 ? '#0F172A' : '#94A3B8' }}>
+                            {componente.puntaje}/{componente.maximo}
+                          </strong>
+                        </div>
+                        <span style={{ display: 'block', fontSize: '10.5px', color: '#64748B', marginTop: '2px' }}>
+                          {componente.detalle}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {meritoInfo.resultado.observaciones.length > 0 && (
+                    <div style={{ marginTop: '9px', padding: '8px 10px', background: '#FFFBEB', border: '1px solid #FDE68A', color: '#92400E', fontSize: '11.5px' }}>
+                      <strong style={{ display: 'block', marginBottom: '2px' }}>Datos por completar antes de dictaminar</strong>
+                      {meritoInfo.resultado.observaciones.map((observacion) => (
+                        <div key={observacion}>· {observacion}</div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <span style={{ fontSize: '12px', color: '#64748B' }}>Sin datos suficientes para calcular el mérito.</span>
+              )}
+            </div>
+
             <div className="detail-section">
               <h4>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -392,8 +571,40 @@ export default function ExpedienteModal({ postulacion, habitaciones, onClose, on
                 <span>Asignación Manual de Habitación</span>
               </h4>
               <p style={{ fontSize: '12px', color: '#4B5563', marginBottom: '8px' }}>
-                Selecciona la habitación a adjudicar. El sistema evalúa choques normativos y compatibilidad en tiempo real:
+                El sistema ordena las habitaciones por compatibilidad y marca en tiempo real los choques normativos.
+                Género del postulante: <strong>{generoEstudiante}</strong>{' '}
+                <span style={{ color: '#64748B' }}>(fuente: padrón institucional)</span>.
               </p>
+
+              {mejorSugerencia && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    padding: '9px 12px',
+                    marginBottom: '8px',
+                    background: '#F0FDF4',
+                    border: '1px solid #BBF7D0',
+                    fontSize: '12px',
+                    color: '#166534'
+                  }}
+                >
+                  <span>
+                    <strong>Sugerencia automática:</strong> Habitación {mejorSugerencia.habitacion.numero} ·{' '}
+                    {mejorSugerencia.compatibilidad.score}% de compatibilidad
+                  </span>
+                  <button
+                    type="button"
+                    className="btn-inspect"
+                    style={{ background: '#FFFFFF', border: '1px solid #86EFAC', color: '#166534', padding: '5px 10px' }}
+                    onClick={() => setSelectedHabId(mejorSugerencia.habitacion.id)}
+                  >
+                    Aplicar
+                  </button>
+                </div>
+              )}
 
               <select
                 value={selectedHabId}
@@ -411,11 +622,12 @@ export default function ExpedienteModal({ postulacion, habitaciones, onClose, on
                   cursor: 'pointer',
                 }}
               >
-                {habitaciones.map((hab) => {
+                {sugerencias.map(({ habitacion: hab, compatibilidad }) => {
                   const vacantes = hab.capacidad - (hab.ocupantesActuales || 0);
                   return (
                     <option key={hab.id} value={hab.id}>
-                      Habitación {hab.numero} ({hab.tipo}) · Género: {hab.genero} · {vacantes} vacante(s) libre(s)
+                      {compatibilidad.score}% · Habitación {hab.numero} ({hab.tipo}) · Género: {hab.genero} ·{' '}
+                      {vacantes} vacante(s)
                     </option>
                   );
                 })}
@@ -427,34 +639,29 @@ export default function ExpedienteModal({ postulacion, habitaciones, onClose, on
                 ) : (
                   <>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      {compat.score === 0 ? (
-                        <>
-                          <span style={{ background: '#F3F4F6', border: '1px solid #DC2626', color: '#DC2626', fontWeight: 700, padding: '4px 10px', fontSize: '11px', textTransform: 'uppercase' }}>
-                            INCOMPATIBLE (0%)
-                          </span>
-                          <span style={{ fontSize: '11px', color: '#DC2626', fontWeight: 600, textTransform: 'uppercase' }}>
-                            Conflicto de Normativa
-                          </span>
-                        </>
-                      ) : compat.score >= 80 ? (
-                        <>
-                          <span style={{ background: '#F3F4F6', border: '1px solid #059669', color: '#059669', fontWeight: 700, padding: '4px 10px', fontSize: '11px', textTransform: 'uppercase' }}>
-                            COMPATIBLE ({compat.score}%)
-                          </span>
-                          <span style={{ fontSize: '11px', color: '#059669', fontWeight: 600, textTransform: 'uppercase' }}>
-                            Recomendada para Dictamen
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <span style={{ background: '#F3F4F6', border: '1px solid #D97706', color: '#D97706', fontWeight: 700, padding: '4px 10px', fontSize: '11px', textTransform: 'uppercase' }}>
-                            COMPATIBILIDAD MODERADA ({compat.score}%)
-                          </span>
-                          <span style={{ fontSize: '11px', color: '#D97706', fontWeight: 600, textTransform: 'uppercase' }}>
-                            Requiere mediación
-                          </span>
-                        </>
-                      )}
+                      <span
+                        style={{
+                          background: '#F3F4F6',
+                          border: `1px solid ${compatVista?.color || '#D1D5DB'}`,
+                          color: compatVista?.color || '#6B7280',
+                          fontWeight: 700,
+                          padding: '4px 10px',
+                          fontSize: '11px',
+                          textTransform: 'uppercase'
+                        }}
+                      >
+                        {compatVista?.etiqueta || 'SIN EVALUAR'}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          color: compatVista?.color || '#6B7280',
+                          fontWeight: 600,
+                          textTransform: 'uppercase'
+                        }}
+                      >
+                        {compatVista?.nota}
+                      </span>
                     </div>
                     {compat.alertas.length > 0 && (
                       <div style={{ color: '#991B1B', marginBottom: '6px' }}>

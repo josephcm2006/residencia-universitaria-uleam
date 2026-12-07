@@ -132,8 +132,13 @@ export async function POST({ request, cookies }) {
     // ------------------------------------------------------------------------
     // PASO 8: DETERMINAR LA RUTA DE DESTINO SEGÚN EL ROL
     // ------------------------------------------------------------------------
-    // Administradores van a '/dashboard', Estudiantes a '/portal-init'
-    const rutaDestino = esAdmin ? '/dashboard' : '/portal-init';
+    // Administradores van a '/dashboard'. Los estudiantes con plaza adjudicada
+    // entran directo a su panel de residente; el resto al portal estudiantil.
+    const rutaDestino = esAdmin
+      ? '/dashboard'
+      : usuarioEncontrado.aceptado === 1
+        ? '/residente-dashboard'
+        : '/portal-init';
 
     // ------------------------------------------------------------------------
     // PASO 9: RESPUESTA EXITOSA (HTTP 200)

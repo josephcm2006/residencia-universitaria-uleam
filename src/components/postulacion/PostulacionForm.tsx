@@ -5,6 +5,7 @@ import { validarArchivoIndividual } from '@lib/validators/postulacion/validadorA
 import ConvivenciaModal, { type CondicionesConvivencia } from './ConvivenciaModal';
 import PostulationErrorModal from './PostulationErrorModal.jsx';
 import AnimacionPostulacion from './AnimacionPostulacion.jsx';
+import type { PadronEstudiante } from '@lib/shared/elegibilidad';
 
 export interface EstudianteProp {
   nombre: string;
@@ -42,6 +43,8 @@ type ArchivoKey =
 interface Props {
   estudiante: EstudianteProp;
   postulacionesExistentes: PostulacionExistenteResumen[];
+  padron?: PadronEstudiante | null;
+  fechaLimite?: string;
 }
 
 const DRAFT_STORAGE_KEY = 'postulacion_borrador_uleam';
@@ -128,7 +131,12 @@ function getConvivenciaChips(data: CondicionesConvivencia | null) {
   return chips;
 }
 
-export default function PostulacionForm({ estudiante, postulacionesExistentes }: Props) {
+export default function PostulacionForm({
+  estudiante,
+  postulacionesExistentes,
+  padron = null,
+  fechaLimite = '30 oct 2026 · 17:00'
+}: Props) {
   const [nombre, setNombre] = useState(estudiante.nombre);
   const [carrera, setCarrera] = useState(estudiante.carrera);
   const [integrantes, setIntegrantes] = useState('');
@@ -141,7 +149,11 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
   const [ref2Telefono, setRef2Telefono] = useState('');
   const [ingresoMensual, setIngresoMensual] = useState('');
   const [egresosMensuales, setEgresosMensuales] = useState('');
-  const [accesibilidad, setAccesibilidad] = useState('');
+  const [accesibilidad, setAccesibilidad] = useState(
+    padron?.requiereAccesibilidad
+      ? 'Requiere habitación adaptada (registrado y verificado en el padrón institucional).'
+      : ''
+  );
   const [grupoVulnerable, setGrupoVulnerable] = useState('');
   const [consentimientos, setConsentimientos] = useState({
     autenticidad: false,
@@ -152,7 +164,6 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
   const [archivos, setArchivos] = useState<Partial<Record<ArchivoKey, ArchivoMeta>>>({});
 
   const [convModalOpen, setConvModalOpen] = useState(false);
-  const [jsonModalOpen, setJsonModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -205,6 +216,8 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
         carrera: carrera.trim(),
         correo: estudiante.correo.trim(),
         cedula: estudiante.cedula.trim(),
+        genero: padron?.genero || null,
+        padronVerificado: Boolean(padron),
       },
       hogar: { integrantes, dependientes },
       referencias: [
@@ -243,6 +256,7 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
       consentimientos,
       condicionesConvivencia,
       archivos,
+      padron,
     ]
   );
 
@@ -366,9 +380,7 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
           localStorage.setItem('postulacion_final_uleam', JSON.stringify(result.postulacion));
         } catch {}
         window.setTimeout(() => {
-          if (!window.location.pathname.includes('/postulado')) {
-            window.location.href = `/postulado?id=${encodeURIComponent(result.postulacion.id)}`;
-          }
+          window.location.href = '/api/auth/logout';
         }, 1800);
         return;
       }
@@ -465,6 +477,27 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
                 <p>Información verificada automáticamente desde tu cuenta institucional ULEAM.</p>
               </div>
             </div>
+            {padron && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '10px',
+                  marginBottom: '16px',
+                  padding: '10px 12px',
+                  background: '#F0FDF4',
+                  border: '1px solid #BBF7D0',
+                  fontSize: '11.5px',
+                  color: '#166534'
+                }}
+              >
+                <strong>✓ Identidad verificada en el padrón institucional</strong>
+                <span>· Matrícula {padron.matriculaVigente ? 'vigente' : 'no vigente'} ({padron.periodo})</span>
+                <span>· Género registrado: {padron.genero}</span>
+                {padron.requiereAccesibilidad && <span>· Accesibilidad acreditada</span>}
+              </div>
+            )}
             <div className="grid-3">
               <div className="field-group">
                 <label>Nombre completo</label>
@@ -865,9 +898,6 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
           <div className="submit-bar">
             <span className="secure-text">🔒 Tus datos se gestionan mediante conexión institucional cifrada.</span>
             <div className="submit-actions">
-              <button type="button" className="btn-outline" onClick={() => setJsonModalOpen(true)}>
-                Ver datos en JSON
-              </button>
               <button type="submit" className="btn-primary" disabled={submitting}>
                 {submitting ? 'Enviando postulación...' : 'Guardar y Enviar postulación'}
               </button>
@@ -954,62 +984,6 @@ export default function PostulacionForm({ estudiante, postulacionesExistentes }:
           showToast('Condiciones de convivencia configuradas.');
         }}
       />
-
-      {jsonModalOpen && (
-        <div
-          style={{
-            display: 'flex',
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0,0,0,0.7)',
-            zIndex: 99999,
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px',
-          }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setJsonModalOpen(false);
-          }}
-        >
-          <div
-            style={{
-              background: '#ffffff',
-              maxWidth: '600px',
-              width: '100%',
-              maxHeight: '85vh',
-              borderRadius: '4px',
-              display: 'flex',
-              flexDirection: 'column',
-              overflow: 'hidden',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
-            }}
-          >
-            <div style={{ padding: '16px 20px', background: '#18181B', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong style={{ fontSize: '14px' }}>Datos de la Postulación (Estructura JSON)</strong>
-              <button
-                type="button"
-                onClick={() => setJsonModalOpen(false)}
-                style={{ background: 'transparent', border: 'none', color: '#ffffff', fontSize: '18px', cursor: 'pointer' }}
-              >
-                ✕
-              </button>
-            </div>
-            <div style={{ padding: '20px', overflowY: 'auto', flex: 1 }}>
-              <p style={{ fontSize: '12px', color: '#666', marginBottom: '12px' }}>
-                Esta es la información que se recolecta de tus campos escritos y archivos seleccionados para ser guardada:
-              </p>
-              <pre style={{ background: '#F4F4F5', padding: '14px', fontSize: '12px', fontFamily: 'monospace', whiteSpace: 'pre-wrap', wordBreak: 'break-all', border: '1px solid #E4E4E7' }}>
-                {JSON.stringify(payload, null, 2)}
-              </pre>
-            </div>
-            <div style={{ padding: '14px 20px', background: '#FBFBF9', borderTop: '1px solid #E4E4E7', textAlign: 'right' }}>
-              <button type="button" className="btn-primary" style={{ padding: '8px 18px', fontSize: '12px' }} onClick={() => setJsonModalOpen(false)}>
-                Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

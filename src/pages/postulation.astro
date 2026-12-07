@@ -7,6 +7,9 @@ import { readJsonDb } from '@lib/server/jsonDb';
 import { findMatchingUser, getInitials, getSessionFromCookies } from '@lib/server/session';
 import usuarios from '@data/usuarios.json';
 import fallbackPostulaciones from '@data/postulaciones.json';
+import fallbackPadron from '@data/padron.json';
+import convocatoria from '@data/convocatoria.json';
+import { evaluarElegibilidad } from '@lib/shared/elegibilidad';
 
 // Componentes
 import HelpModal from '@components/shared/HelpModal.jsx';
@@ -27,9 +30,10 @@ if (!userSession) {
   return Astro.redirect('/?requireAuth=1');
 }
 
-const [listaUsuarios, listaPostulaciones] = await Promise.all([
+const [listaUsuarios, listaPostulaciones, listaPadron] = await Promise.all([
   readJsonDb('usuarios.json', usuarios),
-  readJsonDb('postulaciones.json', fallbackPostulaciones)
+  readJsonDb('postulaciones.json', fallbackPostulaciones),
+  readJsonDb('padron.json', fallbackPadron)
 ]);
 
 const estudiantePostulante = listaUsuarios.find((u) => u.aceptado === 0) || listaUsuarios[0];
@@ -70,7 +74,21 @@ const postExistente = listaPostulaciones.find(
 );
 
 if (postExistente) {
-  return Astro.redirect(`/postulado?id=${postExistente.id}`);
+  return Astro.redirect('/portal-init');
+}
+
+// 3. Validar elegibilidad contra el padrón institucional y la convocatoria activa
+const elegibilidad = evaluarElegibilidad({
+  cedula,
+  email: correo,
+  padron: listaPadron,
+  postulaciones: listaPostulaciones,
+  usuario: usuarioEncontrado,
+  convocatoria
+});
+
+if (!elegibilidad.elegible) {
+  return Astro.redirect(`/portal-init?elegibilidad=${elegibilidad.codigo}`);
 }
 ---
 
@@ -128,6 +146,8 @@ if (postExistente) {
     <PostulacionForm
       client:load
       estudiante={estudiante}
+      padron={elegibilidad.padron}
+      fechaLimite={convocatoria.fechaFinTexto}
       postulacionesExistentes={listaPostulaciones.map((p) => ({
         cedula: p.estudiante?.cedula,
         correo: p.estudiante?.correo,

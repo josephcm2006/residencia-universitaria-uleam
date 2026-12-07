@@ -8,6 +8,8 @@ import administradores from '@data/administradores.json';
 import fallbackPostulaciones from '@data/postulaciones.json';
 import fallbackHabitaciones from '@data/habitaciones.json';
 import fallbackUsuarios from '@data/usuarios.json';
+import fallbackPadron from '@data/padron.json';
+import convocatoria from '@data/convocatoria.json';
 import AdminDashboard from '@components/admin/AdminDashboard.tsx';
 import Footer from '@components/shared/Footer.astro';
 
@@ -27,10 +29,11 @@ const defaultAdmin = administradores[0];
 const activeAdmin = userSession || defaultAdmin;
 const inicialesAdmin = getInitials(activeAdmin.nombreCompleto || activeAdmin.nombre, 'AD');
 
-const [postulaciones, usuarios, habitaciones] = await Promise.all([
+const [postulaciones, usuarios, habitaciones, padron] = await Promise.all([
   readJsonDb('postulaciones.json', fallbackPostulaciones),
   readJsonDb('usuarios.json', fallbackUsuarios),
-  readJsonDb('habitaciones.json', fallbackHabitaciones)
+  readJsonDb('habitaciones.json', fallbackHabitaciones),
+  readJsonDb('padron.json', fallbackPadron)
 ]);
 ---
 
@@ -41,11 +44,14 @@ const [postulaciones, usuarios, habitaciones] = await Promise.all([
       nombreCompleto: activeAdmin.nombreCompleto,
       cargo: activeAdmin.cargo || 'Coordinador de Residencias',
       rol: activeAdmin.rol,
-      iniciales: inicialesAdmin
+      iniciales: inicialesAdmin,
+      email: activeAdmin.email
     }}
     initialPostulaciones={postulaciones}
     initialHabitaciones={habitaciones}
     initialUsuarios={usuarios}
+    initialPadron={padron}
+    convocatoria={convocatoria}
   />
   <Footer />
 </BaseLayout>

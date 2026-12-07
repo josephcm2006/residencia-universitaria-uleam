@@ -7,9 +7,13 @@ import { readJsonDb } from '@lib/server/jsonDb';
 import { findMatchingUser, getInitials, getSessionFromCookies } from '@lib/server/session';
 import usuarios from '@data/usuarios.json';
 import fallbackPostulaciones from '@data/postulaciones.json';
+import fallbackPadron from '@data/padron.json';
+import convocatoria from '@data/convocatoria.json';
+import { evaluarElegibilidad } from '@lib/shared/elegibilidad';
 import HelpModal from '@components/shared/HelpModal.jsx';
 import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
 import Footer from '@components/shared/Footer.astro';
+import EstadoPostulacion from '@components/postulacion/EstadoPostulacion.tsx';
 
 export const prerender = false;
 
@@ -23,9 +27,10 @@ if (!userSession) {
   return Astro.redirect('/?requireAuth=1');
 }
 
-const [listaUsuarios, listaPostulaciones] = await Promise.all([
+const [listaUsuarios, listaPostulaciones, listaPadron] = await Promise.all([
   readJsonDb('usuarios.json', usuarios),
-  readJsonDb('postulaciones.json', fallbackPostulaciones)
+  readJsonDb('postulaciones.json', fallbackPostulaciones),
+  readJsonDb('padron.json', fallbackPadron)
 ]);
 
 const estudianteBase = listaUsuarios[0];
@@ -35,17 +40,32 @@ const match = userSession
 
 const estudiante = match ? { ...match, ...(userSession || {}) } : estudianteBase;
 
-// 2. CONSULTAR ESTADO DE POSTULACIÓN DEL ESTUDIANTE EN POSTULACIONES.JSON
+// Un estudiante con plaza adjudicada no pasa por el portal: va directo a su panel.
+if (estudiante.aceptado === 1) {
+  return Astro.redirect('/residente-dashboard');
+}
+
+// 2. CONSULTAR ESTADO DE POSTULACIÓN DEL ESTUDIANTE
 const miPostulacion = listaPostulaciones.find(
   (p) => (estudiante.cedula && String(p.estudiante?.cedula).trim() === String(estudiante.cedula).trim()) ||
          (estudiante.email && String(p.estudiante?.correo).trim().toLowerCase() === String(estudiante.email).trim().toLowerCase())
 );
 const esPostulado = Boolean(miPostulacion);
 
-// Determinación de estado de aceptación e iniciales dinámicas
-const esAceptado = estudiante.aceptado === 1;
 const saludo = estudiante.nombre?.endsWith('a') ? 'Bienvenida' : 'Bienvenido';
 const iniciales = getInitials(estudiante.nombreCompleto || estudiante.nombre, 'E');
+
+// 3. VEREDICTO DE ELEGIBILIDAD CONTRA EL PADRÓN Y LA CONVOCATORIA
+const elegibilidad = evaluarElegibilidad({
+  cedula: estudiante.cedula,
+  email: estudiante.email || estudiante.correo,
+  padron: listaPadron,
+  postulaciones: listaPostulaciones,
+  usuario: estudiante,
+  convocatoria
+});
+const mostrarAvisoElegibilidad = !esPostulado && !elegibilidad.elegible;
+const mostrarConfirmacionElegibilidad = !esPostulado && elegibilidad.elegible;
 ---
 
 <BaseLayout title="Portal Estudiantil - Residencias ULEAM">
@@ -59,7 +79,7 @@ const iniciales = getInitials(estudiante.nombreCompleto || estudiante.nombre, 'E
         </div>
         <div class="divider"></div>
         <span class="portal-tag">
-          {esAceptado ? "Residente Aceptado 2026-2" : esPostulado ? "Expediente en Revisión" : "Portal Estudiantil"}
+          {esPostulado ? "Expediente en Revisión" : "Portal Estudiantil"}
         </span>
       </div>
 
@@ -83,239 +103,147 @@ const iniciales = getInitials(estudiante.nombreCompleto || estudiante.nombre, 'E
       <section class="welcome-header">
         <h1>{saludo}, {estudiante.nombre}</h1>
         <p>
-          {esAceptado
-            ? "Tu plaza de residencia estudiantil está activa. Puedes acceder a tu panel de habitación y servicios."
-            : esPostulado
-            ? "Tu postulación para el periodo 2026-2 se encuentra registrada formalmente y en proceso de revisión institucional."
+          {esPostulado
+            ? "Tu postulación para el periodo 2026-2 ya está registrada. Puedes seguir su estado desde aquí."
             : "Tu acceso institucional está listo. Desde aquí puedes iniciar tu solicitud de alojamiento."}
         </p>
       </section>
 
-      <!-- Tarjeta Principal Dividida (Rojo Izquierda / Blanco Derecha) -->
-      <section class="postulacion-card">
-        
-        <!-- Lado Izquierdo: Banner según estado -->
-        <div
-          class="card-left-red"
-          style={
-            esAceptado
-              ? "background: linear-gradient(135deg, #15803D 0%, #166534 100%);"
-              : esPostulado
-              ? "background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 100%);"
-              : ""
-          }
-        >
-          <span class="convocatoria-tag">
-            {esAceptado
-              ? "PLAZA ADJUDICADA · PERIODO 2026-2"
-              : esPostulado
-              ? "EXPEDIENTE REGISTRADO · PERIODO 2026-2"
-              : "CONVOCATORIA PERIODO 2026-2"}
-          </span>
-          <h2>
-            {esAceptado ? (
-              <>Habitación asignada<br />y activa</>
-            ) : esPostulado ? (
-              <>¡Ya te encuentras<br />postulado/a!</>
+      {mostrarAvisoElegibilidad && (
+        <section style="display:flex;gap:12px;align-items:flex-start;background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #DC2626;padding:14px 16px;margin-bottom:18px;">
+          <span style="font-size:18px;line-height:1;">⚠️</span>
+          <div>
+            <strong style="display:block;font-size:13px;color:#991B1B;margin-bottom:3px;">
+              No habilitado para postular ({elegibilidad.codigo})
+            </strong>
+            <p style="margin:0;font-size:12.5px;color:#B91C1C;">{elegibilidad.mensaje}</p>
+          </div>
+        </section>
+      )}
+
+      {mostrarConfirmacionElegibilidad && (
+        <section style="display:flex;gap:12px;align-items:flex-start;background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #16A34A;padding:14px 16px;margin-bottom:18px;">
+          <span style="font-size:18px;line-height:1;">✓</span>
+          <div>
+            <strong style="display:block;font-size:13px;color:#166534;margin-bottom:3px;">
+              Elegibilidad verificada contra el padrón institucional
+            </strong>
+            <p style="margin:0;font-size:12.5px;color:#15803D;">{elegibilidad.mensaje}</p>
+          </div>
+        </section>
+      )}
+
+      {esPostulado ? (
+        <EstadoPostulacion
+          client:load
+          postulacion={{
+            id: miPostulacion.id,
+            estado: miPostulacion.estado,
+            fechaPostulacion: miPostulacion.fechaPostulacion,
+            prioridad: miPostulacion.prioridad,
+            documentos: miPostulacion.documentos
+          }}
+          estudiante={{
+            nombreCompleto: estudiante.nombreCompleto,
+            nombre: estudiante.nombre,
+            carrera: estudiante.carrera,
+            cedula: estudiante.cedula,
+            email: estudiante.email
+          }}
+        />
+      ) : (
+        <section class="postulacion-card">
+          <!-- Lado Izquierdo: invitación a postular -->
+          <div class="card-left-red">
+            <span class="convocatoria-tag">CONVOCATORIA PERIODO 2026-2</span>
+            <h2>Postula a residencia<br />universitaria</h2>
+            <p class="desc">
+              Completa tus datos, adjunta la documentación y revisa todo antes de enviar. Puedes guardar tu avance y continuar después.
+            </p>
+
+            {elegibilidad.elegible ? (
+              <a href="/postulation" class="btn-postular">
+                <span>Postular a residencia universitaria</span>
+                <span>&rarr;</span>
+              </a>
             ) : (
-              <>Postula a residencia<br />universitaria</>
+              <span
+                class="btn-postular"
+                aria-disabled="true"
+                style="background-color:#9CA3AF;cursor:not-allowed;display:inline-flex;"
+              >
+                <span>Postulación no habilitada</span>
+                <span>🔒</span>
+              </span>
             )}
-          </h2>
-          <p class="desc">
-            {esAceptado ? (
-              "Tu solicitud fue aprobada por Bienestar Estudiantil. Tu beca cubre el 100% del alojamiento. Administra tu habitación y reporta incidencias de mantenimiento."
-            ) : esPostulado ? (
-              `Tu expediente formal (${miPostulacion.id}) fue recibido correctamente. El comité de Bienestar Estudiantil está verificando tus datos socioeconómicos y condiciones de convivencia.`
-            ) : (
-              "Completa tus datos, adjunta la documentación y revisa todo antes de enviar. Puedes guardar tu avance y continuar después."
-            )}
-          </p>
 
-          {esAceptado ? (
-            <a href="/residente-dashboard" class="btn-postular" style="background-color: #0F172A;">
-              <span>Ir a mi Dashboard de Residente</span>
-              <span>&rarr;</span>
-            </a>
-          ) : esPostulado ? (
-            <a href={`/postulado?id=${miPostulacion.id}`} class="btn-postular" style="background-color: #15803D;">
-              <span>Ver mi comprobante de postulación</span>
-              <span>&rarr;</span>
-            </a>
-          ) : (
-            <a href="/postulation" class="btn-postular">
-              <span>Postular a residencia universitaria</span>
-              <span>&rarr;</span>
-            </a>
-          )}
+            <div class="steps-divider"></div>
+            <span class="steps-time">EL PROCESO TOMA ENTRE 15 Y 20 MINUTOS</span>
 
-          <div class="steps-divider"></div>
-          <span class="steps-time">
-            {esAceptado
-              ? "HABITACIÓN A-101 (EDIFICIO A)"
-              : esPostulado
-              ? `CÓDIGO OFICIAL: ${miPostulacion.id}`
-              : "EL PROCESO TOMA ENTRE 15 Y 20 MINUTOS"}
-          </span>
-
-          <!-- Los 3 pasos inferiores -->
-          <div class="steps-grid">
-            <div class="step-item">
-              <span class="step-num">1</span>
-              <strong>{esAceptado ? "Habitación" : esPostulado ? "Expediente enviado" : "Completa tus datos"}</strong>
-              <p>{esAceptado ? "Asignada en Planta Baja." : esPostulado ? "Datos y requisitos cargados." : "Información personal y de tu hogar."}</p>
-            </div>
-            <div class="step-item">
-              <span class="step-num">2</span>
-              <strong>{esAceptado ? "Beca 100%" : esPostulado ? "En revisión técnica" : "Adjunta documentos"}</strong>
-              <p>{esAceptado ? "Beneficio completo activo." : esPostulado ? "Bienestar Estudiantil valida." : "Sube archivos PDF o JPG legibles."}</p>
-            </div>
-            <div class="step-item">
-              <span class="step-num">3</span>
-              <strong>{esAceptado ? "Mantenimiento" : esPostulado ? "Dictamen y cupo" : "Revisa y envía"}</strong>
-              <p>{esAceptado ? "Soporte e incidencias 24/7." : esPostulado ? "Asignación según cupos." : "Confirma tus datos antes del envío."}</p>
+            <!-- Los 3 pasos inferiores -->
+            <div class="steps-grid">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <strong>Completa tus datos</strong>
+                <p>Información personal y de tu hogar.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <strong>Adjunta documentos</strong>
+                <p>Sube archivos PDF o JPG legibles.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">3</span>
+                <strong>Revisa y envía</strong>
+                <p>Confirma tus datos antes del envío.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Lado Derecho: Requisitos o Información del Residente o Estado de Postulación -->
-        <div class="card-right-white">
-          {esAceptado ? (
-            <>
-              <h3>Servicios de Residencia Activos</h3>
-              <p class="right-subtitle">Tu expediente se encuentra al día con los siguientes beneficios:</p>
+          <!-- Lado Derecho: requisitos -->
+          <div class="card-right-white">
+            <h3>Antes de comenzar</h3>
+            <p class="right-subtitle">Ten a mano versiones claras y vigentes de estos documentos.</p>
 
-              <ul class="req-list">
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Alojamiento Estudiantil Gratuito</strong>
-                    <span>Beca institucional del 100% de cobertura</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Servicios Básicos y Wi-Fi Eduroam</strong>
-                    <span>Agua, luz y conectividad de alta velocidad</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Soporte Técnico de Habitaciones</strong>
-                    <span>Atención de averías y mantenimiento preventivo</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Portería y Seguridad Institucional</strong>
-                    <span>Control de accesos y vigilancia las 24 horas</span>
-                  </div>
-                </li>
-              </ul>
+            <ul class="req-list">
+              <li>
+                <span class="check-icon">✓</span>
+                <div>
+                  <strong>Cédula de identidad</strong>
+                  <span>Ambas caras en un solo archivo</span>
+                </div>
+              </li>
+              <li>
+                <span class="check-icon">✓</span>
+                <div>
+                  <strong>Certificado de matrícula</strong>
+                  <span>Periodo académico vigente</span>
+                </div>
+              </li>
+              <li>
+                <span class="check-icon">✓</span>
+                <div>
+                  <strong>Comprobante de ingresos</strong>
+                  <span>Del hogar o representante</span>
+                </div>
+              </li>
+              <li>
+                <span class="check-icon">✓</span>
+                <div>
+                  <strong>Referencia personal</strong>
+                  <span>Nombre y teléfono de contacto</span>
+                </div>
+              </li>
+            </ul>
 
-              <div class="deadline-box" style="background: #F0FDF4; border: 1px solid #BBF7D0;">
-                <span class="deadline-label" style="color: #15803D;">ESTADO DE CUENTA</span>
-                <strong class="deadline-date" style="color: #166534;">Al día · $0.00 pendiente</strong>
-                <span class="deadline-note" style="color: #15803D;">Beneficio de residencia activo para 2026-2.</span>
-              </div>
-            </>
-          ) : esPostulado ? (
-            <>
-              <h3>Estado de tu Solicitud</h3>
-              <p class="right-subtitle">Información registrada en el sistema de admisiones ULEAM:</p>
-
-              <ul class="req-list">
-                <li>
-                  <span class="check-icon" style="color:#15803D;background:#DCFCE7;">✓</span>
-                  <div>
-                    <strong>Código de Expediente</strong>
-                    <span style="font-family:monospace;font-weight:700;color:#18181B;">{miPostulacion.id}</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon" style="color:#15803D;background:#DCFCE7;">✓</span>
-                  <div>
-                    <strong>Estado de Solicitud</strong>
-                    <span style="color:#15803D;font-weight:700;">● {miPostulacion.estado || 'En Revisión'}</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon" style="color:#15803D;background:#DCFCE7;">✓</span>
-                  <div>
-                    <strong>Fecha de Postulación</strong>
-                    <span>{miPostulacion.fechaPostulacion}</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon" style="color:#15803D;background:#DCFCE7;">✓</span>
-                  <div>
-                    <strong>Habitación Solicitada</strong>
-                    <span>{miPostulacion.habitacionSugerida || 'HAB-A101'}</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon" style="color:#15803D;background:#DCFCE7;">✓</span>
-                  <div>
-                    <strong>Documentos Verificados</strong>
-                    <span>{(miPostulacion.documentos || []).length} archivos digitales en custodia</span>
-                  </div>
-                </li>
-              </ul>
-
-              <div class="deadline-box" style="background:#F0FDF4;border:1px solid #BBF7D0;">
-                <span class="deadline-label" style="color: #15803D;">PRÓXIMO PASO</span>
-                <strong class="deadline-date" style="color: #166534;">Publicación de Dictamen</strong>
-                <span class="deadline-note" style="color: #15803D;">Recibirás la resolución y asignación en tu correo institucional.</span>
-              </div>
-            </>
-          ) : (
-            <>
-              <h3>Antes de comenzar</h3>
-              <p class="right-subtitle">Ten a mano versiones claras y vigentes de estos documentos.</p>
-
-              <ul class="req-list">
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Cédula de identidad</strong>
-                    <span>Ambas caras en un solo archivo</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Certificado de matrícula</strong>
-                    <span>Periodo académico vigente</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Comprobante de ingresos</strong>
-                    <span>Del hogar o representante</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="check-icon">✓</span>
-                  <div>
-                    <strong>Referencia personal</strong>
-                    <span>Nombre y teléfono de contacto</span>
-                  </div>
-                </li>
-              </ul>
-
-              <div class="deadline-box">
-                <span class="deadline-label">FECHA LÍMITE</span>
-                <strong class="deadline-date">30 de octubre de 2026 · 17:00</strong>
-                <span class="deadline-note">No se aceptarán solicitudes después del cierre.</span>
-              </div>
-            </>
-          )}
-        </div>
-
-      </section>
+            <div class="deadline-box">
+              <span class="deadline-label">FECHA LÍMITE</span>
+              <strong class="deadline-date">{convocatoria.fechaFinTexto}</strong>
+              <span class="deadline-note">No se aceptarán solicitudes después del cierre.</span>
+            </div>
+          </div>
+        </section>
+      )}
 
       <!-- Barra inferior de soporte -->
       <section class="support-bar">

@@ -40,7 +40,8 @@
     padding: 4px 0 !important;
   }
 
-  .nav-btn {
+  .nav-btn,
+  .nav-item-btn {
     white-space: nowrap !important;
     flex: 0 0 auto !important;
     padding: 8px 14px !important;
@@ -48,7 +49,12 @@
     border-radius: 0 !important;
   }
 
-  .admin-content {
+  .nav-item-btn .nav-label {
+    white-space: nowrap !important;
+  }
+
+  .admin-content,
+  .admin-content-view {
     padding: 24px 20px 48px 20px !important;
   }
 
@@ -67,7 +73,8 @@
    2. MÓVILES (<= 768px)
    ---------------------------------------------------------------------------- */
 @media (max-width: 768px) {
-  .admin-content {
+  .admin-content,
+  .admin-content-view {
     padding: 16px 12px 40px 12px !important;
   }
 
@@ -75,7 +82,8 @@
     margin-bottom: 18px !important;
   }
 
-  .view-header h2 {
+  .view-header h2,
+  .view-header h1 {
     font-size: 20px !important;
   }
 

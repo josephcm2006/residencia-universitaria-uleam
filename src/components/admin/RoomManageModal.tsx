@@ -1,9 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { inferStudentGender, type AdminHabitacion, type AdminUsuario } from './ExpedienteModal';
+import {
+  resolverOcupantes,
+  type AdminHabitacion,
+  type AdminPostulacion,
+  type AdminUsuario
+} from './ExpedienteModal';
+import type { PadronEstudiante } from '@lib/shared/elegibilidad';
+import { evaluarCompatibilidad, resolverGenero } from '@lib/shared/compatibilidad';
+import { evaluarMerito } from '@lib/shared/merito';
 
 interface Props {
   habitacion: AdminHabitacion | null;
   postulantesDisponibles: AdminUsuario[];
+  padron?: PadronEstudiante[];
+  postulaciones?: AdminPostulacion[];
   onClose: () => void;
   onAssignOrRelease: (habitacionId: string, cedula: string, accion: 'asignar' | 'liberar') => Promise<void>;
 }
@@ -11,16 +21,47 @@ interface Props {
 export default function RoomManageModal({
   habitacion,
   postulantesDisponibles,
+  padron = [],
+  postulaciones = [],
   onClose,
   onAssignOrRelease,
 }: Props) {
   const [selectedCedula, setSelectedCedula] = useState('');
   const [busy, setBusy] = useState(false);
 
+  // Requisito de negocio: solo se puede adjudicar una habitación a estudiantes
+  // con una postulación real registrada. Se descarta cualquier usuario del
+  // padrón que aún no haya postulado o cuya solicitud esté rechazada.
+  const candidatos = habitacion
+    ? postulantesDisponibles
+        .flatMap((usuario) => {
+          const postulacion = postulaciones.find(
+            (p) =>
+              String(p.estudiante?.cedula) === String(usuario.cedula) &&
+              p.estado !== 'Rechazada'
+          );
+          if (!postulacion) return [];
+          const genero = resolverGenero(postulacion, padron);
+          const registro = padron.find((p) => String(p.cedula) === String(usuario.cedula)) || null;
+          const compatibilidad = evaluarCompatibilidad(postulacion, habitacion, {
+            generoEstudiante: genero,
+            ocupantes: resolverOcupantes(habitacion, padron, postulaciones)
+          });
+          const merito = evaluarMerito(postulacion, registro);
+          return [{ usuario, genero, compatibilidad, merito }];
+        })
+        .sort(
+          (a, b) =>
+            (b.compatibilidad?.score ?? 0) - (a.compatibilidad?.score ?? 0) ||
+            b.merito.puntaje - a.merito.puntaje
+        )
+    : [];
+
   useEffect(() => {
     if (habitacion) {
-      setSelectedCedula(postulantesDisponibles[0]?.cedula || '');
+      setSelectedCedula(candidatos[0]?.usuario.cedula || '');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [habitacion, postulantesDisponibles]);
 
   if (!habitacion) return null;
@@ -28,14 +69,17 @@ export default function RoomManageModal({
   const capacidad = habitacion.capacidad || 2;
   const ocupantes = habitacion.ocupantesActuales || 0;
   const vacantes = capacidad - ocupantes;
-  const selectedStudent = postulantesDisponibles.find((s) => s.cedula === selectedCedula);
+  const seleccionado = candidatos.find((c) => c.usuario.cedula === selectedCedula) || null;
+  const compat = seleccionado?.compatibilidad ?? null;
 
-  const studentGender = selectedStudent
-    ? inferStudentGender(selectedStudent.nombreCompleto || selectedStudent.nombre)
+  const compatVista = compat
+    ? {
+        COMPATIBLE: { color: '#059669', etiqueta: `COMPATIBLE (${compat.score}%)`, nota: 'Apto para ingreso' },
+        MODERADA: { color: '#D97706', etiqueta: `MODERADA (${compat.score}%)`, nota: 'Requiere mediación' },
+        BAJA: { color: '#B45309', etiqueta: `BAJA (${compat.score}%)`, nota: 'Revisar manualmente' },
+        INCOMPATIBLE: { color: '#DC2626', etiqueta: `INCOMPATIBLE (${compat.score}%)`, nota: 'Conflicto normativo' }
+      }[compat.nivel]
     : null;
-  const genderConflict = Boolean(
-    selectedStudent && habitacion.genero && habitacion.genero !== studentGender
-  );
 
   const handleRelease = async (cedula: string) => {
     if (!window.confirm('¿Deseas liberar el cupo de este estudiante y regresar su estado a pendiente?')) {
@@ -221,58 +265,60 @@ export default function RoomManageModal({
             ) : (
               <div>
                 <label style={{ fontSize: '12px', fontWeight: 600, color: '#334155', display: 'block', marginBottom: '6px' }}>
-                  Postulante o Estudiante Disponible:
+                  Postulante con solicitud registrada:
                 </label>
                 <select
                   value={selectedCedula}
                   onChange={(e) => setSelectedCedula(e.target.value)}
                   style={{ width: '100%', padding: '10px', fontSize: '12.5px', fontWeight: 600, border: '1px solid #D1D5DB', backgroundColor: '#FFFFFF', color: '#111827', outline: 'none', marginBottom: '12px', cursor: 'pointer' }}
                 >
-                  {postulantesDisponibles.length === 0 ? (
-                    <option value="">No hay estudiantes o postulantes pendientes disponibles</option>
+                  {candidatos.length === 0 ? (
+                    <option value="">No hay postulantes con solicitud registrada</option>
                   ) : (
-                    postulantesDisponibles.map((p) => (
+                    candidatos.map(({ usuario: p, compatibilidad, merito }) => (
                       <option key={p.cedula} value={p.cedula}>
-                        {p.nombreCompleto || p.nombre} ({p.carrera || 'Carrera'}) - C.I: {p.cedula}
+                        {compatibilidad?.score ?? 0}% · {merito.puntaje} pts mérito · {p.nombreCompleto || p.nombre} ({p.carrera || 'Carrera'}) — C.I: {p.cedula}
                       </option>
                     ))
                   )}
                 </select>
 
                 <div style={{ padding: '12px 14px', fontSize: '12px', lineHeight: 1.45, border: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', marginBottom: '12px' }}>
-                  {!selectedStudent ? (
+                  {!seleccionado || !compat ? (
                     <span style={{ color: '#64748B' }}>No hay postulantes pendientes en cola de admisión.</span>
-                  ) : genderConflict ? (
-                    <>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                        <span style={{ background: '#F3F4F6', border: '1px solid #DC2626', color: '#DC2626', fontWeight: 700, padding: '3px 8px', fontSize: '11px', textTransform: 'uppercase' }}>
-                          INCOMPATIBLE (0%)
-                        </span>
-                        <span style={{ fontSize: '11px', color: '#DC2626', fontWeight: 600, textTransform: 'uppercase' }}>
-                          Conflicto Normativo
-                        </span>
-                      </div>
-                      <div style={{ color: '#991B1B', fontSize: '11.5px', marginBottom: '4px' }}>
-                        Alerta Crítica de Género: La habitación {habitacion.numero} está asignada a género {habitacion.genero} y el/la estudiante es de género {studentGender}.
-                      </div>
-                      <div style={{ color: '#166534', fontSize: '11.5px' }}>
-                        ✓ Vacante libre confirmada ({vacantes} cupo(s) disponible(s)).
-                      </div>
-                    </>
                   ) : (
                     <>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                        <span style={{ background: '#F3F4F6', border: '1px solid #059669', color: '#059669', fontWeight: 700, padding: '3px 8px', fontSize: '11px', textTransform: 'uppercase' }}>
-                          COMPATIBLE (95%)
+                        <span
+                          style={{
+                            background: '#F3F4F6',
+                            border: `1px solid ${compatVista?.color || '#D1D5DB'}`,
+                            color: compatVista?.color || '#6B7280',
+                            fontWeight: 700,
+                            padding: '3px 8px',
+                            fontSize: '11px',
+                            textTransform: 'uppercase'
+                          }}
+                        >
+                          {compatVista?.etiqueta}
                         </span>
-                        <span style={{ fontSize: '11px', color: '#059669', fontWeight: 600, textTransform: 'uppercase' }}>
-                          Apto para ingreso
+                        <span style={{ fontSize: '11px', color: compatVista?.color, fontWeight: 600, textTransform: 'uppercase' }}>
+                          {compatVista?.nota}
                         </span>
                       </div>
-                      <div style={{ color: '#166534', fontSize: '11.5px' }}>
-                        <div>✓ Género normativo compatible ({habitacion.genero}).</div>
-                        <div>✓ Vacante libre confirmada ({vacantes} cupo(s) disponible(s)).</div>
+                      <div style={{ fontSize: '11.5px', color: '#334155', marginBottom: '4px' }}>
+                        Puntaje social: <strong>{seleccionado.merito.puntaje}/100</strong> · {seleccionado.merito.nivel}
                       </div>
+                      {compat.alertas.map((alerta) => (
+                        <div key={alerta} style={{ color: '#991B1B', fontSize: '11.5px', marginBottom: '3px' }}>
+                          {alerta}
+                        </div>
+                      ))}
+                      {compat.coincidencias.map((coincidencia) => (
+                        <div key={coincidencia} style={{ color: '#166534', fontSize: '11.5px' }}>
+                          {coincidencia}
+                        </div>
+                      ))}
                     </>
                   )}
                 </div>

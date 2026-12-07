@@ -40,7 +40,7 @@ const usuarioDb = userSession
 const activeUser = usuarioDb ? { ...usuarioDb, ...(userSession || {}) } : estudianteResidente;
 
 if (userSession && activeUser.aceptado === 0) {
-  return Astro.redirect('/postulado');
+  return Astro.redirect('/portal-init');
 }
 
 const nombreCompleto = activeUser.nombreCompleto || activeUser.nombre || "Estudiante Residente";

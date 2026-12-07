@@ -14,7 +14,7 @@ import React, { useState, useEffect, useRef } from 'react';
  * 2. Transiciona a un visto verde animado vectorial fluido (estilo confirmación de pago móvil).
  * 3. Ejecuta simultáneamente un sonido de confirmación institucional mediante Web Audio API.
  * 4. Permanece en pantalla durante 3.0 segundos completos para que el alumno aprecie el éxito.
- * 5. Redirige automáticamente al comprobante oficial (/postulado?id=POST-...).
+ * 5. Redirige automáticamente al inicio de sesión (cierra la sesión activa).
  * 
  * VARIABLES DE ESTADO Y REFERENCIAS:
  * - 'fase': Máquina de estados ('inactivo' | 'cargando' | 'exito').
@@ -118,13 +118,19 @@ export default function AnimacionPostulacion() {
   };
 
   /**
-   * Redirige el navegador a la página de comprobante oficial con el ID en URL.
-   * @param {string} codigo - Código de la postulación (ej: 'POST-2026-001').
+   * Cierra la sesión del estudiante y lo devuelve al inicio de sesión.
+   * El endpoint de logout elimina la cookie y redirige a '/'.
+   * @param {string} codigo - Código de la postulación (solo referencia visual).
    */
   const redirigirAPostulado = (codigo) => {
-    // VARIABLE 'cod': Código prioritario para asegurar que nunca viaje undefined en la URL.
-    const cod = codigo || codigoRef.current || codigoPostulacion || 'POST-2026-001';
-    window.location.href = `/postulado?id=${encodeURIComponent(cod)}`;
+    // VARIABLE 'cod': Código de la postulación recién registrada.
+    const cod = codigo || codigoRef.current || codigoPostulacion || '';
+    if (cod) {
+      try {
+        localStorage.setItem('postulacion_final_uleam', cod);
+      } catch (err) {}
+    }
+    window.location.href = '/api/auth/logout';
   };
 
   // --------------------------------------------------------------------------
@@ -387,7 +393,7 @@ export default function AnimacionPostulacion() {
             </div>
 
             <p style={{ fontSize: '14px', color: '#475569', lineHeight: '1.5', margin: '0 auto 24px' }}>
-              ¡Tu solicitud ha sido registrada correctamente! Cargando comprobante oficial...
+              ¡Tu solicitud ha sido registrada correctamente! Cerrando sesión para que revises tu estado al ingresar...
             </p>
 
             {/* Botón de acceso inmediato si el estudiante no desea esperar los 3 segundos */}
@@ -414,7 +420,7 @@ export default function AnimacionPostulacion() {
               onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#166534')}
               onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#15803D')}
             >
-              <span>Ver mi comprobante oficial →</span>
+              <span>Volver al inicio de sesión →</span>
             </button>
           </div>
         )}

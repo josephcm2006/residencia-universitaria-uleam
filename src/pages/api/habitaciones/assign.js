@@ -53,6 +53,27 @@ export async function POST({ request }) {
     const postIndex = listaPostulaciones.findIndex((p) => p.estudiante?.cedula === estudianteCedula);
 
     if (accion === 'asignar') {
+      // Regla de negocio: no se puede adjudicar una plaza a quien nunca postuló.
+      if (postIndex === -1) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            message: 'El estudiante no tiene una postulación registrada. Solo los postulantes pueden recibir una habitación.'
+          }),
+          { status: 409, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+
+      if (listaPostulaciones[postIndex].estado === 'Rechazada') {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            message: 'La postulación de este estudiante fue rechazada; no puede recibir una habitación.'
+          }),
+          { status: 409, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+
       // Asignar estudiante a la habitación
       listaUsuarios[userIndex].aceptado = 1;
       listaUsuarios[userIndex].habitacionId = hab.id;
@@ -103,6 +124,7 @@ export async function POST({ request }) {
     listaHabitaciones.forEach((h) => {
       const ocupantes = listaUsuarios.filter((u) => u.aceptado === 1 && u.habitacionId === h.id);
       h.ocupantesActuales = ocupantes.length;
+      h.ocupantes = ocupantes.map((u) => u.cedula);
       h.estado = h.ocupantesActuales >= h.capacidad ? 'Ocupada' : 'Disponible';
     });
 

@@ -28,6 +28,9 @@
 import { readJsonDb, writeJsonDb } from '@lib/server/jsonDb';
 import postulacionesIniciales from '@data/postulaciones.json';
 import usuariosIniciales from '@data/usuarios.json';
+import padronInicial from '@data/padron.json';
+import convocatoriaInicial from '@data/convocatoria.json';
+import { evaluarElegibilidad } from '@lib/shared/elegibilidad';
 
 // Indicador para Astro de que este endpoint se ejecuta dinámicamente en servidor (Node.js SSR)
 export const prerender = false;
@@ -112,6 +115,34 @@ export async function POST({ request }) {
     );
 
     // ------------------------------------------------------------------------
+    // PASO 5-B: SEGUNDA BARRERA DE ELEGIBILIDAD (PADRÓN + CONVOCATORIA)
+    // ------------------------------------------------------------------------
+    // Aunque el formulario esté protegido, la API también valida: nunca se
+    // confía en el cliente. Si el estudiante no está en el padrón, no tiene
+    // matrícula vigente o la convocatoria está cerrada, se rechaza con 403.
+    const listaPadron = await readJsonDb('padron.json', padronInicial);
+
+    const elegibilidad = evaluarElegibilidad({
+      cedula: cedulaPostulante,
+      email: correoPostulante,
+      padron: listaPadron,
+      postulaciones: lista,
+      usuario: perfilEstudiante || null,
+      convocatoria: convocatoriaInicial
+    });
+
+    if (!elegibilidad.elegible) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          codigo: elegibilidad.codigo,
+          message: elegibilidad.mensaje
+        }),
+        { status: 403, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // ------------------------------------------------------------------------
     // PASO 6: PROCESAMIENTO DINÁMICO DE ARCHIVOS ADJUNTOS
     // ------------------------------------------------------------------------
     
@@ -166,7 +197,9 @@ export async function POST({ request }) {
         carrera: body.estudiante?.carrera?.trim() || perfilEstudiante?.carrera || 'Carrera Universitaria',
         facultad: perfilEstudiante?.facultad || 'Facultad Académica ULEAM',
         semestre: perfilEstudiante?.periodo ? `${perfilEstudiante.periodo}` : 'Periodo 2026-2',
-        ciudadOrigen: body.estudiante?.ciudadOrigen || 'Foráneo'
+        ciudadOrigen: body.estudiante?.ciudadOrigen || 'Foráneo',
+        genero: elegibilidad.padron?.genero || body.estudiante?.genero || null,
+        padronVerificado: Boolean(elegibilidad.padron)
       },
       fechaPostulacion: fechaEmision,
       estado: 'Pendiente',

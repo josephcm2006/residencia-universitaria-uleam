@@ -2,41 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import '@styles/components/microsoft-login-modal.css';
 
-interface DemoProfile {
-  label: string;
-  title: string;
-  email: string;
-  password: string;
-  variantClass?: string;
-}
-
-const DEMO_PROFILES: DemoProfile[] = [
-  {
-    label: 'Nuevo (Sin postular)',
-    title: 'Rellenar como Estudiante Nuevo (Sin postular)',
-    email: 'e1318765432@live.uleam.edu.ec',
-    password: 'contraUSER123',
-    variantClass: 'btn-fill-creds--new',
-  },
-  {
-    label: 'Estudiante',
-    title: 'Rellenar como Estudiante',
-    email: 'e0953920949@live.uleam.edu.ec',
-    password: 'contraUSER123',
-  },
-  {
-    label: 'Admin',
-    title: 'Rellenar como Administrador',
-    email: 'admin.residencia@uleam.edu.ec',
-    password: 'contraADMIN123',
-    variantClass: 'btn-fill-creds--admin',
-  },
-];
-
 function validateCredentials(email: string, password: string): string | null {
   if (!email.trim()) return 'Por favor ingresa tu correo institucional ULEAM.';
   if (!email.includes('@')) {
-    return 'Ingresa un correo institucional válido (ej: e0953920949@live.uleam.edu.ec).';
+    return 'Ingresa un correo institucional válido (ej: tu.correo@live.uleam.edu.ec).';
   }
   if (!password.trim()) return 'Por favor ingresa tu contraseña institucional.';
   return null;
@@ -50,7 +19,6 @@ export default function MicrosoftLoginModal() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [alert, setAlert] = useState<{ message: string; isSuccess: boolean } | null>(null);
 
@@ -99,13 +67,6 @@ export default function MicrosoftLoginModal() {
   const handleClose = () => {
     setIsOpen(false);
     setAlert(null);
-  };
-
-  const applyDemoProfile = (profile: DemoProfile) => {
-    setEmail(profile.email);
-    setPassword(profile.password);
-    setAlert(null);
-    passwordRef.current?.focus();
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -206,26 +167,6 @@ export default function MicrosoftLoginModal() {
             </p>
           </div>
 
-          <div className="ms-test-helper">
-            <div>
-              <span className="ms-test-badge">Acceso Rápido de Prueba</span>
-              <p className="ms-test-email">Selecciona el perfil a probar:</p>
-            </div>
-            <div className="ms-test-actions">
-              {DEMO_PROFILES.map((profile) => (
-                <button
-                  key={profile.email}
-                  type="button"
-                  title={profile.title}
-                  className={`btn-fill-creds ${profile.variantClass ?? ''}`}
-                  onClick={() => applyDemoProfile(profile)}
-                >
-                  {profile.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {alert && (
             <div className={`ms-alert ${alert.isSuccess ? 'success' : ''}`} role="alert">
               <span className="ms-alert-icon">{alert.isSuccess ? '✅' : '⚠️'}</span>
@@ -245,7 +186,7 @@ export default function MicrosoftLoginModal() {
                   id="ms-input-email"
                   name="email"
                   className="ms-input"
-                  placeholder="e0953920949@live.uleam.edu.ec"
+                  placeholder="eCEDULA@live.uleam.edu.ec"
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -282,20 +223,6 @@ export default function MicrosoftLoginModal() {
               </div>
             </div>
 
-            <div className="ms-options-row">
-              <label className="ms-checkbox-label">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
-                />
-                <span>Mantener la sesión iniciada</span>
-              </label>
-              <a href="#olvide-contrasena" className="ms-link-forgot" tabIndex={-1}>
-                ¿Olvidaste tu contraseña?
-              </a>
-            </div>
-
             <div className="ms-actions">
               <button type="button" className="ms-btn-secondary" onClick={handleClose}>
                 Cancelar
@@ -312,15 +239,6 @@ export default function MicrosoftLoginModal() {
               </button>
             </div>
           </form>
-
-          <div className="ms-footer">
-            <span className="ms-secure-tag">🔒 Autenticación Institucional Segura ULEAM</span>
-            <div className="ms-footer-links">
-              <a href="#terminos">Términos de uso</a>
-              <span>·</span>
-              <a href="#privacidad">Privacidad y cookies</a>
-            </div>
-          </div>
         </div>
       </div>
     </div>
