@@ -90,9 +90,16 @@ export default function MicrosoftLoginModal() {
         body: JSON.stringify({ email: cleanEmail, password }),
       });
 
-      const data = await response.json();
+      // En Vercel una función puede devolver HTML si el endpoint no está
+      // disponible; se evita que un `response.json()` fallido oculte el error.
+      let data: { success?: boolean; message?: string; user?: unknown; redirectTo?: string } | null = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
 
-      if (response.ok && data.success) {
+      if (response.ok && data?.success) {
         setAlert({ message: '¡Autenticación exitosa! Redirigiendo...', isSuccess: true });
         if (data.user) {
           try {
@@ -102,13 +109,17 @@ export default function MicrosoftLoginModal() {
           }
         }
         window.setTimeout(() => {
-          window.location.href = data.redirectTo || '/portal-init';
+          window.location.assign(data?.redirectTo || '/portal-init');
         }, 400);
         return;
       }
 
       setAlert({
-        message: data.message || 'Correo o contraseña incorrectos.',
+        message:
+          data?.message ||
+          (response.status === 401
+            ? 'Correo o contraseña incorrectos.'
+            : `No fue posible iniciar sesión (HTTP ${response.status}). Intente nuevamente.`),
         isSuccess: false,
       });
       setLoading(false);
