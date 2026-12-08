@@ -10,6 +10,7 @@ import fallbackHabitaciones from '@data/habitaciones.json';
 import fallbackUsuarios from '@data/usuarios.json';
 import fallbackPadron from '@data/padron.json';
 import fallbackEdificios from '@data/edificios.json';
+import fallbackIncidencias from '@data/incidencias.json';
 import convocatoria from '@data/convocatoria.json';
 import AdminDashboard from '@components/admin/AdminDashboard.tsx';
 import Footer from '@components/shared/Footer.astro';
@@ -30,12 +31,13 @@ const defaultAdmin = administradores[0];
 const activeAdmin = userSession || defaultAdmin;
 const inicialesAdmin = getInitials(activeAdmin.nombreCompleto || activeAdmin.nombre, 'AD');
 
-const [postulaciones, usuarios, habitaciones, padron, edificios] = await Promise.all([
+const [postulaciones, usuarios, habitaciones, padron, edificios, incidencias] = await Promise.all([
   readJsonDb('postulaciones.json', fallbackPostulaciones),
   readJsonDb('usuarios.json', fallbackUsuarios),
   readJsonDb('habitaciones.json', fallbackHabitaciones),
   readJsonDb('padron.json', fallbackPadron),
-  readJsonDb('edificios.json', fallbackEdificios)
+  readJsonDb('edificios.json', fallbackEdificios),
+  readJsonDb('incidencias.json', fallbackIncidencias)
 ]);
 ---
 
@@ -54,6 +56,7 @@ const [postulaciones, usuarios, habitaciones, padron, edificios] = await Promise
     initialUsuarios={usuarios}
     initialPadron={padron}
     initialEdificios={edificios}
+    initialIncidencias={incidencias}
     convocatoria={convocatoria}
   />
   <Footer />

@@ -103,10 +103,28 @@ export default function SolicitudesPreviasModal({
     }
   };
 
+  // // Consulta el estado más reciente de las incidencias del estudiante autenticado.
+  // // Así, si el administrador cambió el estado o dejó un dictamen, se ve al abrir el modal.
+  const refrescarIncidencias = async () => {
+    try {
+      const respuesta = await fetch('/api/incidencias/mine', {
+        headers: { Accept: 'application/json' }
+      });
+      if (!respuesta.ok) return;
+      const data = await respuesta.json();
+      if (data?.success && Array.isArray(data.incidencias)) {
+        setListaIncidencias(data.incidencias);
+      }
+    } catch (e) {
+      // // Sin conexión se conserva la última lista conocida en pantalla.
+    }
+  };
+
   // // Abre el modal y reproduce el sonido de interacción
   const handleOpen = () => {
     reproducirSonidoApertura();
     setIsOpen(true);
+    refrescarIncidencias();
   };
 
   // // Oculta el modal de la pantalla

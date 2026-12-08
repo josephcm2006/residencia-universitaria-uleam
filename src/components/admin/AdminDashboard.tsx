@@ -9,13 +9,14 @@ import ExpedienteModal, {
 import RoomManageModal from './RoomManageModal';
 import MeritoPanel from './MeritoPanel';
 import BuildingPanel from './BuildingPanel';
+import IncidenciasPanel, { type AdminIncidencia, type EstadoIncidencia } from './IncidenciasPanel';
 import ImportarPadronModal from './ImportarPadronModal';
 import type { Convocatoria, PadronEstudiante } from '@lib/shared/elegibilidad';
 import type { Edificio } from '@lib/shared/edificios';
 import { EDIFICIO_HOTEL_ID } from '@lib/shared/edificios';
 import { construirOrdenMerito, resumenMerito } from '@lib/shared/merito';
 
-type AdminTab = 'postulaciones' | 'habitaciones' | 'edificio' | 'residentes' | 'merito' | 'reportes';
+type AdminTab = 'postulaciones' | 'habitaciones' | 'edificio' | 'residentes' | 'merito' | 'incidencias' | 'reportes';
 type PostulacionFilter = 'todos' | 'Pendiente' | 'Aprobada' | 'Rechazada';
 
 interface ActiveAdmin {
@@ -33,6 +34,7 @@ interface Props {
   initialUsuarios: AdminUsuario[];
   initialPadron: PadronEstudiante[];
   initialEdificios: Edificio[];
+  initialIncidencias?: AdminIncidencia[];
   convocatoria: Convocatoria | null;
 }
 
@@ -42,6 +44,7 @@ const TAB_TITLES: Record<AdminTab, string> = {
   edificio: 'Edificio Hotel ULEAM · Pisos y Habitaciones',
   residentes: 'Residentes Asignados',
   merito: 'Orden de Mérito y Puntaje Social',
+  incidencias: 'Reportes e Incidencias de Mantenimiento',
   reportes: 'Reportes de Ocupación',
 };
 
@@ -52,6 +55,7 @@ export default function AdminDashboard({
   initialUsuarios,
   initialPadron,
   initialEdificios = [],
+  initialIncidencias = [],
   convocatoria,
 }: Props) {
   const [activeTab, setActiveTab] = useState<AdminTab>('postulaciones');
@@ -61,6 +65,7 @@ export default function AdminDashboard({
   const [usuarios, setUsuarios] = useState<AdminUsuario[]>(initialUsuarios);
   const [padron, setPadron] = useState<PadronEstudiante[]>(initialPadron);
   const [edificios, setEdificios] = useState<Edificio[]>(initialEdificios);
+  const [incidencias, setIncidencias] = useState<AdminIncidencia[]>(initialIncidencias);
 
   // En desarrollo, escribir en src/data/*.json provoca un recargado de Vite.
   // Guardamos la pestaña activa para que el administrador no pierda el contexto.
@@ -158,6 +163,11 @@ export default function AdminDashboard({
   );
   const camasLibres = Math.max(0, totalCamas - camasOcupadas);
   const porcentajeOcupacion = totalCamas > 0 ? Math.round((camasOcupadas / totalCamas) * 100) : 0;
+
+  const incidenciasPendientes = useMemo(
+    () => incidencias.filter((incidencia) => !incidencia.estado || incidencia.estado === 'Pendiente').length,
+    [incidencias]
+  );
 
   const filteredPostulaciones = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -260,6 +270,51 @@ export default function AdminDashboard({
     } catch (err) {
       console.error('Error al asignar o liberar habitación:', err);
       setToast({ tone: 'error', text: 'No fue posible conectar con el servidor.' });
+    }
+  };
+
+  const handleUpdateIncidenciaStatus = async (
+    id: string,
+    estado: EstadoIncidencia,
+    respuestaAdmin: string
+  ): Promise<boolean> => {
+    try {
+      const response = await fetch('/api/incidencias/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, estado, respuestaAdmin })
+      });
+      const data = await response.json();
+
+      if (!data.success) {
+        setToast({
+          tone: 'error',
+          text: data.message || 'No fue posible actualizar la incidencia.'
+        });
+        return false;
+      }
+
+      if (Array.isArray(data.incidencias)) {
+        setIncidencias(data.incidencias);
+      } else if (data.incidencia) {
+        setIncidencias((prev) =>
+          prev.map((incidencia) => (incidencia.id === id ? data.incidencia : incidencia))
+        );
+      }
+
+      setToast({
+        tone: 'success',
+        text:
+          data.message ||
+          (estado === 'Resuelta'
+            ? 'Incidencia resuelta. El estudiante ya puede ver el dictamen.'
+            : 'Incidencia actualizada. El estudiante ya puede ver el nuevo estado.')
+      });
+      return true;
+    } catch (err) {
+      console.error('Error al actualizar incidencia:', err);
+      setToast({ tone: 'error', text: 'No fue posible conectar con el servidor.' });
+      return false;
     }
   };
 
@@ -399,6 +454,22 @@ export default function AdminDashboard({
                   Residentes
                 </span>
                 <span className="nav-badge">{residentesAceptados.length}</span>
+              </button>
+
+              <button
+                type="button"
+                className={`nav-item-btn ${activeTab === 'incidencias' ? 'active' : ''}`}
+                onClick={() => setActiveTab('incidencias')}
+              >
+                <span className="nav-label">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  Incidencias
+                </span>
+                <span className="nav-badge">{incidenciasPendientes}</span>
               </button>
 
               <button
@@ -899,7 +970,31 @@ export default function AdminDashboard({
             />
           )}
 
-          {/* Vista 6: Reportes */}
+          {/* Vista 6: Incidencias y reportes de mantenimiento */}
+          {activeTab === 'incidencias' && (
+            <main className="admin-content-view">
+              <div className="view-header">
+                <div>
+                  <h1>Reportes e Incidencias de Mantenimiento</h1>
+                  <p>
+                    Atiende los tickets enviados por los estudiantes, deja el dictamen técnico y
+                    notifica al residente cuando el reporte esté en proceso o resuelto.
+                  </p>
+                </div>
+                <span className="bldg-header-badge">
+                  {incidenciasPendientes} pendiente(s) de atención
+                </span>
+              </div>
+
+              <IncidenciasPanel
+                incidencias={incidencias}
+                onUpdateStatus={handleUpdateIncidenciaStatus}
+                onIncidenciasChange={setIncidencias}
+              />
+            </main>
+          )}
+
+          {/* Vista 7: Reportes */}
           {activeTab === 'reportes' && (
             <main className="admin-content-view">
               <div className="view-header">

@@ -14,6 +14,7 @@ import ReportarIncidenciaModal from '@components/residente/ReportarIncidenciaMod
 import SolicitudesPreviasModal from '@components/residente/SolicitudesPreviasModal.jsx';
 import ClimaMantaWidget from '@components/residente/ClimaMantaWidget.tsx';
 import UleamCampusMap from '@components/residente/UleamCampusMap.tsx';
+import AvisoIncidencia from '@components/residente/AvisoIncidencia.tsx';
 import Footer from '@components/shared/Footer.astro';
 
 export const prerender = false;
@@ -143,7 +144,8 @@ const renovacion = activeUser.documentosRenovacion || {
 
     <!-- 3. CONTENEDOR PRINCIPAL -->
     <main class="main-wrapper">
-      
+      <AvisoIncidencia client:load incidencias={incidenciasEstudiante} />
+
       <!-- ====================================================
            TARJETA PRINCIPAL DE LA HABITACIÓN ASIGNADA
            ==================================================== -->

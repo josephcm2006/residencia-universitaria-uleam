@@ -11,6 +11,7 @@ import incidenciasFallback from '@data/incidencias.json';
 import HelpModal from '@components/shared/HelpModal.jsx';
 import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
 import ReportarIncidenciaModal from '@components/residente/ReportarIncidenciaModal.jsx';
+import AvisoIncidencia from '@components/residente/AvisoIncidencia.tsx';
 import Footer from '@components/shared/Footer.astro';
 
 export const prerender = false;
@@ -116,7 +117,8 @@ const resueltas = incidenciasEstudiante.filter((i) => i.estado === 'Resuelta').l
 
     <!-- 3. CONTENIDO PRINCIPAL -->
     <main class="main-wrapper">
-      
+      <AvisoIncidencia client:load incidencias={incidenciasEstudiante} />
+
       <!-- Métricas Resumen -->
       <section style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
         <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 18px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
