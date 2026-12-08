@@ -16,6 +16,7 @@ export interface AdminHabitacion {
   numero: string;
   edificio: string;
   piso: string;
+  pisoNumero?: number;
   tipo: string;
   capacidad: number;
   ocupantesActuales: number;
@@ -46,7 +47,7 @@ export interface AdminPostulacion {
   fechaPostulacion: string;
   estado: string;
   prioridad?: string;
-  habitacionSugerida?: string;
+  habitacionSugerida?: string | null;
   observacionesAdmin?: string;
   estudiante: {
     nombre: string;

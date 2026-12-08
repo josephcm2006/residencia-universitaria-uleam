@@ -1,1 +1,2809 @@
-[]
+[
+  {
+    "id": "POST-2026-027",
+    "estudiante": {
+      "nombre": "Antonella Sofía Viteri Murillo",
+      "correo": "e1316256789@live.uleam.edu.ec",
+      "cedula": "1316256789",
+      "carrera": "Pedagogía de los Idiomas · 2026-2",
+      "facultad": "Facultad de Educación, Turismo, Artes y Humanidades",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Manabí Sur / Paján)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Aprobada",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 375",
+      "egresosMensuales": "$ 350",
+      "integrantes": "5 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Viteri Murillo",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996256789"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986256789"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "templado",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": "HAB-HU-102",
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional.",
+    "fechaRevision": "07 dic 2026"
+  },
+  {
+    "id": "POST-2026-026",
+    "estudiante": {
+      "nombre": "Rodrigo Fabián Cedeño Palma",
+      "correo": "e1316245678@live.uleam.edu.ec",
+      "cedula": "1316245678",
+      "carrera": "Educación Física · 2026-2",
+      "facultad": "Facultad de Educación, Turismo, Artes y Humanidades",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Rocafuerte",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 440",
+      "egresosMensuales": "$ 400",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Cedeño Palma",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996245678"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986245678"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "ventilador",
+      "audio": "moderado",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-025",
+    "estudiante": {
+      "nombre": "Melissa Jazmín Ortiz Valencia",
+      "correo": "e1316234567@live.uleam.edu.ec",
+      "cedula": "1316234567",
+      "carrera": "Mercadotecnia · 2026-2",
+      "facultad": "Facultad de Ciencias Administrativas, Contables y Comercio",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Manta",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Baja",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 720",
+      "egresosMensuales": "$ 650",
+      "integrantes": "3 personas",
+      "dependientes": "1 dependientes",
+      "quintil": "Quintil 3"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Ortiz Valencia",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996234567"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986234567"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "frio",
+      "audio": "moderado",
+      "humo": "tolera_fuera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-024",
+    "estudiante": {
+      "nombre": "Esteban Mauricio Roldán Chávez",
+      "correo": "e1316223456@live.uleam.edu.ec",
+      "cedula": "1316223456",
+      "carrera": "Arquitectura · 2026-2",
+      "facultad": "Facultad de Ingeniería, Industria y Construcción",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Azuay)",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 450",
+      "egresosMensuales": "$ 410",
+      "integrantes": "3 personas",
+      "dependientes": "1 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Roldán Chávez",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996223456"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986223456"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "templado",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-023",
+    "estudiante": {
+      "nombre": "Karla Patricia Holguín Quiroz",
+      "correo": "e1316212345@live.uleam.edu.ec",
+      "cedula": "1316212345",
+      "carrera": "Terapia Ocupacional · 2026-2",
+      "facultad": "Facultad de Ciencias de la Salud",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Sucumbíos)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 320",
+      "egresosMensuales": "$ 300",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Holguín Quiroz",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996212345"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986212345"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "movilidad"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-022",
+    "estudiante": {
+      "nombre": "Bryan Steven Vinces Cárdenas",
+      "correo": "e1316201234@live.uleam.edu.ec",
+      "cedula": "1316201234",
+      "carrera": "Ingeniería de Software · 2026-2",
+      "facultad": "Facultad de Ciencias de la Vida y Tecnologías",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Tosagua",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 580",
+      "egresosMensuales": "$ 510",
+      "integrantes": "4 personas",
+      "dependientes": "1 dependientes",
+      "quintil": "Quintil 3"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Vinces Cárdenas",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996201234"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986201234"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-021",
+    "estudiante": {
+      "nombre": "Diana Marcela Lucas Parrales",
+      "correo": "e1316190123@live.uleam.edu.ec",
+      "cedula": "1316190123",
+      "carrera": "Trabajo Social · 2026-2",
+      "facultad": "Facultad de Ciencias Sociales, Derecho y Bienestar",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Bolívar)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 295",
+      "egresosMensuales": "$ 280",
+      "integrantes": "5 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Lucas Parrales",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996190123"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986190123"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "pueblos"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "templado",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-020",
+    "estudiante": {
+      "nombre": "Javier Alejandro Alarcón Ponce",
+      "correo": "e1316189012@live.uleam.edu.ec",
+      "cedula": "1316189012",
+      "carrera": "Biología Pesquera · 2026-2",
+      "facultad": "Facultad de Ciencias de la Vida y Tecnologías",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Puerto López",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 490",
+      "egresosMensuales": "$ 450",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Alarcón Ponce",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996189012"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986189012"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "ventilador",
+      "audio": "moderado",
+      "humo": "tolera_fuera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-019",
+    "estudiante": {
+      "nombre": "Natalia Isabel Bermúdez Franco",
+      "correo": "e1316178901@live.uleam.edu.ec",
+      "cedula": "1316178901",
+      "carrera": "Economía · 2026-2",
+      "facultad": "Facultad de Ciencias Administrativas, Contables y Comercio",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Loja)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 350",
+      "egresosMensuales": "$ 330",
+      "integrantes": "5 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Bermúdez Franco",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996178901"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986178901"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "movilidad"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "templado",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-018",
+    "estudiante": {
+      "nombre": "Ricardo Javier Posligua Castro",
+      "correo": "e1316167890@live.uleam.edu.ec",
+      "cedula": "1316167890",
+      "carrera": "Ingeniería Eléctrica · 2026-2",
+      "facultad": "Facultad de Ingeniería, Industria y Construcción",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Calceta",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 640",
+      "egresosMensuales": "$ 580",
+      "integrantes": "3 personas",
+      "dependientes": "1 dependientes",
+      "quintil": "Quintil 3"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Posligua Castro",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996167890"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986167890"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "frio",
+      "audio": "moderado",
+      "humo": "vapeador",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-017",
+    "estudiante": {
+      "nombre": "Andrea Carolina Mendoza Sabando",
+      "correo": "e1316156789@live.uleam.edu.ec",
+      "cedula": "1316156789",
+      "carrera": "Medicina · 2026-2",
+      "facultad": "Facultad de Ciencias de la Salud",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Tungurahua)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 410",
+      "egresosMensuales": "$ 380",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Mendoza Sabando",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996156789"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986156789"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": true,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-016",
+    "estudiante": {
+      "nombre": "Fernando José Santana Vélez",
+      "correo": "e1316145678@live.uleam.edu.ec",
+      "cedula": "1316145678",
+      "carrera": "Contabilidad y Auditoría · 2026-2",
+      "facultad": "Facultad de Ciencias Administrativas, Contables y Comercio",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Pedernales",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 540",
+      "egresosMensuales": "$ 490",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Santana Vélez",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996145678"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986145678"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-015",
+    "estudiante": {
+      "nombre": "Daniela Alejandra García Solórzano",
+      "correo": "e1316134567@live.uleam.edu.ec",
+      "cedula": "1316134567",
+      "carrera": "Educación Inicial · 2026-2",
+      "facultad": "Facultad de Educación, Turismo, Artes y Humanidades",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (El Oro)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Aprobada",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 270",
+      "egresosMensuales": "$ 260",
+      "integrantes": "4 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar García Solórzano",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996134567"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986134567"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": true,
+      "detalle": "Movilidad asistida parcial; requiere planta baja o piso accesible",
+      "grupoVulnerable": "discapacidad"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "templado",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": true,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": "HAB-HU-102",
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Aprobado de forma directa por el coordinador.",
+    "fechaRevision": "07 dic 2026"
+  },
+  {
+    "id": "POST-2026-014",
+    "estudiante": {
+      "nombre": "Carlos Iván Bailón Mero",
+      "correo": "e1316123456@live.uleam.edu.ec",
+      "cedula": "1316123456",
+      "carrera": "Agropecuaria · 2026-2",
+      "facultad": "Facultad de Ciencias de la Vida y Tecnologías",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Pichincha)",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 340",
+      "egresosMensuales": "$ 320",
+      "integrantes": "5 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Bailón Mero",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996123456"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986123456"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "ventilador",
+      "audio": "audifonos",
+      "humo": "tolera_fuera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-013",
+    "estudiante": {
+      "nombre": "Lucía Fernanda Cevallos Pinargote",
+      "correo": "e1316112345@live.uleam.edu.ec",
+      "cedula": "1316112345",
+      "carrera": "Comunicación · 2026-2",
+      "facultad": "Facultad de Ciencias Sociales, Derecho y Bienestar",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Jipijapa",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 480",
+      "egresosMensuales": "$ 440",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Cevallos Pinargote",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996112345"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986112345"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "templado",
+      "audio": "moderado",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-012",
+    "estudiante": {
+      "nombre": "Kevin Alexander Demera Cobeña",
+      "correo": "e1316101234@live.uleam.edu.ec",
+      "cedula": "1316101234",
+      "carrera": "Ingeniería Industrial · 2026-2",
+      "facultad": "Facultad de Ingeniería, Industria y Construcción",
+      "semestre": "2026-2",
+      "ciudadOrigen": "El Carmen",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 460",
+      "egresosMensuales": "$ 430",
+      "integrantes": "5 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Demera Cobeña",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996101234"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986101234"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-011",
+    "estudiante": {
+      "nombre": "Paula Andrea Pico Saltos",
+      "correo": "e1316090123@live.uleam.edu.ec",
+      "cedula": "1316090123",
+      "carrera": "Turismo · 2026-2",
+      "facultad": "Facultad de Ciencias Administrativas, Contables y Comercio",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Santa Elena)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 330",
+      "egresosMensuales": "$ 310",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Pico Saltos",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996090123"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986090123"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "genero"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "ventilador",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-010",
+    "estudiante": {
+      "nombre": "Sebastián Eduardo Arteaga Tuárez",
+      "correo": "e1316089012@live.uleam.edu.ec",
+      "cedula": "1316089012",
+      "carrera": "Administración de Empresas · 2026-2",
+      "facultad": "Facultad de Ciencias Administrativas, Contables y Comercio",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Bahía de Caráquez",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 610",
+      "egresosMensuales": "$ 540",
+      "integrantes": "3 personas",
+      "dependientes": "1 dependientes",
+      "quintil": "Quintil 3"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Arteaga Tuárez",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996089012"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986089012"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "templado",
+      "audio": "moderado",
+      "humo": "tolera_fuera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-009",
+    "estudiante": {
+      "nombre": "Gabriela Estefanía Briones Delgado",
+      "correo": "e1316078901@live.uleam.edu.ec",
+      "cedula": "1316078901",
+      "carrera": "Odontología · 2026-2",
+      "facultad": "Facultad de Ciencias de la Salud",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Los Ríos)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 390",
+      "egresosMensuales": "$ 360",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Briones Delgado",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996078901"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986078901"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": true,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-008",
+    "estudiante": {
+      "nombre": "Diego Armando Quijije Anchundia",
+      "correo": "e1316067890@live.uleam.edu.ec",
+      "cedula": "1316067890",
+      "carrera": "Derecho · 2026-2",
+      "facultad": "Facultad de Ciencias Sociales, Derecho y Bienestar",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Guayas)",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 290",
+      "egresosMensuales": "$ 285",
+      "integrantes": "6 personas",
+      "dependientes": "4 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Quijije Anchundia",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996067890"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986067890"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "pueblos"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "ventilador",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-007",
+    "estudiante": {
+      "nombre": "Valeria Nicolle Intriago Párraga",
+      "correo": "e1316056789@live.uleam.edu.ec",
+      "cedula": "1316056789",
+      "carrera": "Psicología · 2026-2",
+      "facultad": "Facultad de Ciencias Sociales, Derecho y Bienestar",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Portoviejo",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 520",
+      "egresosMensuales": "$ 470",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Intriago Párraga",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996056789"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986056789"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "posee_asistencia",
+      "climatizacion": "templado",
+      "audio": "moderado",
+      "humo": "tolera_fuera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-006",
+    "estudiante": {
+      "nombre": "Andrés Felipe Chávez Vera",
+      "correo": "e1316045678@live.uleam.edu.ec",
+      "cedula": "1316045678",
+      "carrera": "Tecnologías de la Información · 2026-2",
+      "facultad": "Facultad de Ciencias de la Vida y Tecnologías",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Quevedo)",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 360",
+      "egresosMensuales": "$ 340",
+      "integrantes": "5 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Chávez Vera",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996045678"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986045678"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": true,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-005",
+    "estudiante": {
+      "nombre": "Camila Alejandra Loor Macías",
+      "correo": "e1316034567@live.uleam.edu.ec",
+      "cedula": "1316034567",
+      "carrera": "Arquitectura · 2026-2",
+      "facultad": "Facultad de Ingeniería, Industria y Construcción",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Chone",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 420",
+      "egresosMensuales": "$ 390",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 2"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Loor Macías",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996034567"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986034567"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": null
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "frio",
+      "audio": "moderado",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-004",
+    "estudiante": {
+      "nombre": "Mateo Sebastián Alcívar Moreira",
+      "correo": "e1316023456@live.uleam.edu.ec",
+      "cedula": "1316023456",
+      "carrera": "Ingeniería Marítima · 2026-2",
+      "facultad": "Facultad de Ingeniería, Industria y Construcción",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Esmeraldas)",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 280",
+      "egresosMensuales": "$ 270",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Alcívar Moreira",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996023456"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986023456"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": true,
+      "detalle": "Requiere habitación en piso bajo por lesión en rodilla",
+      "grupoVulnerable": "discapacidad"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-003",
+    "estudiante": {
+      "nombre": "Sofía Valentina Zambrano Cedeño",
+      "correo": "e1316012345@live.uleam.edu.ec",
+      "cedula": "1316012345",
+      "carrera": "Enfermería · 2026-2",
+      "facultad": "Facultad de Ciencias de la Salud",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo (Santo Domingo)",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Pendiente",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 310",
+      "egresosMensuales": "$ 295",
+      "integrantes": "5 personas",
+      "dependientes": "3 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Familiar Zambrano Cedeño",
+        "parentesco": "Madre / Padre",
+        "telefono": "0996012345"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Tutor Académico ULEAM",
+        "vinculo": "Docente",
+        "telefono": "0986012345"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "movilidad"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "templado",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T15:00:00.000Z"
+    },
+    "habitacionSugerida": null,
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "cedula_identidad.pdf",
+        "tamano": "1.24 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "certificado_matricula_2026_2.pdf",
+        "tamano": "1.85 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "declaracion_nucleo_familiar.pdf",
+        "tamano": "2.10 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "comprobante_ingresos_hogar.pdf",
+        "tamano": "1.62 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "planilla_servicios_basicos.pdf",
+        "tamano": "980 KB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de residencia / origen",
+        "archivo": "certificado_domicilio.pdf",
+        "tamano": "1.15 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-7",
+        "tipo": "Ficha socioeconómica firmada",
+        "archivo": "ficha_socioeconomica_uleam.pdf",
+        "tamano": "1.48 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional."
+  },
+  {
+    "id": "POST-2026-002",
+    "estudiante": {
+      "nombre": "Daniel Alejandro Suárez Cedeño",
+      "correo": "e1319876543@live.uleam.edu.ec",
+      "cedula": "1319876543",
+      "carrera": "Ingeniería Civil · 2026-2",
+      "facultad": "Facultad de Ingeniería, Industria y Construcción",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo",
+      "genero": "Masculino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Aprobada",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 450.00",
+      "egresosMensuales": "$ 380.00",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "Rosa Mendoza",
+        "parentesco": "Madre",
+        "telefono": "0988616164"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "Ing Carlos Zambrano",
+        "vinculo": "Tutor",
+        "telefono": "0988854147"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "movilidad"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "sin_mascotas",
+      "climatizacion": "templado",
+      "audio": "moderado",
+      "humo": "vapeador",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": true,
+        "sensibilidadOlores": false
+      },
+      "fecha": "2026-12-07T19:55:21.546Z"
+    },
+    "habitacionSugerida": "HAB-HU-103",
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "CERTIFICADO MJRV 2027.pdf",
+        "tamano": "0.45 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "EXAMEN SEGUNDO PARCIAL JULIO 2025.pdf",
+        "tamano": "0.17 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "2026-EXAMEN-FINAL-ADMINISTRACION.pdf",
+        "tamano": "0.37 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Aprobado de forma directa por el coordinador.",
+    "fechaRevision": "07 dic 2026"
+  },
+  {
+    "id": "POST-2026-001",
+    "estudiante": {
+      "nombre": "Ana Lucía Reyes Ponce",
+      "correo": "e1312345678@live.uleam.edu.ec",
+      "cedula": "1312345678",
+      "carrera": "Medicina · 2026-2",
+      "facultad": "Facultad de Ciencias de la Salud",
+      "semestre": "2026-2",
+      "ciudadOrigen": "Foráneo",
+      "genero": "Femenino",
+      "padronVerificado": true
+    },
+    "fechaPostulacion": "07 dic 2026",
+    "estado": "Aprobada",
+    "prioridad": "Alta",
+    "situacionSocioeconomica": {
+      "ingresoMensual": "$ 232",
+      "egresosMensuales": "$ 222",
+      "integrantes": "4 personas",
+      "dependientes": "2 dependientes",
+      "quintil": "Quintil 1"
+    },
+    "referencias": [
+      {
+        "tipo": "Emergencia / Familiar",
+        "nombre": "rosa mendoza",
+        "parentesco": "madre",
+        "telefono": "0983636252"
+      },
+      {
+        "tipo": "Personal / Académica",
+        "nombre": "carlos zambrano",
+        "vinculo": "docente",
+        "telefono": "0988616164"
+      }
+    ],
+    "accesibilidad": {
+      "requiere": false,
+      "detalle": "Sin requerimientos específicos de movilidad",
+      "grupoVulnerable": "pueblos"
+    },
+    "condicionesConvivencia": {
+      "configurado": true,
+      "mascotas": "tolera_asistencia",
+      "climatizacion": "frio",
+      "audio": "audifonos",
+      "humo": "no_tolera",
+      "salud": {
+        "refrigeracionMedica": false,
+        "alergiaAlimentos": false,
+        "sensibilidadOlores": true
+      },
+      "fecha": "2026-12-07T18:47:34.050Z"
+    },
+    "documentos": [
+      {
+        "id": "doc-auto-1",
+        "tipo": "Cédula de identidad",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-2",
+        "tipo": "Certificado de matrícula",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-3",
+        "tipo": "Declaración de núcleo familiar",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-4",
+        "tipo": "Comprobante de ingresos",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-5",
+        "tipo": "Planilla de servicios",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      },
+      {
+        "id": "doc-auto-6",
+        "tipo": "Certificado de accesibilidad",
+        "archivo": "Informe de instalación y uso de Issabel.pdf",
+        "tamano": "3.16 MB",
+        "estado": "Cargado"
+      }
+    ],
+    "observacionesAdmin": "Asignación manual en Habitación 101 por el administrador.",
+    "fechaRevision": "07 dic 2026",
+    "habitacionSugerida": "HAB-HU-101"
+  }
+]

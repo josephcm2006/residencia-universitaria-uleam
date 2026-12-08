@@ -1,0 +1,14 @@
+[
+  {
+    "id": "hotel-uleam",
+    "nombre": "Hotel ULEAM",
+    "descripcion": "Edificio de residencia universitaria del campus ULEAM. Administra sus pisos y habitaciones desde este panel; los códigos se generan automáticamente.",
+    "direccion": "Campus Universitario ULEAM, Manta",
+    "pisos": [
+      1,
+      2,
+      3
+    ],
+    "creadoEn": "2026-12-07"
+  }
+]

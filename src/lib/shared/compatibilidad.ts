@@ -179,17 +179,36 @@ export function evaluarCompatibilidad(
   let score = 95;
   let bloqueo = false;
 
+  const ocupantes = contexto.ocupantes || [];
+
   // ---------------------------------------------------------------------
   // 1. NORMATIVA: separación por género (bloqueo absoluto)
   // ---------------------------------------------------------------------
-  if (habitacion.genero && generoEstudiante && habitacion.genero !== generoEstudiante) {
-    bloqueo = true;
-    score = 0;
-    alertas.push(
-      `Alerta crítica de género: la habitación ${habitacion.numero} está designada para ${habitacion.genero} y el postulante figura como ${generoEstudiante} en el padrón. (Separación obligatoria por normativa ULEAM).`
-    );
-  } else if (habitacion.genero && generoEstudiante) {
-    coincidencias.push(`✓ Género normativo compatible (${habitacion.genero}, verificado en padrón).`);
+  if (habitacion.genero && generoEstudiante) {
+    if (habitacion.genero === 'Mixto') {
+      const ocupanteOpuesto = ocupantes.find(
+        (ocupante) => ocupante.genero && ocupante.genero !== generoEstudiante
+      );
+      if (ocupanteOpuesto) {
+        bloqueo = true;
+        score = 0;
+        alertas.push(
+          `Alerta crítica de género: la habitación ${habitacion.numero} ya tiene un ocupante ${ocupanteOpuesto.genero} y el postulante figura como ${generoEstudiante} en el padrón. (Separación obligatoria por normativa ULEAM).`
+        );
+      } else {
+        coincidencias.push(
+          `✓ Género normativo compatible (habitación disponible para ${generoEstudiante}, verificado en padrón).`
+        );
+      }
+    } else if (habitacion.genero !== generoEstudiante) {
+      bloqueo = true;
+      score = 0;
+      alertas.push(
+        `Alerta crítica de género: la habitación ${habitacion.numero} está designada para ${habitacion.genero} y el postulante figura como ${generoEstudiante} en el padrón. (Separación obligatoria por normativa ULEAM).`
+      );
+    } else {
+      coincidencias.push(`✓ Género normativo compatible (${habitacion.genero}, verificado en padrón).`);
+    }
   }
 
   // ---------------------------------------------------------------------
@@ -263,7 +282,6 @@ export function evaluarCompatibilidad(
   // ---------------------------------------------------------------------
   // 6. CONVIVENCIA CON LOS OCUPANTES ACTUALES
   // ---------------------------------------------------------------------
-  const ocupantes = contexto.ocupantes || [];
 
   for (const ocupante of ocupantes) {
     const nombreOcupante = ocupante.nombre || 'un ocupante actual';

@@ -139,6 +139,16 @@
     font-size: 12.5px !important;
   }
 
+  .campus-map-header,
+  .campus-map-filters {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .weather-glass-card {
+    max-width: 100% !important;
+  }
+
   /* Modales de React para Incidencias en móvil */
   .incidencia-modal-overlay {
     padding: 12px !important;

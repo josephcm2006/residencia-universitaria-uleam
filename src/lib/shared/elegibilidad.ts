@@ -43,9 +43,6 @@ export interface Convocatoria {
   id: string;
   periodo: string;
   nombre: string;
-  fechaInicio: string;
-  fechaFin: string;
-  fechaFinTexto: string;
   cupos: number;
   estado: 'Abierta' | 'Cerrada' | 'Publicada';
 }
@@ -90,7 +87,6 @@ export interface EntradaElegibilidad {
   postulaciones?: PostulacionResumen[];
   usuario?: UsuarioResumen | null;
   convocatoria?: Convocatoria | null;
-  fecha?: Date;
 }
 
 const MSG = {
@@ -140,17 +136,9 @@ export function buscarEnPadron(
   return porEmail ?? null;
 }
 
-function convocatoriaVigente(
-  convocatoria: Convocatoria | null | undefined,
-  fecha: Date
-): boolean {
+function convocatoriaVigente(convocatoria: Convocatoria | null | undefined): boolean {
   if (!convocatoria) return true; // Sin convocatoria cargada no se bloquea la demo
-  if (convocatoria.estado !== 'Abierta') return false;
-
-  const inicio = new Date(`${convocatoria.fechaInicio}T00:00:00`);
-  const fin = new Date(`${convocatoria.fechaFin}T23:59:59`);
-  if (Number.isNaN(inicio.getTime()) || Number.isNaN(fin.getTime())) return true;
-  return fecha >= inicio && fecha <= fin;
+  return convocatoria.estado === 'Abierta';
 }
 
 /**
@@ -164,8 +152,7 @@ export function evaluarElegibilidad(entrada: EntradaElegibilidad): ResultadoEleg
     padron,
     postulaciones = [],
     usuario = null,
-    convocatoria = null,
-    fecha = new Date()
+    convocatoria = null
   } = entrada;
 
   const registro = buscarEnPadron(padron, { cedula, email });
@@ -190,7 +177,7 @@ export function evaluarElegibilidad(entrada: EntradaElegibilidad): ResultadoEleg
     return { elegible: false, codigo: 'PERIODO_DISTINTO', mensaje: MSG.PERIODO_DISTINTO, padron: registro };
   }
 
-  if (!convocatoriaVigente(convocatoria, fecha)) {
+  if (!convocatoriaVigente(convocatoria)) {
     return { elegible: false, codigo: 'CONVOCATORIA_CERRADA', mensaje: MSG.CONVOCATORIA_CERRADA, padron: registro };
   }
 
@@ -236,8 +223,7 @@ export function resumenPadron(
   padron: PadronEstudiante[],
   usuarios: UsuarioResumen[],
   postulaciones: PostulacionResumen[],
-  convocatoria?: Convocatoria | null,
-  fecha: Date = new Date()
+  convocatoria?: Convocatoria | null
 ): ResumenPadron {
   let elegibles = 0;
   let residentes = 0;
@@ -251,8 +237,7 @@ export function resumenPadron(
       padron,
       postulaciones,
       usuario,
-      convocatoria,
-      fecha
+      convocatoria
     });
 
     if (resultado.elegible) elegibles += 1;

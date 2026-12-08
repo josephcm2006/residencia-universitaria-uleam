@@ -218,7 +218,7 @@ export async function POST({ request }) {
         grupoVulnerable: body.accesibilidad?.grupoVulnerable || 'Ninguno'
       },
       condicionesConvivencia: body.condicionesConvivencia || null,
-      habitacionSugerida: body.habitacionPreferencia?.codigo || perfilEstudiante?.habitacionId || 'HAB-A101',
+      habitacionSugerida: body.habitacionPreferencia?.codigo || perfilEstudiante?.habitacionId || null,
       documentos: documentos,
       observacionesAdmin: 'Postulación registrada en línea por el estudiante. Pendiente de dictamen institucional.'
     };

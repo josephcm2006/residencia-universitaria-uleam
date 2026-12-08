@@ -181,13 +181,17 @@ export async function POST({ request }) {
     // Contamos exactamente cuántos estudiantes aceptados (aceptado === 1) tiene cada habitación
     const ocupantesPorHab = {};
     listaUsuarios.filter((u) => u.aceptado === 1 && u.habitacionId).forEach((u) => {
-      ocupantesPorHab[u.habitacionId] = (ocupantesPorHab[u.habitacionId] || 0) + 1;
+      if (!ocupantesPorHab[u.habitacionId]) {
+        ocupantesPorHab[u.habitacionId] = [];
+      }
+      ocupantesPorHab[u.habitacionId].push(u.cedula);
     });
 
     listaHabitaciones.forEach((hab) => {
-      const ocupantes = ocupantesPorHab[hab.id] || 0;
-      hab.ocupantesActuales = ocupantes;
-      hab.estado = ocupantes >= hab.capacidad ? 'Ocupada' : 'Disponible';
+      const cedulas = ocupantesPorHab[hab.id] || [];
+      hab.ocupantesActuales = cedulas.length;
+      hab.ocupantes = cedulas;
+      hab.estado = cedulas.length >= hab.capacidad ? 'Ocupada' : 'Disponible';
     });
 
     // ------------------------------------------------------------------------

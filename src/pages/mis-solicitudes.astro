@@ -45,7 +45,7 @@ const correo = activeUser.email || activeUser.correo || "";
 const cedula = activeUser.cedula || "";
 const iniciales = getInitials(nombreCompleto, 'E');
 
-const habitacionId = activeUser.habitacionId || 'HAB-A101';
+const habitacionId = activeUser.habitacionId || 'HAB-HU-101';
 const habitacion = listaHabitaciones.find((h) => h.id === habitacionId) || listaHabitaciones[0];
 
 const incidenciasEstudiante = listaIncidencias.filter(

@@ -44,7 +44,6 @@ interface Props {
   estudiante: EstudianteProp;
   postulacionesExistentes: PostulacionExistenteResumen[];
   padron?: PadronEstudiante | null;
-  fechaLimite?: string;
 }
 
 const DRAFT_STORAGE_KEY = 'postulacion_borrador_uleam';
@@ -134,8 +133,7 @@ function getConvivenciaChips(data: CondicionesConvivencia | null) {
 export default function PostulacionForm({
   estudiante,
   postulacionesExistentes,
-  padron = null,
-  fechaLimite = '30 oct 2026 · 17:00'
+  padron = null
 }: Props) {
   const [nombre, setNombre] = useState(estudiante.nombre);
   const [carrera, setCarrera] = useState(estudiante.carrera);
@@ -228,7 +226,7 @@ export default function PostulacionForm({
       accesibilidad: { necesidad: accesibilidad, grupoVulnerable },
       habitacionPreferencia: {
         tipo: 'Habitación Estándar Compartida',
-        ubicacion: 'Edificio A · Campus Matriz',
+        ubicacion: 'Hotel ULEAM · Campus Matriz',
         periodo: '2026-2',
       },
       consentimientos,
@@ -418,9 +416,6 @@ export default function PostulacionForm({
               <div className="progress-bar-fill" style={{ width: `${progressPercent}%` }} />
             </div>
             <span className="progress-percent">{progressPercent}%</span>
-          </div>
-          <div className="deadline-pill">
-            <span>Fecha límite: 30 oct 2026 · 17:00</span>
           </div>
         </div>
       </section>
@@ -793,7 +788,7 @@ export default function PostulacionForm({
               <img src="/assets/images/apartamento-imagen.jpg" alt="Habitación Estándar" />
               <div className="room-info">
                 <h4>Habitación Estándar Compartida</h4>
-                <p>Edificio A · Campus Matriz Manta</p>
+                <p>Hotel ULEAM · Campus Matriz Manta</p>
                 <p>Periodo: 05 oct 2026 — 28 feb 2027</p>
                 <span className="mono-tag">Disponible para postulación</span>
               </div>
@@ -890,8 +885,12 @@ export default function PostulacionForm({
               </label>
             </div>
             <div className="consent-links">
-              <a href="#reglamento">Ver reglamento institucional</a>
-              <a href="#politica">Política de privacidad</a>
+              <a href="/reglamento" target="_blank" rel="noopener noreferrer">
+                Ver reglamento institucional
+              </a>
+              <a href="/privacidad" target="_blank" rel="noopener noreferrer">
+                Política de privacidad
+              </a>
             </div>
           </section>
 

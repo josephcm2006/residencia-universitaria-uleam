@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "INC-2026-001",
+    "estudianteCedula": "1319876543",
+    "estudianteNombre": "Daniel Alejandro Suárez Cedeño",
+    "estudianteCorreo": "e1319876543@live.uleam.edu.ec",
+    "habitacionId": "HAB-HU-103",
+    "habitacion": "103 (Hotel ULEAM)",
+    "categoria": "Conectividad Wi-Fi",
+    "urgencia": "Alta",
+    "asunto": "SE FUE EL NET",
+    "descripcion": "Ayuda no se pq el internet ya no funcion ay tengo que entrega algo en moddle",
+    "evidencias": [],
+    "fechaReporte": "07 dic 2026 · 16:09",
+    "estado": "Pendiente",
+    "respuestaAdmin": "Reporte registrado. En cola de asignación de técnico por Bienestar Estudiantil."
+  }
+]

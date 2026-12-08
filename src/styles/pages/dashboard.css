@@ -1045,3 +1045,89 @@ body {
   .kpi-grid { grid-template-columns: 1fr; }
   .rooms-grid { grid-template-columns: 1fr; }
 }
+
+/* ===================================================
+   NOTIFICACIONES REACTIVAS (ASIGNACIONES Y DICTÁMENES)
+   =================================================== */
+.admin-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 16px;
+  background: #0A0D12;
+  border: 1px solid #1F242F;
+  border-left: 4px solid #059669;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+  animation: admin-toast-in 180ms ease-out;
+}
+
+.admin-toast.error {
+  border-left-color: #DC2626;
+}
+
+.admin-toast-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #059669;
+}
+
+.admin-toast.error .admin-toast-icon {
+  background: #DC2626;
+}
+
+.admin-toast p {
+  flex: 1;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #F9FAFB;
+}
+
+.admin-toast-close {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  font-size: 13px;
+  line-height: 1;
+  padding: 4px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.admin-toast-close:hover {
+  color: #FFFFFF;
+}
+
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

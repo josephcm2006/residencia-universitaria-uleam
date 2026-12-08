@@ -1,0 +1,290 @@
+---
+// src/pages/reglamento.astro
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@styles/pages/legal.css';
+import Footer from '@components/shared/Footer.astro';
+---
+
+<BaseLayout title="Reglamento Interno - Residencias ULEAM" bodyClass="legal-page">
+  <Fragment slot="head">
+    <meta
+      name="description"
+      content="Reglamento interno de la Residencia Universitaria de la ULEAM: admisión, asignación, convivencia, derechos, obligaciones y accesibilidad."
+    />
+  </Fragment>
+  <header class="legal-header">
+    <div class="legal-brand">
+      <img src="/assets/icons/logo-uleeam-4x4-removebg-preview.svg" alt="Logo ULEAM" />
+      <div>
+        <strong>Residencia Universitaria</strong>
+        <span>Universidad Laica Eloy Alfaro de Manabí</span>
+      </div>
+    </div>
+    <a class="legal-header-link" href="/">
+      <span aria-hidden="true">←</span>
+      Volver al inicio
+    </a>
+  </header>
+
+  <section class="legal-hero">
+    <div class="legal-hero-inner">
+      <span class="legal-kicker">Normativa interna</span>
+      <h1>Reglamento Interno</h1>
+      <p>
+        Normas de convivencia, uso de instalaciones y convivencia responsable en la Residencia
+        Universitaria de la ULEAM. Su cumplimiento es parte de las condiciones de admisión y
+        permanencia.
+      </p>
+      <span class="legal-updated">Última actualización: diciembre de 2026</span>
+    </div>
+  </section>
+
+  <main class="legal-main">
+    <article class="legal-card">
+      <nav class="legal-toc" aria-label="Contenido del reglamento">
+        <strong>Contenido</strong>
+        <ol>
+          <li><a href="#objeto">Objeto y ámbito</a></li>
+          <li><a href="#admission">Requisitos de admisión</a></li>
+          <li><a href="#asignacion">Postulación y asignación</a></li>
+          <li><a href="#ingreso">Ingreso, permanencia y salida</a></li>
+          <li><a href="#derechos">Derechos de los residentes</a></li>
+          <li><a href="#obligaciones">Obligaciones</a></li>
+          <li><a href="#prohibiciones">Prohibiciones</a></li>
+          <li><a href="#visitas">Visitas y horarios</a></li>
+          <li><a href="#convivencia">Convivencia y conflictos</a></li>
+          <li><a href="#accesibilidad">Accesibilidad e inclusión</a></li>
+          <li><a href="#incidencias">Incidencias y responsabilidad</a></li>
+          <li><a href="#disciplina">Medidas disciplinarias</a></li>
+          <li><a href="#emergencias">Emergencias y seguridad</a></li>
+          <li><a href="#datos">Protección de datos</a></li>
+          <li><a href="#vigencia">Aceptación y vigencia</a></li>
+        </ol>
+      </nav>
+
+      <section class="legal-section" id="objeto">
+        <h2><span class="legal-num">01</span> Objeto y ámbito</h2>
+        <p>
+          Este reglamento regula el acceso, la permanencia, el uso de las instalaciones y la
+          convivencia en la Residencia Universitaria de la Universidad Laica Eloy Alfaro de Manabí.
+          Se aplica a todas las personas residentes, postulantes, visitantes y personal que
+          intervenga en la administración del servicio.
+        </p>
+        <p>
+          La aceptación de estas normas es requisito para completar la postulación y para mantener
+          la plaza asignada. El desconocimiento del reglamento no exime de su cumplimiento.
+        </p>
+      </section>
+
+      <section class="legal-section" id="admission">
+        <h2><span class="legal-num">02</span> Requisitos de admisión</h2>
+        <p>Para solicitar una plaza en la residencia se requiere:</p>
+        <ul>
+          <li>Ser estudiante regular de la ULEAM con matrícula vigente en el periodo académico.</li>
+          <li>Constar en el padrón institucional verificado por la Secretaría Académica.</li>
+          <li>Presentar una postulación completa con la documentación solicitada.</li>
+          <li>No ocupar otra plaza de residencia ni haber sido retirado por sanción vigente.</li>
+          <li>Aceptar este reglamento y la política de privacidad institucional.</li>
+        </ul>
+        <p>
+          La Dirección de Bienestar Estudiantil verifica el cumplimiento de estos requisitos y puede
+          solicitar información adicional o aclaraciones antes de resolver la solicitud.
+        </p>
+      </section>
+
+      <section class="legal-section" id="asignacion">
+        <h2><span class="legal-num">03</span> Postulación y asignación</h2>
+        <p>
+          Las solicitudes se presentan a través del portal estudiantil mientras la convocatoria se
+          encuentre habilitada. Cada estudiante puede registrar una solicitud por periodo
+          académico.
+        </p>
+        <p>
+          La asignación de habitaciones considera el cumplimiento de requisitos, la situación
+          socioeconómica declarada y verificada, los criterios institucionales de prioridad y la
+          disponibilidad de cupos. El orden de mérito es una referencia para la comisión evaluadora,
+          que conserva la facultad de resolver cada caso.
+        </p>
+        <ul>
+          <li>La asignación se comunica por los canales institucionales registrados.</li>
+          <li>La persona asignada debe confirmar su aceptación en el plazo que se indique.</li>
+          <li>La no confirmación oportuna puede liberar la plaza para otra persona postulante.</li>
+          <li>La asignación es personal e intransferible.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="ingreso">
+        <h2><span class="legal-num">04</span> Ingreso, permanencia y salida</h2>
+        <ul>
+          <li>El ingreso se realiza con la credencial o identificación institucional vigente.</li>
+          <li>Al recibir la habitación, la persona residente revisa y firma el inventario de bienes.</li>
+          <li>Los cambios de habitación requieren autorización de la coordinación de la residencia.</li>
+          <li>La salida definitiva debe coordinarse con anticipación y entregar la habitación limpia y con el inventario completo.</li>
+          <li>El abandono de la habitación sin comunicarlo no extingue las obligaciones pendientes.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="derechos">
+        <h2><span class="legal-num">05</span> Derechos de los residentes</h2>
+        <ul>
+          <li>Recibir un espacio habitable, seguro y digno durante el periodo asignado.</li>
+          <li>Acceder a los servicios comunes de la residencia en las condiciones informadas.</li>
+          <li>Ser tratados con respeto, igualdad y sin discriminación.</li>
+          <li>Mantener la privacidad de su espacio y de sus datos personales.</li>
+          <li>Presentar consultas, reclamos o solicitudes de revisión por los canales institucionales.</li>
+          <li>Participar en las actividades de convivencia y en los espacios de diálogo que se convoquen.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="obligaciones">
+        <h2><span class="legal-num">06</span> Obligaciones</h2>
+        <ul>
+          <li>Cumplir este reglamento y las indicaciones del personal de la residencia.</li>
+          <li>Cuidar las instalaciones, mobiliario, equipos y áreas comunes.</li>
+          <li>Mantener limpia y ordenada la habitación y los espacios compartidos.</li>
+          <li>Respetar el descanso, la tranquilidad y la privacidad de las demás personas.</li>
+          <li>Usar responsablemente el agua, la energía eléctrica y los servicios de internet.</li>
+          <li>Reportar de inmediato daños, fallas, pérdidas o situaciones de riesgo.</li>
+          <li>Actualizar sus datos de contacto y mantener vigente su matrícula académica.</li>
+          <li>Identificarse ante el personal cuando sea requerido dentro de la residencia.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="prohibiciones">
+        <h2><span class="legal-num">07</span> Prohibiciones</h2>
+        <ul>
+          <li>Consumir, guardar o distribuir bebidas alcohólicas, sustancias ilícitas o medicamentos sin prescripción.</li>
+          <li>Portar armas, objetos peligrosos o materiales inflamables.</li>
+          <li>Fumar, vapear o usar dispositivos de calentamiento en espacios cerrados.</li>
+          <li>Ingresar mascotas o animales ajenos a los servicios de asistencia autorizados.</li>
+          <li>Subarrendar la habitación, cederla o alojar a personas no registradas.</li>
+          <li>Realizar modificaciones estructurales, instalaciones eléctricas o perforaciones sin autorización.</li>
+          <li>Provocar ruidos excesivos, agresiones, acoso, discriminación o cualquier forma de violencia.</li>
+          <li>Usar las instalaciones para actividades comerciales, políticas o ajenas a la vida universitaria.</li>
+          <li>Manipular extintores, alarmas, cámaras u otros dispositivos de seguridad.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="visitas">
+        <h2><span class="legal-num">08</span> Visitas y horarios</h2>
+        <p>
+          Las visitas deben registrarse en el control de acceso y permanecer en las áreas comunes
+          autorizadas. No se permite pernoctar en la residencia a personas que no hayan sido
+          asignadas formalmente.
+        </p>
+        <ul>
+          <li>Horario general de visitas: hasta las 22:00.</li>
+          <li>El silencio nocturno rige desde las 23:00 hasta las 07:00.</li>
+          <li>La administración puede restringir visitas durante periodos de exámenes o emergencias.</li>
+          <li>Toda persona visitante es responsable de cumplir las normas de la residencia.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="convivencia">
+        <h2><span class="legal-num">09</span> Convivencia y resolución de conflictos</h2>
+        <p>
+          La convivencia se basa en el respeto mutuo, la comunicación y la corresponsabilidad. Ante
+          un desacuerdo, las partes deben procurar resolverlo de forma directa y respetuosa.
+        </p>
+        <p>
+          Si el conflicto persiste, se puede solicitar la intervención de la coordinación de la
+          residencia, que escuchará a las partes y propondrá acuerdos de convivencia. Las situaciones
+          de violencia, acoso o discriminación deben reportarse de inmediato y se gestionarán con
+          prioridad y confidencialidad.
+        </p>
+      </section>
+
+      <section class="legal-section" id="accesibilidad">
+        <h2><span class="legal-num">10</span> Accesibilidad e inclusión</h2>
+        <p>
+          La residencia promueve un entorno inclusivo y libre de barreras. Las personas con
+          discapacidad o requerimientos específicos de movilidad pueden declarar su situación en la
+          postulación para que se consideren las adaptaciones necesarias.
+        </p>
+        <ul>
+          <li>Las adaptaciones se coordinan con la Dirección de Bienestar Estudiantil.</li>
+          <li>Las rutas accesibles, rampas y espacios adaptados deben mantenerse libres de obstáculos.</li>
+          <li>No se permite el uso indebido de habitaciones o servicios adaptados por personas que no los requieran.</li>
+          <li>Las necesidades de accesibilidad se tratan como información confidencial.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="incidencias">
+        <h2><span class="legal-num">11</span> Incidencias, daños y responsabilidad</h2>
+        <p>
+          Cualquier daño, pérdida o desperfecto debe reportarse a la administración mediante los
+          canales establecidos. La persona responsable de un daño por uso indebido o negligencia
+          podrá asumir el costo de reparación o reposición, sin perjuicio de las medidas
+          disciplinarias que correspondan.
+        </p>
+        <p>
+          La ULEAM no se responsabiliza por objetos de valor dejados sin la debida custodia en las
+          habitaciones o áreas comunes, sin perjuicio de las obligaciones de seguridad que le
+          correspondan.
+        </p>
+      </section>
+
+      <section class="legal-section" id="disciplina">
+        <h2><span class="legal-num">12</span> Medidas disciplinarias</h2>
+        <p>
+          El incumplimiento de este reglamento se atiende mediante un procedimiento que garantiza el
+          derecho a ser escuchado y a presentar descargos. Según la gravedad y la reincidencia, se
+          pueden aplicar:
+        </p>
+        <ul>
+          <li>Llamado de atención verbal o escrito.</li>
+          <li>Amonestación formal con registro en el expediente.</li>
+          <li>Medidas de reparación o servicio comunitario dentro de la residencia.</li>
+          <li>Suspensión temporal de servicios o de la permanencia.</li>
+          <li>Retiro definitivo de la residencia, con comunicación a las instancias académicas correspondientes.</li>
+        </ul>
+        <div class="legal-note">
+          <strong>Debido proceso</strong>
+          Ninguna medida se aplica sin que la persona haya sido informada de los hechos y haya tenido
+          la oportunidad de presentar su versión. Las decisiones pueden ser revisadas por la
+          instancia superior de Bienestar Estudiantil.
+        </div>
+      </section>
+
+      <section class="legal-section" id="emergencias">
+        <h2><span class="legal-num">13</span> Emergencias y seguridad</h2>
+        <ul>
+          <li>Ante una emergencia, conserva la calma, sigue las rutas de evacuación y las indicaciones del personal.</li>
+          <li>No bloquees pasillos, salidas, extintores ni equipos de emergencia.</li>
+          <li>Reporta olores a gas, fallas eléctricas, fugas o situaciones de riesgo de inmediato.</li>
+          <li>El número único de emergencias en Ecuador es el 911.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="datos">
+        <h2><span class="legal-num">14</span> Protección de datos</h2>
+        <p>
+          El tratamiento de los datos personales se rige por la
+          <a href="/privacidad">Política de Privacidad</a>. La información de salud, accesibilidad y
+          situación socioeconómica es confidencial y solo se utiliza para las finalidades del
+          servicio de residencia.
+        </p>
+      </section>
+
+      <section class="legal-section" id="vigencia">
+        <h2><span class="legal-num">15</span> Aceptación y vigencia</h2>
+        <p>
+          Este reglamento rige desde su publicación y permanece vigente hasta su actualización. La
+          aceptación expresa en el formulario de postulación confirma que la persona leyó, comprendió
+          y se compromete a cumplir estas normas.
+        </p>
+        <p>
+          Las situaciones no previstas serán resueltas por la Dirección de Bienestar Estudiantil
+          conforme a la normativa institucional y a los principios de convivencia y buen trato.
+        </p>
+      </section>
+
+      <div class="legal-doc-links">
+        <a class="primary" href="/privacidad">Ver política de privacidad</a>
+        <a href="/">Volver al portal</a>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

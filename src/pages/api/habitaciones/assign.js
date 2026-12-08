@@ -135,12 +135,17 @@ export async function POST({ request }) {
       writeJsonDb('postulaciones.json', listaPostulaciones)
     ]);
 
+    // Se devuelven las colecciones completas y actualizadas para que la consola
+    // de administración refleje el cambio en pantalla sin recargar la página.
     return new Response(
       JSON.stringify({
         success: true,
         message: accion === 'asignar'
           ? `Estudiante asignado correctamente a la Habitación ${hab.numero}.`
-          : `Cupo liberado correctamente en la Habitación ${hab.numero}.`
+          : `Cupo liberado correctamente en la Habitación ${hab.numero}.`,
+        habitaciones: listaHabitaciones,
+        usuarios: listaUsuarios,
+        postulaciones: listaPostulaciones
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );

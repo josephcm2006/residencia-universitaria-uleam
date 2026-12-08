@@ -304,34 +304,6 @@ body {
   color: var(--texto-gris);
 }
 
-/* Caja de fecha límite */
-.deadline-box {
-  background-color: #FAF5F4;
-  border-radius: 10px;
-  padding: 16px 18px;
-}
-
-.deadline-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--uleam-rojo);
-  margin-bottom: 4px;
-}
-
-.deadline-date {
-  display: block;
-  font-size: 16px;
-  font-weight: 700;
-  color: #7F1D1D;
-  margin-bottom: 4px;
-}
-
-.deadline-note {
-  font-size: 11px;
-  color: var(--uleam-rojo);
-}
-
 /* =========================================
    4. BARRA DE AYUDA INFERIOR
 ========================================= */

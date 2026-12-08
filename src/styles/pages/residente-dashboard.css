@@ -370,3 +370,408 @@ body {
   color: var(--texto-gris);
   line-height: 1.5;
 }
+
+/* ========================================================
+   WIDGET DE CLIMA EN VIVO (OPEN-METEO) EN HERO BANNER
+   ======================================================== */
+.hero-banner-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-welcome-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.weather-glass-card {
+  width: 285px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 14px 16px;
+  backdrop-filter: blur(8px);
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weather-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.weather-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #E2E8F0;
+}
+
+.weather-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4ADE80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+}
+
+.weather-refresh-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E8F0;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.weather-refresh-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.weather-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.weather-temp-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-temp-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.weather-condition-meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weather-condition-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.weather-feels-like {
+  font-size: 11px;
+  color: #CBD5E1;
+}
+
+.weather-stats-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #CBD5E1;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.weather-card-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #94A3B8;
+}
+
+.weather-loading,
+.weather-fallback {
+  font-size: 12px;
+  color: #CBD5E1;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================================
+   MAPA INTERACTIVO DEL CAMPUS ULEAM (OPENSTREETMAP + LEAFLET)
+   ======================================================== */
+.campus-map-card {
+  background: #FFFFFF;
+  border: 1px solid var(--borde-suave);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.campus-map-header {
+  padding: 22px 28px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid var(--borde-suave);
+  background: #FAFAFA;
+}
+
+.campus-map-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--uleam-rojo);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.campus-map-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--texto-oscuro);
+  margin: 0 0 4px 0;
+}
+
+.campus-map-header p {
+  font-size: 13px;
+  color: var(--texto-gris);
+  margin: 0;
+  max-width: 660px;
+  line-height: 1.45;
+}
+
+.campus-map-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.map-action-btn {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 7px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--texto-oscuro);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.map-action-btn:hover {
+  background: #F1F5F9;
+}
+
+.map-action-btn.primary {
+  background: var(--uleam-rojo);
+  border-color: var(--uleam-rojo);
+  color: #FFFFFF;
+}
+
+.map-action-btn.primary:hover {
+  background: var(--uleam-rojo-oscuro);
+}
+
+.campus-map-filters {
+  padding: 12px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--borde-suave);
+  background: #FFFFFF;
+}
+
+.map-filter-chip {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--borde-suave);
+  background: #F8FAFC;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.map-filter-chip:hover {
+  background: #F1F5F9;
+  color: var(--texto-oscuro);
+}
+
+.map-filter-chip.active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+
+.campus-map-body {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  min-height: 410px;
+}
+
+.campus-map-viewport {
+  width: 100%;
+  height: 410px;
+  z-index: 1;
+}
+
+.campus-map-directory {
+  border-left: 1px solid var(--borde-suave);
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  max-height: 410px;
+}
+
+.directory-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borde-suave);
+  background: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.directory-head strong {
+  color: var(--texto-oscuro);
+}
+
+.directory-head span {
+  color: var(--texto-gris);
+  font-size: 11px;
+}
+
+.directory-list {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.directory-item {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid var(--borde-suave);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.directory-item:hover {
+  border-color: #94A3B8;
+  background: #F1F5F9;
+}
+
+.directory-item.selected {
+  border-color: var(--uleam-rojo);
+  background: #FEF2F2;
+}
+
+.directory-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.directory-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.directory-text strong {
+  font-size: 12.5px;
+  color: var(--texto-oscuro);
+}
+
+.directory-text span {
+  font-size: 11.5px;
+  color: var(--texto-gris);
+  line-height: 1.35;
+}
+
+.uleam-map-pin-wrapper {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uleam-map-pin {
+  display: block;
+  border-radius: 999px;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+}
+
+.uleam-map-pin.is-residence {
+  box-shadow: 0 0 0 4px rgba(186, 24, 27, 0.25), 0 3px 10px rgba(15, 23, 42, 0.4);
+}
+
+@media (max-width: 900px) {
+  .hero-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .weather-glass-card {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .campus-map-body {
+    grid-template-columns: 1fr;
+  }
+
+  .campus-map-viewport {
+    height: 340px;
+  }
+
+  .campus-map-directory {
+    border-left: none;
+    border-top: 1px solid var(--borde-suave);
+    max-height: 260px;
+  }
+}

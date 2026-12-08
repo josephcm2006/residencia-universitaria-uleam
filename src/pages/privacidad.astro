@@ -1,0 +1,279 @@
+---
+// src/pages/privacidad.astro
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@styles/pages/legal.css';
+import Footer from '@components/shared/Footer.astro';
+---
+
+<BaseLayout title="Política de Privacidad - Residencias ULEAM" bodyClass="legal-page">
+  <Fragment slot="head">
+    <meta
+      name="description"
+      content="Política de privacidad de la Residencia Universitaria de la ULEAM: datos recopilados, finalidades, conservación, derechos y contacto."
+    />
+  </Fragment>
+  <header class="legal-header">
+    <div class="legal-brand">
+      <img src="/assets/icons/logo-uleeam-4x4-removebg-preview.svg" alt="Logo ULEAM" />
+      <div>
+        <strong>Residencia Universitaria</strong>
+        <span>Universidad Laica Eloy Alfaro de Manabí</span>
+      </div>
+    </div>
+    <a class="legal-header-link" href="/">
+      <span aria-hidden="true">←</span>
+      Volver al inicio
+    </a>
+  </header>
+
+  <section class="legal-hero">
+    <div class="legal-hero-inner">
+      <span class="legal-kicker">Información legal</span>
+      <h1>Política de Privacidad</h1>
+      <p>
+        Esta política describe cómo la Universidad Laica Eloy Alfaro de Manabí (ULEAM) recopila,
+        usa, conserva y protege los datos personales de las personas que solicitan o utilizan los
+        servicios de la Residencia Universitaria.
+      </p>
+      <span class="legal-updated">Última actualización: diciembre de 2026</span>
+    </div>
+  </section>
+
+  <main class="legal-main">
+    <article class="legal-card">
+      <nav class="legal-toc" aria-label="Contenido de la política">
+        <strong>Contenido</strong>
+        <ol>
+          <li><a href="#responsable">Responsable del tratamiento</a></li>
+          <li><a href="#datos">Datos que recopilamos</a></li>
+          <li><a href="#finalidades">Finalidades del tratamiento</a></li>
+          <li><a href="#base">Base legal y consentimiento</a></li>
+          <li><a href="#conservacion">Conservación de los datos</a></li>
+          <li><a href="#destinatarios">Destinatarios y transferencias</a></li>
+          <li><a href="#derechos">Derechos de las personas</a></li>
+          <li><a href="#seguridad">Seguridad de la información</a></li>
+          <li><a href="#cookies">Cookies y tecnologías similares</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#cambios">Cambios a esta política</a></li>
+        </ol>
+      </nav>
+
+      <section class="legal-section" id="responsable">
+        <h2><span class="legal-num">01</span> Responsable del tratamiento</h2>
+        <p>
+          El responsable del tratamiento de los datos personales es la
+          <strong>Universidad Laica Eloy Alfaro de Manabí (ULEAM)</strong>, a través de la
+          Dirección de Bienestar Estudiantil y de la coordinación de la Residencia Universitaria.
+        </p>
+        <p>
+          Domicilio institucional: Campus Universitario ULEAM, ciudad de Manta, provincia de Manabí,
+          Ecuador.
+        </p>
+      </section>
+
+      <section class="legal-section" id="datos">
+        <h2><span class="legal-num">02</span> Datos que recopilamos</h2>
+        <p>
+          Para tramitar una solicitud de alojamiento y gestionar la convivencia en la residencia,
+          podemos recopilar las siguientes categorías de información:
+        </p>
+        <ul>
+          <li>
+            <strong>Datos de identificación:</strong> nombres y apellidos, cédula de identidad,
+            correo institucional, teléfono y fotografía, cuando corresponda.
+          </li>
+          <li>
+            <strong>Datos académicos:</strong> carrera, facultad, periodo académico, estado de
+            matrícula y condición de estudiante regular.
+          </li>
+          <li>
+            <strong>Datos de la solicitud:</strong> información del hogar, composición familiar,
+            ingresos y egresos declarados, referencias personales y motivación de la postulación.
+          </li>
+          <li>
+            <strong>Documentos de respaldo:</strong> cédula, certificado de matrícula, comprobantes
+            socioeconómicos y demás archivos adjuntos al expediente.
+          </li>
+          <li>
+            <strong>Datos de accesibilidad y salud:</strong> únicamente los requerimientos que la
+            persona declare de forma voluntaria para adaptar la habitación o los servicios.
+          </li>
+          <li>
+            <strong>Datos de convivencia:</strong> asignación de habitación, reportes de incidencias,
+            registros de ingreso y salida y comunicaciones con la administración.
+          </li>
+          <li>
+            <strong>Datos de uso del portal:</strong> fecha y hora de acceso, dirección IP y
+            registros técnicos necesarios para la seguridad del sistema.
+          </li>
+        </ul>
+        <div class="legal-note">
+          <strong>Datos sensibles</strong>
+          La información de salud o accesibilidad es de carácter sensible. Solo se utiliza para
+          garantizar condiciones adecuadas de alojamiento y su acceso está restringido al personal
+          autorizado.
+        </div>
+      </section>
+
+      <section class="legal-section" id="finalidades">
+        <h2><span class="legal-num">03</span> Finalidades del tratamiento</h2>
+        <p>Los datos personales se utilizan exclusivamente para las siguientes finalidades:</p>
+        <ul>
+          <li>Verificar la elegibilidad y el cumplimiento de los requisitos de admisión.</li>
+          <li>Evaluar, priorizar y resolver las solicitudes de alojamiento estudiantil.</li>
+          <li>Asignar habitaciones y gestionar la ocupación de la residencia.</li>
+          <li>Coordinar la convivencia, atender incidencias y aplicar el reglamento interno.</li>
+          <li>Enviar comunicaciones relacionadas con el proceso, la asignación y los servicios.</li>
+          <li>Elaborar estadísticas agregadas y anónimas para la mejora del servicio.</li>
+          <li>Cumplir obligaciones legales, reglamentarias y de control institucional.</li>
+        </ul>
+        <p>
+          Los datos no se utilizan para publicidad, venta de información ni fines distintos a los
+          aquí descritos.
+        </p>
+      </section>
+
+      <section class="legal-section" id="base">
+        <h2><span class="legal-num">04</span> Base legal y consentimiento</h2>
+        <p>
+          El tratamiento se sustenta en el consentimiento libre, informado y específico de la
+          persona postulante, en el cumplimiento de las obligaciones institucionales de la ULEAM y
+          en la ejecución de los servicios de residencia universitaria solicitados.
+        </p>
+        <p>
+          El suministro de los datos marcados como necesarios es obligatorio para tramitar la
+          solicitud. Si la persona decide no proporcionarlos, no será posible evaluar su
+          postulación ni completar una eventual asignación de habitación.
+        </p>
+        <p>
+          La persona puede retirar su consentimiento en cualquier momento; sin embargo, ello no
+          afecta la licitud del tratamiento realizado previamente ni impide el cumplimiento de
+          obligaciones legales pendientes.
+        </p>
+      </section>
+
+      <section class="legal-section" id="conservacion">
+        <h2><span class="legal-num">05</span> Conservación de los datos</h2>
+        <p>
+          Los datos se conservan durante el tiempo necesario para cumplir las finalidades descritas
+          y, posteriormente, durante los plazos establecidos por la normativa institucional y legal
+          aplicable.
+        </p>
+        <ul>
+          <li>
+            Los expedientes de postulación no seleccionados se conservan para futuras convocatorias
+            mientras la persona mantenga vínculo académico, salvo solicitud de eliminación.
+          </li>
+          <li>
+            Los registros de residentes se mantienen durante el periodo de permanencia y el tiempo
+            posterior exigido para fines administrativos, contables o de auditoría.
+          </li>
+          <li>
+            Las estadísticas se conservan de forma agregada y anónima, sin identificar a personas
+            concretas.
+          </li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="destinatarios">
+        <h2><span class="legal-num">06</span> Destinatarios y transferencias</h2>
+        <p>
+          Solo accede a los datos el personal autorizado de la Dirección de Bienestar Estudiantil,
+          la coordinación de la Residencia Universitaria y las áreas institucionales que deban
+          intervenir en la verificación o resolución del proceso.
+        </p>
+        <p>
+          No se comparten datos con terceros para fines comerciales. Podrán comunicarse a
+          proveedores tecnológicos que prestan servicios de alojamiento, autenticación o
+          mantenimiento, siempre bajo obligaciones de confidencialidad y seguridad, o cuando exista
+          requerimiento de una autoridad competente.
+        </p>
+        <p>
+          En caso de transferencias nacionales o internacionales de datos, la ULEAM adoptará las
+          garantías y salvaguardas exigidas por la normativa aplicable.
+        </p>
+      </section>
+
+      <section class="legal-section" id="derechos">
+        <h2><span class="legal-num">07</span> Derechos de las personas</h2>
+        <p>
+          La persona titular de los datos puede ejercer, en cualquier momento, los siguientes
+          derechos:
+        </p>
+        <ul>
+          <li><strong>Acceso:</strong> conocer qué datos se tratan y con qué finalidad.</li>
+          <li><strong>Rectificación y actualización:</strong> corregir información inexacta o incompleta.</li>
+          <li><strong>Eliminación:</strong> solicitar la supresión cuando el tratamiento ya no sea necesario o procedente.</li>
+          <li><strong>Oposición:</strong> oponerse a determinados tratamientos por motivos legítimos.</li>
+          <li><strong>Suspensión:</strong> solicitar la suspensión temporal del tratamiento.</li>
+          <li><strong>Portabilidad:</strong> recibir los datos en un formato estructurado cuando sea técnicamente posible.</li>
+        </ul>
+        <p>
+          Las solicitudes se presentan por los canales de contacto indicados en esta política y se
+          responderán en los plazos previstos por la normativa. La persona también puede acudir a la
+          autoridad nacional de protección de datos personales si considera que sus derechos no
+          fueron atendidos.
+        </p>
+      </section>
+
+      <section class="legal-section" id="seguridad">
+        <h2><span class="legal-num">08</span> Seguridad de la información</h2>
+        <p>
+          La ULEAM aplica medidas técnicas y organizativas razonables para proteger los datos contra
+          pérdida, alteración, acceso no autorizado o divulgación indebida. Entre ellas se incluyen
+          el control de acceso por roles, el uso de conexiones cifradas y la restricción de los
+          archivos a personal autorizado.
+        </p>
+        <p>
+          Ningún sistema es completamente infalible. Si ocurriera un incidente que afecte
+          significativamente los derechos de las personas, se comunicará conforme a los
+          procedimientos institucionales y la normativa vigente.
+        </p>
+      </section>
+
+      <section class="legal-section" id="cookies">
+        <h2><span class="legal-num">09</span> Cookies y tecnologías similares</h2>
+        <p>
+          El portal puede utilizar cookies o almacenamiento local estrictamente necesarios para
+          mantener la sesión, recordar el avance de un formulario y garantizar la seguridad del
+          acceso. No se emplean cookies publicitarias ni de seguimiento comercial.
+        </p>
+        <p>
+          La persona puede configurar su navegador para bloquear o eliminar estas tecnologías, pero
+          algunas funciones del portal podrían dejar de estar disponibles.
+        </p>
+      </section>
+
+      <section class="legal-section" id="contacto">
+        <h2><span class="legal-num">10</span> Contacto</h2>
+        <p>
+          Para consultar, ejercer derechos o presentar una inquietud relacionada con el tratamiento
+          de datos personales, puedes comunicarte con la Dirección de Bienestar Estudiantil:
+        </p>
+        <div class="legal-contact">
+          <p><strong>Correo:</strong> <a href="mailto:residencia@uleam.edu.ec">residencia@uleam.edu.ec</a></p>
+          <p><strong>Teléfono:</strong> 05 262 0288, ext. 114</p>
+          <p><strong>Dirección:</strong> Campus Universitario ULEAM, Manta, Manabí, Ecuador</p>
+          <p><strong>Horario de atención:</strong> lunes a viernes, 08:00 a 17:00</p>
+        </div>
+      </section>
+
+      <section class="legal-section" id="cambios">
+        <h2><span class="legal-num">11</span> Cambios a esta política</h2>
+        <p>
+          La ULEAM puede actualizar esta política para reflejar cambios normativos, técnicos u
+          organizativos. La versión vigente se publicará en esta misma página con su fecha de
+          actualización. Cuando los cambios sean sustanciales, se informará por los canales
+          institucionales correspondientes.
+        </p>
+      </section>
+
+      <div class="legal-doc-links">
+        <a class="primary" href="/reglamento">Ver reglamento interno</a>
+        <a href="/">Volver al portal</a>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

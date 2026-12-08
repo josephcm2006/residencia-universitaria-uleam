@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import HelpModal from '@components/shared/HelpModal.jsx';
 import ExitConfirmModal from '@components/shared/ExitConfirmModal.jsx';
 import ExpedienteModal, {
@@ -7,12 +7,15 @@ import ExpedienteModal, {
   type AdminUsuario,
 } from './ExpedienteModal';
 import RoomManageModal from './RoomManageModal';
-import PadronPanel from './PadronPanel';
 import MeritoPanel from './MeritoPanel';
+import BuildingPanel from './BuildingPanel';
+import ImportarPadronModal from './ImportarPadronModal';
 import type { Convocatoria, PadronEstudiante } from '@lib/shared/elegibilidad';
+import type { Edificio } from '@lib/shared/edificios';
+import { EDIFICIO_HOTEL_ID } from '@lib/shared/edificios';
 import { construirOrdenMerito, resumenMerito } from '@lib/shared/merito';
 
-type AdminTab = 'postulaciones' | 'habitaciones' | 'residentes' | 'padron' | 'merito' | 'reportes';
+type AdminTab = 'postulaciones' | 'habitaciones' | 'edificio' | 'residentes' | 'merito' | 'reportes';
 type PostulacionFilter = 'todos' | 'Pendiente' | 'Aprobada' | 'Rechazada';
 
 interface ActiveAdmin {
@@ -29,14 +32,15 @@ interface Props {
   initialHabitaciones: AdminHabitacion[];
   initialUsuarios: AdminUsuario[];
   initialPadron: PadronEstudiante[];
+  initialEdificios: Edificio[];
   convocatoria: Convocatoria | null;
 }
 
 const TAB_TITLES: Record<AdminTab, string> = {
   postulaciones: 'Gestión de Postulaciones 2026-2',
   habitaciones: 'Inventario de Habitaciones y Cupos',
+  edificio: 'Edificio Hotel ULEAM · Pisos y Habitaciones',
   residentes: 'Residentes Asignados',
-  padron: 'Padrón de Estudiantes Matriculados',
   merito: 'Orden de Mérito y Puntaje Social',
   reportes: 'Reportes de Ocupación',
 };
@@ -47,18 +51,44 @@ export default function AdminDashboard({
   initialHabitaciones,
   initialUsuarios,
   initialPadron,
+  initialEdificios = [],
   convocatoria,
 }: Props) {
   const [activeTab, setActiveTab] = useState<AdminTab>('postulaciones');
+  const [tabRestaurado, setTabRestaurado] = useState(false);
   const [postulaciones, setPostulaciones] = useState<AdminPostulacion[]>(initialPostulaciones);
   const [habitaciones, setHabitaciones] = useState<AdminHabitacion[]>(initialHabitaciones);
   const [usuarios, setUsuarios] = useState<AdminUsuario[]>(initialUsuarios);
   const [padron, setPadron] = useState<PadronEstudiante[]>(initialPadron);
+  const [edificios, setEdificios] = useState<Edificio[]>(initialEdificios);
+
+  // En desarrollo, escribir en src/data/*.json provoca un recargado de Vite.
+  // Guardamos la pestaña activa para que el administrador no pierda el contexto.
+  useEffect(() => {
+    const guardada = window.sessionStorage.getItem('uleam-admin-tab');
+    if (guardada && guardada in TAB_TITLES) {
+      setActiveTab(guardada as AdminTab);
+    }
+    setTabRestaurado(true);
+  }, []);
+
+  useEffect(() => {
+    if (!tabRestaurado) return;
+    window.sessionStorage.setItem('uleam-admin-tab', activeTab);
+  }, [activeTab, tabRestaurado]);
 
   const [statusFilter, setStatusFilter] = useState<PostulacionFilter>('todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+
+  // Las notificaciones desaparecen solas para no saturar la consola.
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 4200);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   const filasMerito = useMemo(
     () => construirOrdenMerito({ postulaciones, padron, usuarios }),
@@ -162,21 +192,35 @@ export default function AdminDashboard({
         body: JSON.stringify({ id: postId, estado, observaciones, habitacionId }),
       });
       const data = await response.json();
-      if (data.success) {
-        if (data.postulacion) {
-          setPostulaciones((prev) => prev.map((p) => (p.id === postId ? data.postulacion : p)));
-        }
-        if (data.usuario) {
-          setUsuarios((prev) =>
-            prev.map((u) => (u.cedula === data.usuario.cedula ? data.usuario : u))
-          );
-        }
-        if (Array.isArray(data.habitaciones)) {
-          setHabitaciones(data.habitaciones);
-        }
+      if (!data.success) {
+        setToast({
+          tone: 'error',
+          text: data.message || 'No fue posible actualizar la postulación.',
+        });
+        return;
       }
+
+      if (data.postulacion) {
+        setPostulaciones((prev) => prev.map((p) => (p.id === postId ? data.postulacion : p)));
+      }
+      if (data.usuario) {
+        setUsuarios((prev) =>
+          prev.map((u) => (u.cedula === data.usuario.cedula ? data.usuario : u))
+        );
+      }
+      if (Array.isArray(data.habitaciones)) {
+        setHabitaciones(data.habitaciones);
+      }
+      setToast({
+        tone: 'success',
+        text:
+          estado === 'Aprobada'
+            ? 'Postulación aprobada y habitación sincronizada en tiempo real.'
+            : 'Postulación rechazada y cupos liberados en tiempo real.',
+      });
     } catch (err) {
       console.error('Error al actualizar estado:', err);
+      setToast({ tone: 'error', text: 'No fue posible conectar con el servidor.' });
     }
   };
 
@@ -185,26 +229,63 @@ export default function AdminDashboard({
     estudianteCedula: string,
     accion: 'asignar' | 'liberar'
   ) => {
-    const resp = await fetch('/api/habitaciones/assign', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ habitacionId, estudianteCedula, accion }),
-    });
-    const res = await resp.json();
-    if (res.success) {
-      window.location.reload();
-    } else {
-      window.alert(res.message || 'No fue posible procesar la operación.');
+    try {
+      const resp = await fetch('/api/habitaciones/assign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ habitacionId, estudianteCedula, accion }),
+      });
+      const res = await resp.json();
+
+      if (!res.success) {
+        setToast({ tone: 'error', text: res.message || 'No fue posible procesar la operación.' });
+        return;
+      }
+
+      // Actualización reactiva: el servidor devuelve las colecciones completas,
+      // así la tabla, los KPIs, el edificio y el modal se refrescan al instante
+      // sin recargar la página.
+      if (Array.isArray(res.usuarios)) setUsuarios(res.usuarios);
+      if (Array.isArray(res.habitaciones)) setHabitaciones(res.habitaciones);
+      if (Array.isArray(res.postulaciones)) setPostulaciones(res.postulaciones);
+
+      setToast({
+        tone: 'success',
+        text:
+          res.message ||
+          (accion === 'asignar'
+            ? 'Estudiante asignado a la habitación.'
+            : 'Cupo liberado correctamente.'),
+      });
+    } catch (err) {
+      console.error('Error al asignar o liberar habitación:', err);
+      setToast({ tone: 'error', text: 'No fue posible conectar con el servidor.' });
     }
   };
 
-  const habsEdificioA = habitacionesSincronizadas.filter((h) => h.edificio?.includes('Edificio A'));
-  const camasEdificioA = habsEdificioA.reduce((sum, h) => sum + h.capacidad, 0);
-  const ocupadasEdificioA = habsEdificioA.reduce((sum, h) => sum + h.ocupantesActuales, 0);
+  // El edificio administrable (Hotel ULEAM) se obtiene del catálogo de pisos.
+  const edificioHotel = useMemo(
+    () => edificios.find((edificio) => edificio.id === EDIFICIO_HOTEL_ID) || edificios[0] || null,
+    [edificios]
+  );
 
-  const habsEdificioB = habitacionesSincronizadas.filter((h) => h.edificio?.includes('Edificio B'));
-  const camasEdificioB = habsEdificioB.reduce((sum, h) => sum + h.capacidad, 0);
-  const ocupadasEdificioB = habsEdificioB.reduce((sum, h) => sum + h.ocupantesActuales, 0);
+  const resumenHotel = useMemo(() => {
+    const nombre = edificioHotel?.nombre?.trim();
+    const habitacionesHotel = nombre
+      ? habitacionesSincronizadas.filter(
+          (habitacion) => String(habitacion.edificio || '').trim() === nombre
+        )
+      : [];
+
+    return {
+      habitaciones: habitacionesHotel.length,
+      camas: habitacionesHotel.reduce((sum, habitacion) => sum + habitacion.capacidad, 0),
+      ocupadas: habitacionesHotel.reduce(
+        (sum, habitacion) => sum + habitacion.ocupantesActuales,
+        0
+      )
+    };
+  }, [edificioHotel, habitacionesSincronizadas]);
 
   return (
     <>
@@ -261,26 +342,29 @@ export default function AdminDashboard({
                 <span className="nav-badge">{habitacionesSincronizadas.length}</span>
               </button>
 
-              <span className="sidebar-nav-title" style={{ marginTop: '14px' }}>
-                Administración
-              </span>
-
               <button
                 type="button"
-                className={`nav-item-btn ${activeTab === 'padron' ? 'active' : ''}`}
-                onClick={() => setActiveTab('padron')}
+                className={`nav-item-btn ${activeTab === 'edificio' ? 'active' : ''}`}
+                onClick={() => setActiveTab('edificio')}
               >
                 <span className="nav-label">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-                    <path d="M9 12h6" />
-                    <path d="M9 16h6" />
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l7-4 7 4v14" />
+                    <path d="M9 21v-4h6v4" />
+                    <path d="M9 9h.01" />
+                    <path d="M15 9h.01" />
+                    <path d="M9 13h.01" />
+                    <path d="M15 13h.01" />
                   </svg>
-                  Padrón
+                  Edificio Hotel
                 </span>
-                <span className="nav-badge">{padron.length}</span>
+                <span className="nav-badge">{edificioHotel?.pisos.length ?? 0} pisos</span>
               </button>
+
+              <span className="sidebar-nav-title" style={{ marginTop: '14px' }}>
+                Administración
+              </span>
 
               <button
                 type="button"
@@ -376,6 +460,7 @@ export default function AdminDashboard({
                   <h1>Revisión de Postulaciones</h1>
                   <p>Evalúa las solicitudes de alojamiento universitario, revisa los soportes y dictamina la asignación.</p>
                 </div>
+                <ImportarPadronModal onImported={setPadron} />
               </div>
 
               <div className="kpi-grid">
@@ -760,7 +845,7 @@ export default function AdminDashboard({
                                   letterSpacing: '0.02em'
                                 }}
                               >
-                                {res.edificio || 'Edificio A'}
+                                {res.edificio || 'Hotel ULEAM'}
                                 {res.piso ? ` · ${res.piso}` : ''}
                               </span>
                             </div>
@@ -790,15 +875,18 @@ export default function AdminDashboard({
             </main>
           )}
 
-          {/* Vista 4: Padrón */}
-          {activeTab === 'padron' && (
-            <PadronPanel
-              padron={padron}
-              usuarios={usuarios}
-              postulaciones={postulaciones}
-              convocatoria={convocatoria}
-              adminEmail={activeAdmin.email || 'admin.residencia@uleam.edu.ec'}
-              onPadronChange={setPadron}
+          {/* Vista 4: Edificio Hotel ULEAM (pisos y habitaciones) */}
+          {activeTab === 'edificio' && edificioHotel && (
+            <BuildingPanel
+              edificioInicial={edificioHotel}
+              habitaciones={habitacionesSincronizadas}
+              onEdificioChange={(edificio) =>
+                setEdificios((prev) =>
+                  prev.map((item) => (item.id === edificio.id ? edificio : item))
+                )
+              }
+              onHabitacionesChange={setHabitaciones}
+              onManageRoom={(habitacionId) => setSelectedRoomId(habitacionId)}
             />
           )}
 
@@ -852,51 +940,30 @@ export default function AdminDashboard({
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px', marginTop: '20px' }}>
-                <div style={{ background: '#FFFFFF', border: '1px solid #E5E7EB', padding: '20px' }}>
-                  <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A', marginBottom: '12px' }}>
-                    Edificio A (Residencias Matriz)
-                  </h3>
-                  <p style={{ fontSize: '13px', color: '#64748B', marginBottom: '12px' }}>
-                    Módulo adaptado con rampas y accesibilidad física.
-                  </p>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0', borderBottom: '1px solid #F1F5F9' }}>
-                    <span>Habitaciones en el edificio:</span>
-                    <strong>{habsEdificioA.length} habitaciones</strong>
+                {edificioHotel && (
+                  <div style={{ background: '#FFFFFF', border: '1px solid #E5E7EB', padding: '20px' }}>
+                    <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A', marginBottom: '12px' }}>
+                      {edificioHotel.nombre}
+                    </h3>
+                    <p style={{ fontSize: '13px', color: '#64748B', marginBottom: '12px' }}>
+                      Edificio administrable con pisos y códigos automáticos.
+                    </p>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0', borderBottom: '1px solid #F1F5F9' }}>
+                      <span>Habitaciones en el edificio:</span>
+                      <strong>{resumenHotel.habitaciones} habitaciones</strong>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0', borderBottom: '1px solid #F1F5F9' }}>
+                      <span>Capacidad total:</span>
+                      <strong>{resumenHotel.camas} camas</strong>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0' }}>
+                      <span>Camas habitadas:</span>
+                      <strong style={{ color: '#111827', fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}>
+                        {resumenHotel.ocupadas} camas
+                      </strong>
+                    </div>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0', borderBottom: '1px solid #F1F5F9' }}>
-                    <span>Capacidad total:</span>
-                    <strong>{camasEdificioA} camas</strong>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0' }}>
-                    <span>Camas habitadas:</span>
-                    <strong style={{ color: '#111827', fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}>
-                      {ocupadasEdificioA} camas
-                    </strong>
-                  </div>
-                </div>
-
-                <div style={{ background: '#FFFFFF', border: '1px solid #E5E7EB', padding: '20px' }}>
-                  <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A', marginBottom: '12px' }}>
-                    Edificio B (Residencias Matriz)
-                  </h3>
-                  <p style={{ fontSize: '13px', color: '#64748B', marginBottom: '12px' }}>
-                    Módulo estándar para estudiantes foráneos.
-                  </p>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0', borderBottom: '1px solid #F1F5F9' }}>
-                    <span>Habitaciones en el edificio:</span>
-                    <strong>{habsEdificioB.length} habitaciones</strong>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0', borderBottom: '1px solid #F1F5F9' }}>
-                    <span>Capacidad total:</span>
-                    <strong>{camasEdificioB} camas</strong>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '8px 0' }}>
-                    <span>Camas habitadas:</span>
-                    <strong style={{ color: '#111827', fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}>
-                      {ocupadasEdificioB} camas
-                    </strong>
-                  </div>
-                </div>
+                )}
               </div>
             </main>
           )}
@@ -921,6 +988,23 @@ export default function AdminDashboard({
         onClose={() => setSelectedRoomId(null)}
         onAssignOrRelease={handleAssignOrRelease}
       />
+
+      {toast && (
+        <div className={`admin-toast ${toast.tone}`} role="status" aria-live="polite">
+          <span className="admin-toast-icon" aria-hidden="true">
+            {toast.tone === 'success' ? '✓' : '!'}
+          </span>
+          <p>{toast.text}</p>
+          <button
+            type="button"
+            className="admin-toast-close"
+            onClick={() => setToast(null)}
+            aria-label="Cerrar notificación"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </>
   );
 }
